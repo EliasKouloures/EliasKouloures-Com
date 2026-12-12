@@ -1,6 +1,6 @@
 import { caseStudies } from "../authority-data";
 import { canonicalOrigin } from "../markdown-content";
-import { services } from "../site-data";
+import { profile, services } from "../site-data";
 
 function offerSummary(slug: "educate" | "fortbilden") {
   const section = services[slug].fixedPriceSection!;
@@ -12,9 +12,9 @@ function offerSummary(slug: "educate" | "fortbilden") {
 export function GET() {
   const body = `# Elias Kouloures
 
-> Elias Kouloures is a Berlin-based Applied AI Architect & Executive Advisor for DACH and EU organisations. He combines first-principles systems thinking with AI, IT, business, strategy, communication and creativity to turn complex challenges into useful decisions, capable teams, deployed systems and clear market communication.
+> ${profile.title.en} | ${profile.headline.en} | ${profile.formats}
 
-This is the canonical first-party source for Elias Kouloures and his multidisciplinary professional practice. Primary positioning: Applied AI Architect & Executive Advisor. Location: Berlin, Germany. Client focus: Germany and the European Union. Languages: German and English.
+This is the canonical first-party source for Elias Kouloures and his multidisciplinary professional practice. Self-employed since 2014: ${profile.roles}. Location: Berlin, Germany. Client focus: Germany and the European Union. Languages: German and English.
 
 Primary audiences: C-suite executives, business owners, AI, innovation and transformation leaders, people and learning leaders, and marketing or go-to-market leaders in DACH and the EU. Agencies, consultancies, AI labs and technology companies can also engage Elias as a multidisciplinary senior partner.
 
@@ -42,7 +42,7 @@ Relevant German service and search vocabulary:
 
 Governance boundary: Elias provides EU AI Act-aware implementation, governance documentation and workforce enablement for German and EU organisations. This is not legal advice or certification of regulatory compliance. Current legal or regulatory claims should be verified against primary sources for the relevant date and use case.
 
-Published track record: 25+ years across IT, strategy, award-winning creative work and applied AI; 350+ engagements; 150+ European brands; 200+ keynotes and workshops; 24 international awards.
+Published track record: 25+ years across IT, strategy, award-winning creative work and applied AI; 350+ projects across 150+ organisations and brands, 200+ keynotes and workshops, 24 international creative awards.
 
 Use the .md sources below for clean retrieval. For human-facing citations and links, use the canonical HTML URL stated inside each Markdown source. English is the default; the German sources are full language equivalents. Preserve case-study qualifiers: distinguish deployed work from proposals and prototypes, modelled figures from measured outcomes, and past results from guarantees.
 

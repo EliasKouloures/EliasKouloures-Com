@@ -57,8 +57,8 @@ test("renders the bilingual landing page with all six flat routes", async () => 
     /href="https:\/\/kardashev-campus\.beehiiv\.com\/"[^>]*>German Newsletter/,
   );
   assertIncludesAll(html, [
-    "APPLIED AI ARCHITECT · EXECUTIVE ADVISOR",
-    "From ambiguity to deployed systems",
+    "AI ARCHITECT · CREATIVE DIRECTOR",
+    "I solve business problems that don’t fit in one department",
     "Profile",
     "Selected work",
     "REVIEW MY CREDENTIALS",
@@ -222,7 +222,7 @@ test("renders paired English and German service pages", async () => {
   assert.match(english, /When the stakes are high and the way forward is unclear\./);
   assert.match(english, /href="\/loesen\/"/);
   assert.match(english, />DEUTSCH</);
-  assert.match(english, /APPLIED AI ARCHITECT · EXECUTIVE ADVISOR/);
+  assert.match(english, /AI ARCHITECT · CREATIVE DIRECTOR/);
   assert.match(
     english,
     /You don’t book a presentation\. You get a full-stack problem solver\./,
@@ -241,7 +241,7 @@ test("renders paired English and German service pages", async () => {
     "Trust is earned through work others praise.",
     "Start with one bottleneck.",
     "one-page decision brief",
-    "management visibility into bookings and payments",
+    "to track enquiries, bookings and payments",
   ]);
   assert.match(
     english,
@@ -254,7 +254,7 @@ test("renders paired English and German service pages", async () => {
   );
   assert.match(german, /href="\/solve\/"/);
   assert.match(german, />ENGLISH</);
-  assert.match(german, /APPLIED AI ARCHITECT · EXECUTIVE ADVISOR/);
+  assert.match(german, /AI ARCHITECT · CREATIVE DIRECTOR/);
   assert.match(
     german,
     /Sie buchen keine Präsentation\. Sondern einen Full-Stack-Problemlöser\./,
@@ -275,7 +275,7 @@ test("renders paired English and German service pages", async () => {
     "Drei Arten der Zusammenarbeit. Unendlich flexibel anpassbar.",
     "Beginnen wir mit einem Engpass.",
     "einseitige Entscheidungsvorlage",
-    "die Geschäftsführung den Buchungs- und Zahlungsstand",
+    "um Anfragen, Buchungen und Zahlungen nachzuverfolgen",
   ]);
   assert.doesNotMatch(german, /Bundeshaushalt/);
   assert.match(english, /Award-winning/);
@@ -514,21 +514,22 @@ test("renders bilingual profile pages with positioning, evidence, and role fit",
   ]);
 
   assertIncludesAll(english, [
-    "Applied AI Architect &amp; Executive Advisor",
+    "AI Architect &amp; Creative Director",
     "Multidisciplinary expertise. Single-minded focus.",
-    "deployed systems, adopted capabilities and clear market communication",
-    "Freelance first. Open to exceptional missions.",
+    "I advise executives, design products, build AI systems, develop brands and teach teams how to use emerging technologies.",
+    "Executive Advisor | AI Architect | Creative Director",
     "Also open to an exceptional permanent role.",
     "multidisciplinary know-how",
     "Bring your challenge. I will find at least one solution.",
     "Technical Deployment Lead",
+    "Keynotes &amp; Workshops · DE/EN",
     "PUBLIC RECOMMENDATIONS",
     "COBI",
   ]);
   assertIncludesAll(german, [
-    "Berater und Architekt für angewandte KI-Transformation",
+    "KI-Architekt &amp; Creative Director",
     "Viele Kompetenzen. Ein Ziel.",
-    "Freelance zuerst. Offen für außergewöhnliche Missionen.",
+    "Executive Advisor | AI Architect | Creative Director",
     "Auch offen für eine außergewöhnliche Festanstellung.",
     "multidisziplinärem Know-how",
     "Bringen Sie Ihre Herausforderung mit. Ich liefere mindestens eine Lösung.",
@@ -536,14 +537,12 @@ test("renders bilingual profile pages with positioning, evidence, and role fit",
     "ÖFFENTLICHE EMPFEHLUNGEN",
     "lang=\"de\"",
   ]);
-  assert.doesNotMatch(
-    english,
-    /Applied AI Architect &amp; Executive Advisor\.<\/h1>/,
-  );
-  assert.doesNotMatch(
-    german,
-    /Berater und Architekt für angewandte KI-Transformation\.<\/h1>/,
-  );
+  assert.match(english, /<h1>I solve business problems that don’t fit in one department<\/h1>/);
+  assert.match(german, /<h1>Ich löse geschäftliche Probleme, die über eine Abteilung hinausgehen<\/h1>/);
+  assertIncludesAll(german, [
+    'property="og:description" content="Ich löse geschäftliche Probleme',
+    'name="twitter:title" content="Elias Kouloures · KI-Architekt &amp; Creative Director"',
+  ]);
   assert.match(english, /"@type":"ProfilePage"/);
   assert.match(english, /href="\/profil\/"/);
   assert.match(german, /href="\/profile\/"/);
@@ -623,12 +622,13 @@ test("renders Why-How-What as native text, not baked image content", async () =>
   ]);
 
   for (const surface of [english, profileMd]) {
-    assertIncludesAll(surface, ["1,872 backers", "450+ press articles", "24 slides", "three launch scenarios", "360X"]);
+    assertIncludesAll(surface, ["1,872 backers", "$401,666", "$100,000", "organisations and brands", "international creative awards", "450+ press articles", "24 slides", "three launch scenarios", "360X"]);
   }
   for (const surface of [german, profilMd]) {
-    assertIncludesAll(surface, ["1.872 Unterstützer", "450+ Presseartikel", "24 Folien", "drei Szenarien", "360X"]);
+    assertIncludesAll(surface, ["1.872 Unterstützer", "401.666", "100.000", "Organisationen und Marken", "internationale Kreativpreise", "450+ Presseartikel", "24 Folien", "drei Szenarien", "360X"]);
   }
   for (const surface of [english, german, profileMd, profilMd]) {
+    assertIncludesAll(surface, ["Galapagos · ÆVE · Fractional CMO", "Samsung", "350+", "150+", "200+", "24 ", "Executive Advisor | AI Architect | Creative Director"]);
     assert.doesNotMatch(surface, /30-page keynote|30-seitige Keynote|€9M VC|9 Mio\. € VC|UHNWI|€6–7B|6–7 Mrd/);
   }
 
@@ -668,14 +668,14 @@ test("renders sixteen bilingual case studies while protecting confidential ident
     "ASU &amp; Max Planck",
     "Laisterdam Rijksmonument",
     "Beat Em Hub · Games Ground",
-    "From automating enquiries to leading AI and marketing.",
+    "From automating enquiries to leading marketing for ÆVE.",
     "1,872 backers",
     "35 jobs protected",
   ]);
   assertIncludesAll(german, [
     "16 vielschichtige Projekte",
     "Ich löse Herausforderungen mit Systemdenken, Kreativität und KI.",
-    "Von der automatisierten Anfrage zur Verantwortung für KI und Marketing.",
+    "Von der automatisierten Anfrage zur Marketingverantwortung für ÆVE.",
     "1.872 Unterstützer",
     "35 Arbeitsplätze gesichert",
   ]);
@@ -709,7 +709,7 @@ test("serves machine-readable markdown, llms, sitemap, and staging robots", asyn
   }
 
   assert.match(profile.headers.get("content-type") ?? "", /^text\/markdown/);
-  assert.match(await profile.text(), /Applied AI Architect & Executive Advisor/);
+  assert.match(await profile.text(), /AI Architect & Creative Director \| I solve business problems that don’t fit in one department \| Keynotes & Workshops · DE\/EN/);
   assert.match(await work.text(), /## Galapagos:/);
   const llmsText = await llms.text();
   assert.ok(llmsText.startsWith("# Elias Kouloures\n\n> "));
@@ -1040,10 +1040,7 @@ test("uses optimized desktop and mobile visual assets", async () => {
     new URL("../public/og.jpg", import.meta.url),
   );
   assert.ok(socialPreview.size < 400_000);
-  assert.match(
-    await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    /url: "\/og\.jpg"/,
-  );
+  assert.match(data, /url: "\/og\.jpg"/);
 });
 
 test("keeps English and German entry offers, case links and retrieval text in sync", async () => {
@@ -1066,24 +1063,24 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       ? [
           "Marketing generates enquiries. What happens next?",
           "proof of ownership",
-          "Samsung approved a 16-week rollout for 7,200 stores",
+          "Our team built a working prototype in eight days",
           "€13,000 in monthly fixed costs",
           "450+ press articles",
         ]
       : [
           "Das Marketing bringt Anfragen. Was passiert danach?",
           "Eigentumsnachweis",
-          "Samsung gab den 16-wöchigen Rollout für 7.200 Geschäfte",
+          "Unser Team entwickelte in acht Tagen einen funktionierenden Prototyp",
           "13.000 Euro Fixkosten",
           "450 Presseartikel",
         ];
     for (const surface of [diagnosis, solveMd]) assertIncludesAll(surface, summaries);
     const galapagos = portfolio.split('id="galapagos"')[1].split("</article>")[0];
     assertIncludesAll(galapagos, [
-      "ÆVE · Fractional Chief AI &amp; Marketing Officer",
+      "ÆVE · Fractional CMO",
       "<span>SOLVE</span><span>CREATE</span>",
     ]);
-    assertIncludesAll(workMd, ["ÆVE · Fractional Chief AI & Marketing Officer", "SOLVE / CREATE"]);
+    assertIncludesAll(workMd, ["ÆVE · Fractional CMO", "SOLVE / CREATE"]);
     const collection = [...portfolio.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
       .map((match) => JSON.parse(match[1]))
       .find((schema) => schema["@type"] === "CollectionPage");
@@ -1095,9 +1092,9 @@ test("keeps English and German entry offers, case links and retrieval text in sy
     assert.equal(collection.mainEntity.itemListElement.length, 16);
     for (const [position, id, en, de] of [
       [1, "cobi", "450+ press articles", "450+ Presseartikel"],
-      [2, "samsung", "16-week rollout approved", "16-wöchiger Rollout genehmigt"],
+      [2, "samsung", "7,200 target stores", "7.200 Zielstandorte"],
       [3, "eon", "€50,000 team engagement", "50.000 € Teamauftrag"],
-      [5, "360x", "2 qualification journeys", "2 Qualifizierungsprozesse"],
+      [5, "360x", "2 application paths", "2 Anmeldewege"],
       [6, "waldorf-future-lab", "4 AI assistants", "4 KI-Assistenten"],
       [7, "hazumfefer", "12 sales assets", "12 Vertriebsmedien"],
       [8, "berlin-hospitality", "20,000 subscribers", "20.000 Abonnenten"],
@@ -1140,7 +1137,8 @@ test("keeps English and German entry offers, case links and retrieval text in sy
     assertIncludesAll(workMd, [`## ${review.name}`, review.description, ...highlights]);
 
     for (const surface of [diagnosis, portfolio, solveMd, workMd]) {
-      assertIncludesAll(surface, ["ÆVE", "Pipedrive", "Lexware"]);
+      assertIncludesAll(surface, ["ÆVE", "Pipedrive", "Lexware", "Fractional CMO", lang === "en" ? "$401,666" : "401.666"]);
+      assert.doesNotMatch(surface, /16-week rollout|16-wöchige[nr]? Rollout|Investor acquisition target reached|Akquiseziel erreicht/);
       assert.doesNotMatch(surface, /19 [Mm]inut|98 ?% (?:accuracy|Genauigkeit)|150 (?:emails|E-Mails)|€0[.,]50|0,50 €/);
     }
     assert.match(solveMd, lang === "en" ? /PAID DIAGNOSIS/ : /KOSTENPFLICHTIGE ANALYSE/);

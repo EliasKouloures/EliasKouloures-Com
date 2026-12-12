@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Analytics } from "./components/Analytics";
-import { contact } from "./site-data";
+import { contact, profile, profilePreview } from "./site-data";
 import "./globals.css";
 
 const isProduction = process.env.SITE_IS_PRODUCTION === "true";
@@ -9,32 +9,11 @@ const isProduction = process.env.SITE_IS_PRODUCTION === "true";
 export const metadata: Metadata = {
   metadataBase: new URL("https://eliaskouloures.com"),
   title: {
-    default: "Elias Kouloures · Applied AI Architect & Executive Advisor",
+    default: `Elias Kouloures · ${profile.title.en}`,
     template: "%s · Elias Kouloures",
   },
-  description:
-    "Applied AI Architect & Executive Advisor. Complex AI and business challenges turned into deployed systems, adopted capability and clear market communication.",
-  openGraph: {
-    title: "Elias Kouloures · Applied AI Architect & Executive Advisor",
-    description:
-      "From ambiguity to deployed systems, adopted capability and market clarity.",
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1600,
-        height: 900,
-        alt: "Elias Kouloures — Applied AI Architect and Executive Advisor.",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Elias Kouloures · Applied AI Architect & Executive Advisor",
-    description:
-      "From ambiguity to deployed systems, adopted capability and market clarity.",
-    images: ["/og.jpg"],
-  },
+  description: profile.experience.en,
+  ...profilePreview("en"),
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -115,7 +94,7 @@ export default async function RootLayout({
               "@id": "https://eliaskouloures.com/#elias-kouloures",
               name: "Elias Kouloures",
               url: "https://eliaskouloures.com",
-              jobTitle: "Applied AI Architect & Executive Advisor",
+              jobTitle: profile.roles.split(" | "),
               homeLocation: {
                 "@type": "Place",
                 name: "Berlin, Germany",

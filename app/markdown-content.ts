@@ -1,5 +1,5 @@
 import { caseLabel, caseStudies, clientReferences, whyHowWhat } from "./authority-data";
-import { contact, services, type Language } from "./site-data";
+import { contact, profile, services, type Language } from "./site-data";
 
 export const canonicalOrigin = "https://eliaskouloures.com";
 
@@ -74,15 +74,12 @@ export function serviceMarkdown(slug: keyof typeof services) {
 export function profileMarkdown(language: Language) {
   const isGerman = language === "de";
   return [
-    `# ${
-      isGerman
-        ? "Elias Kouloures — Berater und Architekt für angewandte KI-Transformation"
-        : "Elias Kouloures — Applied AI Architect & Executive Advisor"
-    }`,
-    isGerman
-      ? "Ich verwandle komplexe, risikoreiche KI- und Business-Herausforderungen in funktionierende Systeme, gelebte Kompetenz und klare Marktkommunikation."
-      : "I turn ambiguous, high-stakes AI and business challenges into deployed systems, adopted capabilities and clear market communication.",
+    `# Elias Kouloures — ${profile.title[language]} | ${profile.headline[language]} | ${profile.formats}`,
     `Canonical: ${canonicalOrigin}/${isGerman ? "profil" : "profile"}/`,
+    "",
+    `## ${isGerman ? "Berufserfahrung · Selbstständig seit 2014" : "Experience · Self-employed since 2014"}`,
+    profile.roles,
+    profile.experience[language],
     "",
     "## WHY",
     isGerman
@@ -116,10 +113,10 @@ export function profileMarkdown(language: Language) {
     ),
     "",
     `## ${isGerman ? "Eckdaten" : "Selected facts"}`,
-    isGerman ? "- 350+ Projekte" : "- 350+ engagements and projects",
-    isGerman ? "- 150+ europäische Marken" : "- 150+ European brands",
+    isGerman ? "- 350+ Projekte" : "- 350+ projects",
+    isGerman ? "- 150+ Organisationen und Marken" : "- 150+ organisations and brands",
     isGerman ? "- 200+ Keynotes und Workshops" : "- 200+ keynotes and workshops",
-    isGerman ? "- 24 internationale Auszeichnungen" : "- 24 international awards",
+    isGerman ? "- 24 internationale Kreativpreise" : "- 24 international creative awards",
     isGerman ? "- Berlin, Muttersprachen Deutsch und Englisch" : "- Berlin-based, native German and English",
     "",
     `## ${isGerman ? "Zusammenarbeit" : "Ways to work together"}`,

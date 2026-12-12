@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ProfilePage } from "../components/ProfilePage";
+import { profile, profilePreview } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "KI-Architekt & Executive Advisor in Berlin",
-  description:
-    "Lernen Sie Elias Kouloures kennen. Erfahrung in KI-Projekten, strategischer Beratung, Weiterbildung und kreativer Technologie in Deutschland und Europa.",
+  title: `${profile.title.de} in Berlin`,
+  description: `${profile.headline.de} | ${profile.formats}`,
+  ...profilePreview("de"),
   alternates: {
     canonical: "/profil/",
     languages: { en: "/profile/", de: "/profil/", "x-default": "/profile/" },
@@ -23,7 +24,7 @@ export default function GermanProfilePage() {
             "@type": "ProfilePage",
             "@id": "https://eliaskouloures.com/profil/#page",
             url: "https://eliaskouloures.com/profil/",
-            name: "Elias Kouloures · Architekt für angewandte KI & Executive Advisor",
+            name: `Elias Kouloures · ${profile.title.de}`,
             inLanguage: "de",
             mainEntity: {
               "@id": "https://eliaskouloures.com/#elias-kouloures",

@@ -7,7 +7,7 @@ import { SiteHeader } from "./components/SiteHeader";
 import { getTestimonials } from "./authority-data";
 import { ProjectLinks } from "./components/ProjectLinks";
 import { TestimonialProject } from "./components/TestimonialGrid";
-import { contact, landingStacks, landingTestimonials } from "./site-data";
+import { contact, landingStacks, landingTestimonials, profile } from "./site-data";
 
 export const metadata: Metadata = {
   title: "AI Consulting, Training & Creative Technology",
@@ -31,7 +31,7 @@ export default function Home() {
             url: "https://eliaskouloures.com",
             name: "Elias Kouloures",
             description:
-              "Applied AI architecture, executive advisory, AI enablement and creative technology.",
+              profile.experience.en,
             inLanguage: ["en", "de"],
             publisher: {
               "@id": "https://eliaskouloures.com/#elias-kouloures",
@@ -44,7 +44,7 @@ export default function Home() {
       <section className="landing-content">
         <div className="shell">
           <div className="landing-heading">
-            <p className="eyebrow">SENIOR ADVISOR · GROWTH · INNOVATION · AI</p>
+            <p className="eyebrow">{profile.roles}</p>
             <h1>How may I help you?</h1>
           </div>
 
@@ -101,20 +101,12 @@ export default function Home() {
         <div className="shell">
           <div className="landing-authority-grid">
             <div>
-              <p className="eyebrow">
-                APPLIED AI ARCHITECT · EXECUTIVE ADVISOR
-              </p>
-              <h2>
-                From ambiguity to deployed systems, adopted capability and
-                market clarity.
-              </h2>
+              <p className="eyebrow">{profile.title.en}</p>
+              <h2>{profile.headline.en}</h2>
             </div>
             <div className="landing-authority-copy">
-              <p>
-                Berlin-based and native in German and English. I combine
-                first-principles systems thinking with AI, business, strategy,
-                communication and creativity—built for DACH and EU realities.
-              </p>
+              <p>{profile.experience.en}</p>
+              <p>{profile.formats}</p>
               <div className="authority-links">
                 <Link href="/profile/">
                   Profile <span aria-hidden="true">↗</span>
@@ -133,10 +125,10 @@ export default function Home() {
           </div>
 
           <div className="landing-proof-grid">
-            <div><strong>350+</strong><span>engagements</span></div>
-            <div><strong>150+</strong><span>European brands</span></div>
+            <div><strong>350+</strong><span>projects</span></div>
+            <div><strong>150+</strong><span>organisations and brands</span></div>
             <div><strong>200+</strong><span>keynotes &amp; workshops</span></div>
-            <div><strong>24</strong><span>international awards</span></div>
+            <div><strong>24</strong><span>international creative awards</span></div>
           </div>
 
           <nav className="project-languages" aria-label="Project language · Projektsprache">

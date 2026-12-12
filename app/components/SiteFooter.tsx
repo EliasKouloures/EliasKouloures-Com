@@ -1,5 +1,5 @@
 import { Link } from "./StaticLink";
-import { contact, type Language } from "../site-data";
+import { contact, profile, type Language } from "../site-data";
 
 type SiteFooterProps = {
   language?: Language;
@@ -16,9 +16,10 @@ export function SiteFooter({ language = "en" }: SiteFooterProps) {
             ELIAS KOULOURES
           </Link>
           <p>
+            {profile.title[language]}.{" "}
             {isGerman
-              ? "Berater und Architekt für angewandte KI-Transformation. Berlin-basiert, DACH- und EU-fokussiert. Nativ auf Deutsch und Englisch."
-              : "Applied AI Architect & Executive Advisor. Berlin-based, DACH- and EU-focused. Native in German and English."}
+              ? "Berlin-basiert, DACH- und EU-fokussiert. Nativ auf Deutsch und Englisch."
+              : "Berlin-based, DACH- and EU-focused. Native in German and English."}
           </p>
         </div>
 

@@ -73,6 +73,39 @@ export type ServicePageData = {
   closingText: string;
 };
 
+export const profile = {
+  title: { en: "AI Architect & Creative Director", de: "KI-Architekt & Creative Director" },
+  headline: {
+    en: "I solve business problems that don’t fit in one department",
+    de: "Ich löse geschäftliche Probleme, die über eine Abteilung hinausgehen",
+  },
+  formats: "Keynotes & Workshops · DE/EN",
+  roles: "Executive Advisor | AI Architect | Creative Director",
+  experience: {
+    en: "I solve complex business problems across strategy, technology and creativity. I advise executives, design products, build AI systems, develop brands and teach teams how to use emerging technologies.",
+    de: "Ich löse komplexe Geschäftsprobleme mit Strategie, Technologie und Kreativität. Ich berate Führungskräfte, konzipiere Produkte, baue KI-Systeme, entwickle Marken und zeige Teams, wie sie neue Technologien einsetzen.",
+  },
+};
+
+export function profilePreview(language: Language) {
+  const title = `Elias Kouloures · ${profile.title[language]}`;
+  const description = `${profile.headline[language]} | ${profile.formats}`;
+  return {
+    openGraph: {
+      title,
+      description,
+      images: [{ url: "/og.jpg", width: 1600, height: 900, alt: title }],
+      type: "website" as const,
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: ["/og.jpg"],
+    },
+  };
+}
+
 export const contact = {
   email: "Elias.Kouloures@gmail.com",
   calendar: "https://calendar.app.google/ANb76KDuvg4J7LS28",
@@ -137,7 +170,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Award-winning",
-        label: "24 international awards across creative and innovation work.",
+        label: "24 international creative awards.",
       },
       {
         value: "1,872 backers",
@@ -149,7 +182,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "8-day prototype",
-        label: "Samsung approved a 16-week rollout of the AI sales assistant.",
+        label: "Our team built a prototype for Samsung’s retail sales teams.",
       },
       {
         value: "10-day sprint",
@@ -198,19 +231,19 @@ export const services: Record<string, ServicePageData> = {
         caseId: "galapagos",
         situation: "Marketing generates enquiries. What happens next?",
         title: "Galapagos",
-        text: "For ÆVE, I connected brand positioning, acquisition campaigns and AI-assisted sales with Pipedrive and Lexware, giving the team a clear next step and management visibility into bookings and payments.",
+        text: "As Fractional CMO for Galapagos, I repositioned ÆVE, built its website and ran acquisition campaigns. I connected AI-assisted sales with Pipedrive and Lexware to track enquiries, bookings and payments.",
       },
       {
         caseId: "360x",
         situation: "A marketplace needs both buyers and sellers",
         title: "Commerzbank · 360X",
-        text: "With Try No Agency, I designed two paths through the 360X website. Investors could specify how much they wanted to invest. Asset owners could submit proof of ownership.",
+        text: "With Try No Agency, I designed two application paths for the 360X website and wrote the English copy. Investors could specify how much they wanted to invest. Asset owners could submit proof of ownership.",
       },
       {
         caseId: "samsung",
         situation: "Sales teams need product answers on the spot",
         title: "Samsung",
-        text: "I turned product spreadsheets into a working AI sales assistant in eight days. Samsung approved a 16-week rollout for 7,200 stores in Germany.",
+        text: "I structured product data and wrote instructions for Samsung’s AI sales assistant. Our team built a working prototype in eight days. The target was 7,200 stores in Germany.",
       },
       {
         caseId: "berlin-hospitality",
@@ -222,7 +255,7 @@ export const services: Record<string, ServicePageData> = {
         caseId: "cobi",
         situation: "A new product is hard to explain",
         title: "COBI",
-        text: "I positioned COBI as an upgrade for the bike you already own, wrote the Kickstarter campaign and led international PR. Backers pledged over $401,000. COBI reported 450+ press articles.",
+        text: "I positioned COBI as an upgrade for the bike you already own, wrote the Kickstarter campaign and led international PR. 1,872 backers pledged $401,666 against a $100,000 goal. COBI reported 450+ press articles.",
       },
       {
         title: "AI systems",
@@ -313,7 +346,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Preisgekrönt",
-        label: "24 internationale Awards für Kreation und Innovation.",
+        label: "24 internationale Kreativpreise.",
       },
       {
         value: "1.872 Unterstützer",
@@ -325,7 +358,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "Prototyp in 8 Tagen",
-        label: "Samsung gab den 16-wöchigen Rollout des KI-Verkaufsassistenten frei.",
+        label: "Unser Team entwickelte einen KI-Verkaufsassistenten für Samsung.",
       },
       {
         value: "10 Tage Entwicklung",
@@ -375,19 +408,19 @@ export const services: Record<string, ServicePageData> = {
         caseId: "galapagos",
         situation: "Das Marketing bringt Anfragen. Was passiert danach?",
         title: "Galapagos",
-        text: "Für ÆVE verband ich Markenpositionierung, Akquisekampagnen und KI-gestützten Vertrieb mit Pipedrive und Lexware. Das Team sieht den nächsten Schritt, die Geschäftsführung den Buchungs- und Zahlungsstand.",
+        text: "Als Fractional CMO für Galapagos positionierte ich ÆVE neu, erstellte die Website und steuerte die Akquisekampagnen. Ich verband den KI-gestützten Vertrieb mit Pipedrive und Lexware, um Anfragen, Buchungen und Zahlungen nachzuverfolgen.",
       },
       {
         caseId: "360x",
         situation: "Ein Marktplatz braucht Käufer und Verkäufer",
         title: "Commerzbank · 360X",
-        text: "Mit Try No Agency konzipierte ich zwei Wege durch die 360X-Website. Anleger konnten ihre Investitionssumme angeben, Eigentümer ihren Eigentumsnachweis einreichen.",
+        text: "Mit Try No Agency konzipierte ich zwei Anmeldewege für die 360X-Website und schrieb die englischen Texte. Anleger konnten ihre Investitionssumme angeben, Eigentümer ihren Eigentumsnachweis einreichen.",
       },
       {
         caseId: "samsung",
         situation: "Verkaufsteams brauchen sofort Produktwissen",
         title: "Samsung",
-        text: "Aus Produkttabellen entwickelte ich in acht Tagen einen funktionierenden KI-Verkaufsassistenten. Samsung gab den 16-wöchigen Rollout für 7.200 Geschäfte in Deutschland frei.",
+        text: "Ich strukturierte Produktdaten und schrieb die Anweisungen für Samsungs KI-Verkaufsassistenten. Unser Team entwickelte in acht Tagen einen funktionierenden Prototyp. Ziel waren 7.200 Geschäfte in Deutschland.",
       },
       {
         caseId: "berlin-hospitality",
@@ -399,7 +432,7 @@ export const services: Record<string, ServicePageData> = {
         caseId: "cobi",
         situation: "Das neue Produkt ist schwer zu erklären",
         title: "COBI",
-        text: "Ich positionierte COBI als Upgrade fürs eigene Fahrrad, schrieb die Kickstarter-Texte und leitete die internationale Pressearbeit. Unterstützer sagten über 401.000 US-Dollar zu. COBI meldete über 450 Presseartikel.",
+        text: "Ich positionierte COBI als Upgrade fürs eigene Fahrrad, schrieb die Kickstarter-Texte und leitete die internationale Pressearbeit. 1.872 Unterstützer sagten 401.666 US-Dollar zu. Das Ziel lag bei 100.000 US-Dollar. COBI meldete über 450 Presseartikel.",
       },
       {
         title: "KI-Systeme",
@@ -461,7 +494,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Proven at scale",
-        label: "More than 200 keynotes and workshops.",
+        label: "200+ keynotes and workshops.",
       },
       {
         value: "Clear at every level",
@@ -645,7 +678,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Vielfach bewährt",
-        label: "Mehr als 200 Keynotes und Workshops.",
+        label: "200+ Keynotes und Workshops.",
       },
       {
         value: "Klar auf jedem Niveau",
@@ -842,11 +875,11 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "Proven in practice",
-        label: "More than 350 completed engagements.",
+        label: "350+ completed projects.",
       },
       {
         value: "Trusted across Europe",
-        label: "Work for more than 150 European brands.",
+        label: "Work for 150+ organisations and brands.",
       },
     ],
     capabilityHeading:
@@ -965,15 +998,15 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "Preisgekrönt",
-        label: "24 internationale Kreativ-Awards.",
+        label: "24 internationale Kreativpreise.",
       },
       {
         value: "Vielfach bewährt",
-        label: "Mehr als 350 abgeschlossene Mandate.",
+        label: "350+ abgeschlossene Projekte.",
       },
       {
         value: "Europaweit vertraut",
-        label: "Arbeit für mehr als 150 europäische Marken.",
+        label: "Arbeit für 150+ Organisationen und Marken.",
       },
     ],
     capabilityHeading:

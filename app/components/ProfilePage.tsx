@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Link } from "./StaticLink";
 import { whyHowWhat } from "../authority-data";
 import { ProjectLinks } from "./ProjectLinks";
-import { contact, type Language } from "../site-data";
+import { contact, profile, type Language } from "../site-data";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TestimonialGrid } from "./TestimonialGrid";
@@ -35,21 +35,9 @@ export function ProfilePage({ language }: ProfilePageProps) {
 
       <section className="authority-hero image-section" style={heroStyle}>
         <div className="shell authority-hero-inner">
-          <p className="eyebrow">
-            {isGerman
-              ? "BERLIN · DACH & EU · FREIBERUFLICH SEIT 2014"
-              : "BERLIN · DACH & EU · FREELANCE SINCE 2014"}
-          </p>
-          <h1>
-            {isGerman
-              ? "Berater und Architekt für angewandte KI-Transformation"
-              : "Applied AI Architect & Executive Advisor"}
-          </h1>
-          <p className="authority-lede">
-            {isGerman
-              ? "Ich verwandle komplexe, risikoreiche KI- und Business-Herausforderungen in funktionierende Systeme, gelebte Kompetenz und klare Marktkommunikation."
-              : "I turn ambiguous, high-stakes AI and business challenges into deployed systems, adopted capabilities and clear market communication."}
-          </p>
+          <p className="eyebrow">{profile.title[language]}</p>
+          <h1>{profile.headline[language]}</h1>
+          <p className="authority-lede">{profile.formats}</p>
           <div className="hero-actions">
             <a
               className="button"
@@ -83,11 +71,11 @@ export function ProfilePage({ language }: ProfilePageProps) {
         <div className="shell proof-grid authority-proof">
           <div className="proof-item">
             <strong>350+</strong>
-            <span>{isGerman ? "Mandate und Projekte" : "Engagements and projects"}</span>
+            <span>{isGerman ? "Projekte" : "projects"}</span>
           </div>
           <div className="proof-item">
             <strong>150+</strong>
-            <span>{isGerman ? "europäische Marken" : "European brands"}</span>
+            <span>{isGerman ? "Organisationen und Marken" : "organisations and brands"}</span>
           </div>
           <div className="proof-item">
             <strong>200+</strong>
@@ -95,7 +83,7 @@ export function ProfilePage({ language }: ProfilePageProps) {
           </div>
           <div className="proof-item">
             <strong>24</strong>
-            <span>{isGerman ? "internationale Awards" : "international awards"}</span>
+            <span>{isGerman ? "internationale Kreativpreise" : "international creative awards"}</span>
           </div>
         </div>
       </section>
@@ -192,18 +180,12 @@ export function ProfilePage({ language }: ProfilePageProps) {
         <div className="shell role-fit-grid">
           <div className="section-heading">
             <p className="eyebrow">
-              {isGerman ? "ZUSAMMENARBEIT" : "WAYS TO WORK TOGETHER"}
-            </p>
-            <h2>
               {isGerman
-                ? "Freelance zuerst. Offen für außergewöhnliche Missionen."
-                : "Freelance first. Open to exceptional missions."}
-            </h2>
-            <p>
-              {isGerman
-                ? "Berlin-basiert, DACH- und EU-fokussiert, nativ auf Deutsch und Englisch. Verfügbar für hochwertige Projekte, Fractional- und Interim-Rollen sowie Keynotes und Workshops."
-                : "Berlin-based, DACH- and EU-focused, native in German and English. Available for high-value projects, fractional and interim leadership, keynotes and workshops."}
+                ? "BERUFSERFAHRUNG · SELBSTSTÄNDIG SEIT 2014 · BERLIN"
+                : "EXPERIENCE · SELF-EMPLOYED SINCE 2014 · BERLIN"}
             </p>
+            <h2>{profile.roles}</h2>
+            <p>{profile.experience[language]}</p>
           </div>
           <div className="role-fit-panel">
             <h3>
@@ -231,7 +213,7 @@ export function ProfilePage({ language }: ProfilePageProps) {
         <div className="shell">
           <div className="section-heading compact">
             <p className="eyebrow">
-              {isGerman ? "AUSGEWÄHLTE KONTEXTE" : "SELECTED CONTEXTS"}
+              {isGerman ? "AUSGEWÄHLTE PROJEKTE" : "SELECTED WORK"}
             </p>
             <h2>
               {isGerman

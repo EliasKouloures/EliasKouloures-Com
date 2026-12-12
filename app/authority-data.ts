@@ -141,8 +141,8 @@ export const caseStudies: CaseStudy[] = [
       de: "Ich stellte ein Versprechen ins Zentrum der Kampagne. Mach mehr aus dem Fahrrad, das du schon hast. Ich übersetzte die Technologie in konkrete Fahrerlebnisse, konzipierte die Kickstarter-Kampagne, schrieb die Verkaufstexte und steuerte die internationale Pressearbeit.",
     },
     result: {
-      en: "1,872 backers pledged over $401,000. 103 days after the campaign, COBI reported 450+ press articles, 260+ industry enquiries and €5 million in funding from 13 investors.",
-      de: "1.872 Unterstützer sagten über 401.000 US-Dollar zu. 103 Tage nach der Kampagne meldete COBI über 450 Presseartikel, mehr als 260 Anfragen aus der Branche und fünf Millionen Euro von 13 Investoren.",
+      en: "1,872 backers pledged $401,666 against a $100,000 goal. 103 days after the campaign, COBI reported 450+ press articles, 260+ industry enquiries and €5 million in funding from 13 investors.",
+      de: "1.872 Unterstützer sagten 401.666 US-Dollar zu. Das Ziel lag bei 100.000 US-Dollar. 103 Tage nach der Kampagne meldete COBI über 450 Presseartikel, mehr als 260 Anfragen aus der Branche und fünf Millionen Euro von 13 Investoren.",
     },
     metrics: {
       en: ["1,872 backers", "4× funding goal", "450+ press articles"],
@@ -158,24 +158,24 @@ export const caseStudies: CaseStudy[] = [
       de: "KI-Entwicklung · Wissensarchitektur · Verkaufsunterstützung",
     },
     title: {
-      en: "An AI sales assistant for 7,200 stores. A working prototype in eight days.",
-      de: "Ein KI-Verkaufsassistent für 7.200 Geschäfte. Der Prototyp stand nach acht Tagen.",
+      en: "An AI sales assistant for Samsung. Our team built a working prototype in eight days.",
+      de: "Ein KI-Verkaufsassistent für Samsung. Unser Team entwickelte in acht Tagen einen funktionierenden Prototyp.",
     },
     bottleneck: {
       en: "Samsung needed sales staff across Germany to answer questions about new products from day one. In-person training alone couldn’t reach every store in time.",
       de: "Das Verkaufspersonal sollte ab dem ersten Tag Fragen zu neuen Samsung-Produkten beantworten können. Mit Präsenzschulungen allein ließen sich nicht alle Geschäfte rechtzeitig erreichen.",
     },
     execution: {
-      en: "I designed the product and its AI architecture, converted product spreadsheets into a structured knowledge base and built a multimodal sales assistant. Staff could ask product questions, retrieve relevant information and flag answers that needed improvement.",
-      de: "Ich entwickelte das Produkt und seine KI-Architektur, überführte Produkttabellen in eine strukturierte Wissensdatenbank und programmierte einen multimodalen Verkaufsassistenten. Mitarbeitende konnten Produktfragen stellen, gezielt Informationen abrufen und verbesserungsbedürftige Antworten melden.",
+      en: "I designed the assistant’s user experience, structured the product data and wrote the instructions for the AI. I worked with the development team to test how the assistant answered product questions by text and voice.",
+      de: "Ich konzipierte die Benutzerführung, strukturierte die Produktdaten und schrieb die Anweisungen für die KI. Gemeinsam mit dem Entwicklungsteam testete ich, wie der Assistent Produktfragen per Text und Sprache beantwortete.",
     },
     result: {
-      en: "I presented the working prototype and implementation plan to Samsung’s leadership. They approved a 16-week rollout.",
-      de: "Ich präsentierte der Samsung-Geschäftsführung den Prototyp und den Umsetzungsplan. Sie gab den 16-wöchigen Rollout frei.",
+      en: "We developed a prototype and proposed a 16-week pilot to test it with sales staff. The long-term target was 7,200 stores in Germany.",
+      de: "Wir entwickelten einen Prototyp und schlugen einen 16-wöchigen Praxistest mit Verkaufsteams vor. Langfristig sollte der Assistent in 7.200 Geschäften in Deutschland zum Einsatz kommen.",
     },
     metrics: {
-      en: ["8-day prototype", "7,200 target stores", "16-week rollout approved"],
-      de: ["8 Tage bis zum Prototyp", "7.200 Zielstandorte", "16-wöchiger Rollout genehmigt"],
+      en: ["8-day prototype", "7,200 target stores", "16-week pilot proposed"],
+      de: ["8 Tage bis zum Prototyp", "7.200 Zielstandorte", "16 Wochen Pilotphase vorgeschlagen"],
     },
     pillars: ["SOLVE", "EDUCATE"],
   },
@@ -212,12 +212,12 @@ export const caseStudies: CaseStudy[] = [
     id: "galapagos",
     client: "Galapagos",
     domain: {
-      en: "ÆVE · Fractional Chief AI & Marketing Officer",
-      de: "ÆVE · Fractional Chief AI & Marketing Officer",
+      en: "ÆVE · Fractional CMO",
+      de: "ÆVE · Fractional CMO",
     },
     title: {
-      en: "From automating enquiries to leading AI and marketing.",
-      de: "Von der automatisierten Anfrage zur Verantwortung für KI und Marketing.",
+      en: "From automating enquiries to leading marketing for ÆVE.",
+      de: "Von der automatisierten Anfrage zur Marketingverantwortung für ÆVE.",
     },
     bottleneck: {
       en: "More advertising would generate more enquiries. But who would follow up, which offers would turn into bookings and how would management know what worked?",
@@ -257,12 +257,12 @@ export const caseStudies: CaseStudy[] = [
       de: "Mit Try No Agency entwickelte ich Strategie, Struktur und englische Texte für die Website. Ich konzipierte zwei Anmeldewege. Professionelle Anleger konnten angeben, worin und wie viel sie investieren wollten. Eigentümer konnten ihren Eigentumsnachweis einreichen.",
     },
     result: {
-      en: "Within ten days, I delivered the website concept and first draft of the copy. The pre-launch campaign reached its target of five to ten high-net-worth investors.",
-      de: "Nach zehn Tagen lagen das Website-Konzept und der erste Textentwurf vor. Die Vorabkampagne erreichte ihr Ziel von fünf bis zehn vermögenden Investoren.",
+      en: "Within ten days, I delivered the website concept and the first draft of the English copy for both application paths.",
+      de: "Nach zehn Tagen lagen das Website-Konzept und der erste Entwurf der englischen Texte für beide Anmeldewege vor.",
     },
     metrics: {
-      en: ["10-day sprint", "2 qualification journeys", "Investor acquisition target reached"],
-      de: ["10 Tage Entwicklungszeit", "2 Qualifizierungsprozesse", "Akquiseziel erreicht"],
+      en: ["10-day sprint", "2 application paths", "English website copy"],
+      de: ["10 Tage für das Konzept", "2 Anmeldewege", "Englische Website-Texte"],
     },
     pillars: ["SOLVE", "CREATE"],
   },
@@ -683,6 +683,20 @@ export const whyHowWhat = {
       },
       proof: [
         {
+          title: { en: "Galapagos · ÆVE · Fractional CMO", de: "Galapagos · ÆVE · Fractional CMO" },
+          detail: {
+            en: "I automated enquiry handling, repositioned ÆVE, built its website and connected marketing, sales and payment tracking.",
+            de: "Ich automatisierte die Bearbeitung von Anfragen, positionierte ÆVE neu, erstellte die Website und verband Marketing, Vertrieb und Zahlungsabgleich.",
+          },
+        },
+        {
+          title: { en: "Samsung AI sales assistant", de: "KI-Verkaufsassistent für Samsung" },
+          detail: {
+            en: "I structured the product knowledge and wrote the AI instructions. Our team built a prototype in eight days. The target was 7,200 stores.",
+            de: "Ich strukturierte das Produktwissen und schrieb die KI-Anweisungen. Unser Team entwickelte in acht Tagen einen Prototyp. Ziel waren 7.200 Geschäfte.",
+          },
+        },
+        {
           title: { en: "Rescued Berlin hospitality venue", de: "Berliner Gastronomiebetrieb gerettet" },
           detail: {
             en: "I turned the venue into a livestreaming studio using existing equipment. We covered €13,000 in monthly fixed costs and protected 35 jobs.",
@@ -706,15 +720,15 @@ export const whyHowWhat = {
         {
           title: { en: "COBI on Kickstarter", de: "COBI auf Kickstarter" },
           detail: {
-            en: "1,872 backers pledged over $401,000. COBI reported 450+ press articles.",
-            de: "1.872 Unterstützer sagten über 401.000 US-Dollar zu. COBI meldete 450+ Presseartikel.",
+            en: "1,872 backers pledged $401,666 against a $100,000 goal. COBI reported 450+ press articles.",
+            de: "1.872 Unterstützer sagten 401.666 US-Dollar zu. Das Ziel lag bei 100.000 US-Dollar. COBI meldete 450+ Presseartikel.",
           },
         },
         {
           title: { en: "360X fintech website", de: "Fintech-Website für 360X" },
           detail: {
-            en: "With Try No Agency, I designed separate application paths for investors and asset owners.",
-            de: "Mit Try No Agency entwickelte ich getrennte Anmeldewege für Anleger und Eigentümer.",
+            en: "With Try No Agency, I designed two application paths for investors and asset owners and wrote the English website copy.",
+            de: "Mit Try No Agency konzipierte ich zwei Anmeldewege für Anleger und Eigentümer und schrieb die englischen Website-Texte.",
           },
         },
       ],
