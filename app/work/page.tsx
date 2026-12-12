@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { caseStudies } from "../authority-data";
+import { caseLabel, caseStudies } from "../authority-data";
 import { WorkPage } from "../components/WorkPage";
 
 export const metadata: Metadata = {
   title: "AI, Innovation & Business Transformation Projects",
   description:
-    "Explore 12 projects by Elias Kouloures, from CRM automation and AI workshops to venture launches. See the problem, the work and the result in each case.",
+    `Explore ${caseStudies.length} projects by Elias Kouloures, from M&A due diligence and CRM automation to AI workshops and venture launches. See the work and results.`,
   alternates: {
     canonical: "/work/",
     languages: { en: "/work/", de: "/projekte/", "x-default": "/work/" },
@@ -32,8 +32,8 @@ export default function EnglishWorkPage() {
                 "@type": "ListItem",
                 position: index + 1,
                 url: `https://eliaskouloures.com/work/#${item.id}`,
-                name: `${item.client}: ${item.title.en}`,
-                description: item.id === "galapagos" ? item.result.en : undefined,
+                name: `${caseLabel(item, "en")}: ${item.title.en}`,
+                description: item.id === "galapagos" || item.id === "acquisition-review" ? item.result.en : undefined,
               })),
             },
           }),

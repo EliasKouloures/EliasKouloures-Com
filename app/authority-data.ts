@@ -9,15 +9,20 @@ export type Testimonial = {
 
 export type CaseStudy = {
   id: string;
-  client: string;
+  client: string | Record<Language, string>;
   domain: Record<Language, string>;
   title: Record<Language, string>;
   bottleneck: Record<Language, string>;
   execution: Record<Language, string>;
   result: Record<Language, string>;
   metrics: Record<Language, string[]>;
+  metricNote?: Record<Language, string>;
   pillars: Array<"SOLVE" | "EDUCATE" | "CREATE">;
 };
+
+export function caseLabel(item: CaseStudy, language: Language) {
+  return typeof item.client === "string" ? item.client : item.client[language];
+}
 
 export const testimonials: Testimonial[] = [
   {
@@ -112,7 +117,7 @@ export const testimonialIdsByService: Record<string, string[]> = {
   entwickeln: ["jack-mamais", "tom-acland", "florian-meimberg"],
 };
 
-export const caseStudies: CaseStudy[] = [
+export const clientReferences = [
   {
     id: "cobi",
     client: "COBI",
@@ -496,6 +501,46 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     pillars: ["CREATE"],
+  },
+] satisfies CaseStudy[];
+
+export const caseStudies: CaseStudy[] = [
+  ...clientReferences,
+  {
+    id: "acquisition-review",
+    client: {
+      en: "Confidential acquisition",
+      de: "Vertrauliche Firmenübernahme",
+    },
+    domain: {
+      en: "M&A due diligence · Business succession · AI strategy",
+      de: "M&A-Due-Diligence · Unternehmensnachfolge · KI-Strategie",
+    },
+    title: {
+      en: "Nearly €900,000 at stake. A year to decide.",
+      de: "Knapp 900.000 € standen auf dem Spiel. Ein Jahr gewonnen.",
+    },
+    bottleneck: {
+      en: "A prospective buyer asked me how AI could make an acquisition more profitable. Reviewing the offer, I discovered that he would personally guarantee bank loans while the seller retained operational control.",
+      de: "Ein Kaufinteressent fragte mich, wie KI die Übernahme eines Unternehmens rentabler machen könnte. Bei der Prüfung des Angebots stellte ich fest, dass er persönlich für Bankkredite bürgen sollte, während der Verkäufer die operative Kontrolle behielt.",
+    },
+    execution: {
+      en: "Across five rounds, I reconstructed the financials, examined shareholder agreements, tested the IT infrastructure assumptions and modelled alternative deal structures in Python. The purchase price, transaction costs and proposed guarantees put nearly €900,000 at risk. I developed a counteroffer linking personal liability to decision-making authority and part of the purchase price to handover milestones.",
+      de: "In fünf Analyserunden rekonstruierte ich die Finanzlage, prüfte Gesellschaftsverträge und IT-Risiken und modellierte alternative Kaufkonditionen in Python. Kaufpreis, Nebenkosten und vorgesehene Bürgschaften ergaben ein Gesamtrisiko von knapp 900.000 €. Mein Gegenvorschlag koppelte die persönliche Haftung an Mitspracherechte und die Freigabe eines Teils des Kaufpreises an konkrete Übergabeziele.",
+    },
+    result: {
+      en: "The parties agreed better terms in principle. The buyer gained a year to work alongside the seller before deciding whether to acquire the company. Both subsequently commissioned me to advise on business strategy, succession and AI implementation.",
+      de: "Beide Seiten verständigten sich grundsätzlich auf bessere Konditionen für den Käufer. Er gewann ein Jahr, um mit dem Verkäufer zusammenzuarbeiten, bevor er über den Kauf entscheidet. Anschließend beauftragten mich beide mit der Beratung zu Unternehmensstrategie, Nachfolge und KI-Einsatz.",
+    },
+    metrics: {
+      en: ["5 analytical rounds in 25 days", "12,000 simulations per option¹", "Follow-on mandate from both sides"],
+      de: ["5 Analyserunden in 25 Tagen", "12.000 Simulationen je Variante¹", "Folgeauftrag von beiden Seiten"],
+    },
+    metricNote: {
+      en: "¹ Final Monte Carlo model.",
+      de: "¹ Finales Monte-Carlo-Modell.",
+    },
+    pillars: ["SOLVE"],
   },
 ];
 

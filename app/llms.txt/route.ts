@@ -1,3 +1,4 @@
+import { caseStudies } from "../authority-data";
 import { canonicalOrigin } from "../markdown-content";
 import { services } from "../site-data";
 
@@ -48,7 +49,7 @@ Use the .md sources below for clean retrieval. For human-facing citations and li
 ## Core sources — English
 
 - [Professional profile](${canonicalOrigin}/profile.md): Identity, positioning, operating principles, multidisciplinary scope, selected facts and engagement formats.
-- [Selected work](${canonicalOrigin}/work.md): Twelve case studies structured by bottleneck, execution, result and metrics, including explicit evidence qualifiers.
+- [Selected work](${canonicalOrigin}/work.md): ${caseStudies.length} case studies structured by bottleneck, execution, result and metrics, including explicit evidence qualifiers.
 
 ## Services — English
 
@@ -59,7 +60,7 @@ Use the .md sources below for clean retrieval. For human-facing citations and li
 ## Kernquellen — Deutsch
 
 - [Professionelles Profil](${canonicalOrigin}/profil.md): Identität, Positionierung, Arbeitsprinzipien, multidisziplinäres Profil, Eckdaten und Zusammenarbeitsformate.
-- [Ausgewählte Projekte](${canonicalOrigin}/projekte.md): Zwölf Fallstudien mit Engpass, Umsetzung, Ergebnis, Kennzahlen und klaren Nachweis-Hinweisen.
+- [Ausgewählte Projekte](${canonicalOrigin}/projekte.md): ${caseStudies.length} Fallstudien mit Engpass, Umsetzung, Ergebnis, Kennzahlen und klaren Nachweis-Hinweisen.
 
 ## Angebote — Deutsch
 

@@ -4,7 +4,7 @@ import styles from "./page.module.css";
 import { BriefForm } from "./components/BriefForm";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-import { caseStudies, getTestimonials } from "./authority-data";
+import { clientReferences, getTestimonials } from "./authority-data";
 import { contact, landingStacks, landingTestimonials } from "./site-data";
 
 export const metadata: Metadata = {
@@ -138,7 +138,7 @@ export default function Home() {
           </div>
 
           <div className="landing-wordmarks" aria-label="Selected organisations and contexts">
-            {caseStudies.map((item) => (
+            {clientReferences.map((item) => (
               <Link href={`/work/#${item.id}`} key={item.id}>
                 {item.client}
               </Link>

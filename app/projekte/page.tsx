@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { caseStudies } from "../authority-data";
+import { caseLabel, caseStudies } from "../authority-data";
 import { WorkPage } from "../components/WorkPage";
 
 export const metadata: Metadata = {
   title: "Projekte für KI, Innovation & Transformation",
   description:
-    "12 Projekte von Elias Kouloures mit Ausgangslage, Umsetzung und Ergebnis. Von CRM-Automatisierung und KI-Workshops bis zum Start neuer Unternehmen.",
+    `${caseStudies.length} Projekte von Elias Kouloures mit Ausgangslage, Umsetzung und Ergebnis. Von M&A-Due-Diligence und CRM-Automatisierung bis zu KI-Workshops und Gründungen.`,
   alternates: {
     canonical: "/projekte/",
     languages: { en: "/work/", de: "/projekte/", "x-default": "/work/" },
@@ -32,8 +32,8 @@ export default function GermanWorkPage() {
                 "@type": "ListItem",
                 position: index + 1,
                 url: `https://eliaskouloures.com/projekte/#${item.id}`,
-                name: `${item.client}: ${item.title.de}`,
-                description: item.id === "galapagos" ? item.result.de : undefined,
+                name: `${caseLabel(item, "de")}: ${item.title.de}`,
+                description: item.id === "galapagos" || item.id === "acquisition-review" ? item.result.de : undefined,
               })),
             },
           }),

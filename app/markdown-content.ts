@@ -1,4 +1,4 @@
-import { caseStudies, whyHowWhat } from "./authority-data";
+import { caseLabel, caseStudies, whyHowWhat } from "./authority-data";
 import { contact, services, type Language } from "./site-data";
 
 export const canonicalOrigin = "https://eliaskouloures.com";
@@ -142,7 +142,7 @@ export function workMarkdown(language: Language) {
   ];
 
   const items = caseStudies.flatMap((item) => [
-    `## ${item.client}: ${item.title[language]}`,
+    `## ${caseLabel(item, language)}: ${item.title[language]}`,
     `${isGerman ? "Bereich" : "Domain"}: ${item.domain[language]}`,
     `${isGerman ? "Leistungen" : "Pillars"}: ${item.pillars.join(" / ")}`,
     `### ${isGerman ? "Engpass" : "Bottleneck"}`,
@@ -152,6 +152,7 @@ export function workMarkdown(language: Language) {
     `### ${isGerman ? "Ergebnis" : "Result"}`,
     item.result[language],
     `${isGerman ? "Eckdaten" : "Highlights"}: ${item.metrics[language].join(" · ")}`,
+    ...(item.metricNote ? [item.metricNote[language]] : []),
   ]);
 
   return [...intro, ...items].join("\n\n");

@@ -614,7 +614,7 @@ test("renders Why-How-What as native text, not baked image content", async () =>
   assert.doesNotMatch(german, /Elias_WHW-Kardashev_07-2026_V1/);
 });
 
-test("renders twelve detailed bilingual case studies without sensitive cases", async () => {
+test("renders thirteen bilingual case studies while protecting confidential identities", async () => {
   const [englishResponse, germanResponse] = await Promise.all([
     render("/work"),
     render("/projekte"),
@@ -628,6 +628,7 @@ test("renders twelve detailed bilingual case studies without sensitive cases", a
   ]);
 
   assertIncludesAll(english, [
+    "13 multifaceted cases",
     "COBI",
     "Samsung",
     "E.ON",
@@ -645,6 +646,7 @@ test("renders twelve detailed bilingual case studies without sensitive cases", a
     "35 jobs protected",
   ]);
   assertIncludesAll(german, [
+    "13 vielschichtige Projekte",
     "Ich löse Herausforderungen mit Systemdenken, Kreativität und KI.",
     "Von der automatisierten Anfrage zur Verantwortung für KI und Marketing.",
     "9 Mio. € VC-Runde in 6 Monaten",
@@ -694,6 +696,8 @@ test("serves machine-readable markdown, llms, sitemap, and staging robots", asyn
     "not legal advice or certification of regulatory compliance",
     "The three pillars form one connected practice, not separate businesses.",
     "Use the .md sources below for clean retrieval.",
+    "13 case studies",
+    "13 Fallstudien",
     "distinguish deployed work from proposals and prototypes",
     "past results from guarantees",
     "## Core sources — English",
@@ -1050,6 +1054,25 @@ test("keeps English and German entry offers, case links and retrieval text in sy
     assert.equal(project.url, `https://eliaskouloures.com/${work}/#galapagos`);
     assert.ok(workMd.includes(`## ${project.name}`));
     assert.ok(galapagos.includes(project.description) && workMd.includes(project.description));
+
+    assert.equal(collection.mainEntity.itemListElement.length, 13);
+    const review = collection.mainEntity.itemListElement[12];
+    const label = lang === "en" ? "Confidential acquisition" : "Vertrauliche Firmenübernahme";
+    const headline = lang === "en"
+      ? "Nearly €900,000 at stake. A year to decide."
+      : "Knapp 900.000 € standen auf dem Spiel. Ein Jahr gewonnen.";
+    assert.equal(review.position, 13);
+    assert.equal(review.url, `https://eliaskouloures.com/${work}/#acquisition-review`);
+    assert.equal(review.name, `${label}: ${headline}`);
+    assert.ok(review.description.includes(lang === "en" ? "agreed better terms in principle" : "verständigten sich grundsätzlich"));
+    assertIncludesAll(portfolio, ['href="#acquisition-review"', 'id="acquisition-review"']);
+    const article = portfolio.split('id="acquisition-review"')[1].split("</article>")[0];
+    const highlights = lang === "en"
+      ? ["5 analytical rounds in 25 days", "12,000 simulations per option¹", "Follow-on mandate from both sides", "¹ Final Monte Carlo model."]
+      : ["5 Analyserunden in 25 Tagen", "12.000 Simulationen je Variante¹", "Folgeauftrag von beiden Seiten", "¹ Finales Monte-Carlo-Modell."];
+    assertIncludesAll(article, [label, headline, "SOLVE", review.description, ...highlights]);
+    assertIncludesAll(workMd, [`## ${review.name}`, review.description, ...highlights]);
+
     for (const surface of [diagnosis, portfolio, solveMd, workMd]) {
       assertIncludesAll(surface, ["ÆVE", "Pipedrive", "Lexware"]);
       assert.doesNotMatch(surface, /19 [Mm]inut|98 ?% (?:accuracy|Genauigkeit)|150 (?:emails|E-Mails)|€0[.,]50|0,50 €/);
@@ -1089,6 +1112,11 @@ test("serves localised documents, unique metadata and a sitemap without guessed 
     const title = html.match(/<title>(.+?)<\/title>/)?.[1];
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert.ok(title?.endsWith("· Elias Kouloures") && description, pathname);
+    if (pathname === "/work/" || pathname === "/projekte/") {
+      assert.match(description, german ? /13 Projekte/ : /13 projects/);
+    } else {
+      assert.doesNotMatch(html, /acquisition-review|Confidential acquisition|Vertrauliche Firmenübernahme/, pathname);
+    }
     titles.add(title);
     descriptions.add(description);
   }

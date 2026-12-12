@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link } from "./StaticLink";
-import { caseStudies } from "../authority-data";
+import { caseLabel, caseStudies } from "../authority-data";
 import { contact, type Language } from "../site-data";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -46,13 +46,13 @@ export function WorkPage({ language }: WorkPageProps) {
           </h1>
           <p>
             {isGerman
-              ? "12 vielschichtige Projekte. Eine bewährte Methode: den echten Engpass offenlegen, nach Erstprinzipien bauen und Wirkung messbar machen."
-              : "12 multifaceted cases. One proven method: expose the real constraint, build from first principles and make the outcome measurable."}
+              ? `${caseStudies.length} vielschichtige Projekte. Eine bewährte Methode: den echten Engpass offenlegen, nach Erstprinzipien bauen und Wirkung messbar machen.`
+              : `${caseStudies.length} multifaceted cases. One proven method: expose the real constraint, build from first principles and make the outcome measurable.`}
           </p>
           <nav className="case-index" aria-label={isGerman ? "Projektübersicht" : "Case study index"}>
             {caseStudies.map((item) => (
               <a href={`#${item.id}`} key={item.id}>
-                {item.client}
+                {caseLabel(item, language)}
               </a>
             ))}
           </nav>
@@ -65,7 +65,7 @@ export function WorkPage({ language }: WorkPageProps) {
             <div className="shell case-study-grid">
               <header>
                 <p className="eyebrow">
-                  {String(index + 1).padStart(2, "0")} · {item.client}
+                  {String(index + 1).padStart(2, "0")} · {caseLabel(item, language)}
                 </p>
                 <p className="case-domain">{item.domain[language]}</p>
                 <h2>{item.title[language]}</h2>
@@ -94,6 +94,9 @@ export function WorkPage({ language }: WorkPageProps) {
                   <li key={metric}>{metric}</li>
                 ))}
               </ul>
+              {item.metricNote && (
+                <p className="case-metric-note">{item.metricNote[language]}</p>
+              )}
             </div>
           </article>
         ))}

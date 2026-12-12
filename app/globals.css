@@ -3181,6 +3181,10 @@ button:focus-visible {
     border-color 180ms ease;
 }
 
+.case-index a[href="#acquisition-review"] {
+  grid-column: 1 / -1;
+}
+
 .case-index a:hover,
 .case-index a:focus-visible {
   border-color: var(--teal);
@@ -3272,6 +3276,14 @@ button:focus-visible {
   font-size: clamp(1rem, 1.4vw, 1.3rem);
   font-weight: 540;
   letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.case-metric-note {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
   text-align: center;
 }
 
