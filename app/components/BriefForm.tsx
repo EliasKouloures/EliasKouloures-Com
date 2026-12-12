@@ -19,6 +19,8 @@ const copy = {
     toggleLabel: "Form language",
     name: "Name",
     email: "Work email",
+    emailMissing: "Enter your work email address.",
+    emailFormat: "Use an address like name@example.com.",
     organisation: "Organisation",
     challenge: "Challenge or desired outcome",
     timing: "Timing",
@@ -41,6 +43,8 @@ const copy = {
     toggleLabel: "Formularsprache",
     name: "Name",
     email: "Geschäftliche E-Mail",
+    emailMissing: "Geben Sie Ihre geschäftliche E-Mail-Adresse ein.",
+    emailFormat: "Verwenden Sie eine Adresse wie name@beispiel.de.",
     organisation: "Organisation",
     challenge: "Herausforderung oder Ziel",
     timing: "Zeitrahmen",
@@ -71,6 +75,9 @@ function readFormLanguage(): FormLanguage {
 export function BriefForm() {
   const preferred = useSyncExternalStore(noopSubscribe, readFormLanguage, () => null);
   const [chosen, setChosen] = useState<FormLanguage | null>(null);
+  const [emailError, setEmailError] = useState<
+    "emailMissing" | "emailFormat" | null
+  >(null);
   const [prepared, setPrepared] = useState<string | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
   const message = useRef<HTMLTextAreaElement>(null);
@@ -88,6 +95,23 @@ export function BriefForm() {
 
   const language = chosen ?? preferred;
   const t = copy[language];
+
+  function validateEmail({ validity }: HTMLInputElement) {
+    setEmailError(
+      validity.valid ? null : validity.valueMissing ? "emailMissing" : "emailFormat",
+    );
+  }
+
+  function handleInvalid(event: FormEvent<HTMLFormElement>) {
+    // Keep later native prompts from skipping past the inline email error.
+    const first = event.currentTarget.querySelector<HTMLInputElement>(":invalid");
+    if (first?.type !== "email") return;
+    event.preventDefault();
+    if (event.target === first) {
+      validateEmail(first);
+      first.focus();
+    }
+  }
 
   function prepareBrief(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -131,6 +155,7 @@ export function BriefForm() {
       className="brief-form"
       lang={language}
       onChange={() => setPrepared(null)}
+      onInvalid={handleInvalid}
       onSubmit={prepareBrief}
     >
       <div
@@ -158,10 +183,26 @@ export function BriefForm() {
           <span>{t.name}</span>
           <input autoComplete="name" name="name" required />
         </label>
-        <label>
-          <span>{t.email}</span>
-          <input autoComplete="email" name="email" required type="email" />
-        </label>
+        <div>
+          <label>
+            <span>{t.email}</span>
+            <input
+              autoComplete="email"
+              name="email"
+              required
+              type="email"
+              aria-invalid={emailError ? true : undefined}
+              aria-describedby={emailError ? "brief-email-error" : undefined}
+              onBlur={(event) => validateEmail(event.currentTarget)}
+              onChange={(event) => {
+                if (emailError) validateEmail(event.currentTarget);
+              }}
+            />
+          </label>
+          <span id="brief-email-error" aria-live="polite">
+            {emailError && t[emailError]}
+          </span>
+        </div>
         <label className="brief-form-wide">
           <span>
             {t.organisation}{" "}

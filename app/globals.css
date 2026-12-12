@@ -44,7 +44,7 @@
 :root {
   --ink: #f7f5f2;
   --muted: #b6b5c0;
-  --quiet: #73727e;
+  --quiet: #92919d;
   --night: #07070b;
   --night-soft: #0d0d14;
   --panel: rgba(19, 18, 27, 0.72);
@@ -1498,7 +1498,7 @@ button:focus-visible {
   justify-content: space-between;
   padding-top: 25px;
   border-top: 1px solid var(--line);
-  color: #62616c;
+  color: var(--quiet);
   font-size: 0.67rem;
 }
 
@@ -2759,6 +2759,7 @@ button:focus-visible {
 .brief-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 22px;
 }
 
@@ -2803,6 +2804,22 @@ button:focus-visible {
 
 .brief-form input::placeholder {
   color: var(--quiet);
+}
+
+.brief-form input[aria-invalid="true"] {
+  border-color: var(--magenta);
+}
+
+#brief-email-error {
+  display: block;
+  color: var(--magenta);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#brief-email-error:not(:empty) {
+  margin-top: 8px;
 }
 
 .brief-form input:focus-visible,
