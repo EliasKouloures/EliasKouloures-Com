@@ -3175,6 +3175,10 @@ button:focus-visible {
     flex-direction: column;
   }
 
+  .work-hero > .shell > p:last-of-type {
+    margin-bottom: 30px;
+  }
+
   .work-hero .case-index {
     margin-top: auto;
   }
@@ -3192,7 +3196,8 @@ button:focus-visible {
 
 .case-index {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
   margin-top: 45px;
   padding: 14px;
@@ -3209,7 +3214,7 @@ button:focus-visible {
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: 10px 12px;
+  padding: 10px 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.035);
@@ -3219,20 +3224,11 @@ button:focus-visible {
   letter-spacing: 0.04em;
   line-height: 1.25;
   text-align: center;
+  text-wrap: balance;
   transition:
     background 180ms ease,
     color 180ms ease,
     border-color 180ms ease;
-}
-
-.case-index a[href="#acquisition-review"] {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 1081px) {
-  .case-index a[href="#acquisition-review"] ~ a {
-    grid-column: span 2;
-  }
 }
 
 .case-index a:hover,
@@ -3402,10 +3398,6 @@ button:focus-visible {
   .case-narrative {
     margin-top: 60px;
   }
-
-  .case-index {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 760px) {
@@ -3510,10 +3502,6 @@ button:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
     padding: 10px;
-  }
-
-  .case-index a:last-child {
-    grid-column: 1 / -1;
   }
 
   .case-study {
