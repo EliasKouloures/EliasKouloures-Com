@@ -25,7 +25,7 @@ export function SiteHeader({
         <Link
           className="brand-lockup"
           href="/"
-          aria-label={`Elias Kouloures Applied AI Architect · Executive Advisor — ${isGerman ? "Startseite" : "Home"}`}
+          title={isGerman ? "Startseite" : "Home"}
         >
           <span>ELIAS KOULOURES</span>
           <span className="brand-role">
