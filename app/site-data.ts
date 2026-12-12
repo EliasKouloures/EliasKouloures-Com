@@ -196,9 +196,9 @@ export const services: Record<string, ServicePageData> = {
     work: [
       {
         caseId: "galapagos",
-        situation: "Enquiries are getting lost in the inbox",
+        situation: "Marketing generates enquiries. What happens next?",
         title: "Galapagos",
-        text: "I connected the incoming email workflow to Pipedrive. The system matches enquiries to existing records, routes eligible new opportunities and flags ambiguous cases for the team to review.",
+        text: "For ÆVE, I connected brand positioning, acquisition campaigns and AI-assisted sales with Pipedrive and Lexware, giving the team a clear next step and management visibility into bookings and payments.",
       },
       {
         caseId: "360x",
@@ -361,9 +361,9 @@ export const services: Record<string, ServicePageData> = {
     work: [
       {
         caseId: "galapagos",
-        situation: "Anfragen bleiben im Postfach liegen",
+        situation: "Das Marketing bringt Anfragen. Was passiert danach?",
         title: "Galapagos",
-        text: "Ich habe den E-Mail-Eingang mit Pipedrive verbunden. Das System ordnet Anfragen bestehenden Datensätzen zu, leitet geeignete neue Verkaufschancen weiter und legt unklare Fälle dem Team zur Prüfung vor.",
+        text: "Für ÆVE verband ich Markenpositionierung, Akquisekampagnen und KI-gestützten Vertrieb mit Pipedrive und Lexware. Das Team sieht den nächsten Schritt, die Geschäftsführung den Buchungs- und Zahlungsstand.",
       },
       {
         caseId: "360x",

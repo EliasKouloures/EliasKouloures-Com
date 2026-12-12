@@ -33,6 +33,7 @@ export default function EnglishWorkPage() {
                 position: index + 1,
                 url: `https://eliaskouloures.com/work/#${item.id}`,
                 name: `${item.client}: ${item.title.en}`,
+                description: item.id === "galapagos" ? item.result.en : undefined,
               })),
             },
           }),

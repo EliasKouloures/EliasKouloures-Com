@@ -232,7 +232,7 @@ test("renders paired English and German service pages", async () => {
     "Trust is earned through work others praise.",
     "Start with one bottleneck.",
     "one-page decision brief",
-    "flags ambiguous cases for the team to review",
+    "management visibility into bookings and payments",
   ]);
   assert.match(
     english,
@@ -266,7 +266,7 @@ test("renders paired English and German service pages", async () => {
     "Drei Arten der Zusammenarbeit. Unendlich flexibel anpassbar.",
     "Beginnen wir mit einem Engpass.",
     "einseitige Entscheidungsvorlage",
-    "legt unklare Fälle dem Team zur Prüfung vor",
+    "die Geschäftsführung den Buchungs- und Zahlungsstand",
   ]);
   assert.doesNotMatch(german, /Bundeshaushalt/);
   assert.match(english, /Award-winning/);
@@ -640,13 +640,13 @@ test("renders twelve detailed bilingual case studies without sensitive cases", a
     "ASU &amp; Max Planck",
     "Laisterdam Rijksmonument",
     "Beat Em Hub · Games Ground",
-    "Connecting the inbox to Pipedrive.",
+    "From automating enquiries to leading AI and marketing.",
     "€9M VC round within 6 months",
     "35 jobs protected",
   ]);
   assertIncludesAll(german, [
     "Ich löse Herausforderungen mit Systemdenken, Kreativität und KI.",
-    "Vom E-Mail-Eingang zu Pipedrive.",
+    "Von der automatisierten Anfrage zur Verantwortung für KI und Marketing.",
     "9 Mio. € VC-Runde in 6 Monaten",
     "35 Arbeitsplätze gesichert",
     "End2End Compliance für Investoren-Journey",
@@ -1033,8 +1033,25 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       assert.ok(portfolio.includes(`id="${id}"`));
       assert.ok(solveMd.includes(`/${work}/#${id}`));
     }
+    const summary = lang === "en"
+      ? "Marketing generates enquiries. What happens next?"
+      : "Das Marketing bringt Anfragen. Was passiert danach?";
+    for (const surface of [diagnosis, solveMd]) assert.ok(surface.includes(summary));
+    const galapagos = portfolio.split('id="galapagos"')[1].split("</article>")[0];
+    assertIncludesAll(galapagos, [
+      "ÆVE · Fractional Chief AI &amp; Marketing Officer",
+      "<span>SOLVE</span><span>CREATE</span>",
+    ]);
+    assertIncludesAll(workMd, ["ÆVE · Fractional Chief AI & Marketing Officer", "SOLVE / CREATE"]);
+    const collection = [...portfolio.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .map((match) => JSON.parse(match[1]))
+      .find((schema) => schema["@type"] === "CollectionPage");
+    const project = collection.mainEntity.itemListElement[3];
+    assert.equal(project.url, `https://eliaskouloures.com/${work}/#galapagos`);
+    assert.ok(workMd.includes(`## ${project.name}`));
+    assert.ok(galapagos.includes(project.description) && workMd.includes(project.description));
     for (const surface of [diagnosis, portfolio, solveMd, workMd]) {
-      assert.match(surface, /Pipedrive/);
+      assertIncludesAll(surface, ["ÆVE", "Pipedrive", "Lexware"]);
       assert.doesNotMatch(surface, /19 [Mm]inut|98 ?% (?:accuracy|Genauigkeit)|150 (?:emails|E-Mails)|€0[.,]50|0,50 €/);
     }
     assert.match(solveMd, lang === "en" ? /PAID DIAGNOSIS/ : /KOSTENPFLICHTIGE ANALYSE/);

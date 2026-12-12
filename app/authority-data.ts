@@ -204,30 +204,30 @@ export const caseStudies: CaseStudy[] = [
     id: "galapagos",
     client: "Galapagos",
     domain: {
-      en: "AI revenue operations · CRM automation",
-      de: "KI-Revenue-Operations · CRM-Automatisierung",
+      en: "ÆVE · Fractional Chief AI & Marketing Officer",
+      de: "ÆVE · Fractional Chief AI & Marketing Officer",
     },
     title: {
-      en: "Connecting the inbox to Pipedrive.",
-      de: "Vom E-Mail-Eingang zu Pipedrive.",
+      en: "From automating enquiries to leading AI and marketing.",
+      de: "Von der automatisierten Anfrage zur Verantwortung für KI und Marketing.",
     },
     bottleneck: {
-      en: "Incoming emails could refer to an existing enquiry or a new opportunity. The team needed to distinguish the two.",
-      de: "Das Team musste bei eingehenden E-Mails erkennen, ob sie eine bestehende Anfrage oder eine neue Verkaufschance betrafen.",
+      en: "More advertising would generate more enquiries. But who would follow up, which offers would turn into bookings and how would management know what worked?",
+      de: "Mehr Werbung würde mehr Anfragen bringen. Aber wer fasst nach? Welche Angebote führen zu Buchungen? Und woran erkennt die Geschäftsführung, was funktioniert?",
     },
     execution: {
-      en: "I connected the incoming email workflow to Pipedrive. The system matches enquiries to existing records, routes eligible new opportunities and flags ambiguous cases for the team to review.",
-      de: "Ich habe den E-Mail-Eingang mit Pipedrive verbunden. Das System ordnet Anfragen bestehenden Datensätzen zu, leitet geeignete neue Verkaufschancen weiter und legt unklare Fälle dem Team zur Prüfung vor.",
+      en: "I started by automating incoming enquiries with Claude, n8n and Pipedrive. My mandate expanded to repositioning ÆVE, redesigning its brand identity, building its website and running acquisition campaigns. I also handled corporate event enquiries myself before handing sales back to the team.",
+      de: "Mein erster Auftrag war die Automatisierung eingehender Anfragen mit Claude, n8n und Pipedrive. Daraus entstand die Verantwortung für die Neupositionierung von ÆVE, den Markenauftritt, die Website und Akquisekampagnen. Firmenanfragen betreute ich zeitweise selbst, bevor ich den Vertrieb wieder ans Team übergab.",
     },
     result: {
-      en: "The team can see which enquiries still need a decision before they move forward.",
-      de: "Das Team erkennt, welche Anfragen noch eine Entscheidung erfordern.",
+      en: "AI now prepares personalised replies and identifies the next step for the sales team. Lexware updates payment status in Pipedrive. Weekly management reports distinguish open offers from confirmed bookings with verified deposits.",
+      de: "Die KI bereitet persönliche Antworten vor und zeigt dem Vertrieb den nächsten Schritt. Lexware aktualisiert den Zahlungsstand in Pipedrive. Der Wochenbericht für die Geschäftsführung unterscheidet offene Angebote von bestätigten Buchungen mit belegter Anzahlung.",
     },
     metrics: {
-      en: ["Record matching", "Opportunity routing", "Human review"],
-      de: ["Datenabgleich", "Weiterleitung", "Prüfung durch das Team"],
+      en: ["Brand & acquisition", "AI-powered sales operations", "Payment tracking & reporting"],
+      de: ["Marke & Kundengewinnung", "KI im Vertrieb", "Zahlungsabgleich & Reporting"],
     },
-    pillars: ["SOLVE"],
+    pillars: ["SOLVE", "CREATE"],
   },
   {
     id: "360x",
