@@ -4,7 +4,9 @@ import styles from "./page.module.css";
 import { BriefForm } from "./components/BriefForm";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-import { clientReferences, getTestimonials } from "./authority-data";
+import { getTestimonials } from "./authority-data";
+import { ProjectLinks } from "./components/ProjectLinks";
+import { TestimonialProject } from "./components/TestimonialGrid";
 import { contact, landingStacks, landingTestimonials } from "./site-data";
 
 export const metadata: Metadata = {
@@ -137,18 +139,26 @@ export default function Home() {
             <div><strong>24</strong><span>international awards</span></div>
           </div>
 
-          <div className="landing-wordmarks" aria-label="Selected organisations and contexts">
-            {clientReferences.map((item) => (
-              <Link href={`/work/#${item.id}`} key={item.id}>
-                {item.client}
-              </Link>
-            ))}
+          <nav className="project-languages" aria-label="Project language · Projektsprache">
+            <a href="#projects-en" id="projects-en" lang="en">Projects in English</a>
+            <a href="#projects-de" id="projects-de" lang="de">Projekte auf Deutsch</a>
+          </nav>
+          <div className="project-overview" lang="en">
+            <ProjectLinks language="en" />
+            <p className="landing-context-note">
+              Engagements took place directly, through agency partners, or within
+              consortia and events depending on context. Some engagements appear
+              under altered names for confidentiality.
+            </p>
           </div>
-          <p className="landing-context-note">
-            Engagements took place directly, through agency partners, or within
-            consortia and events depending on context. Some engagements appear
-            under altered names for confidentiality.
-          </p>
+          <div className="project-overview" lang="de">
+            <ProjectLinks language="de" />
+            <p className="landing-context-note">
+              Die Zusammenarbeit erfolgte direkt, über Agenturen, in Konsortien
+              oder bei Veranstaltungen. Einige Namen sind aus Gründen der
+              Vertraulichkeit geändert.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -165,6 +175,7 @@ export default function Home() {
                   <figcaption>
                     <strong>{item.author}</strong>
                     <span>{item.role}</span>
+                    {item.caseId && <TestimonialProject id={item.caseId} language={lang} />}
                   </figcaption>
                 </figure>
               )),

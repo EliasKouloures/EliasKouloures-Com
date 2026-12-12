@@ -1,10 +1,21 @@
 import { contact, type Language } from "../site-data";
-import { getTestimonials } from "../authority-data";
+import { caseLabel, clientReferences, getTestimonials } from "../authority-data";
 
 type TestimonialGridProps = {
   ids: string[];
   language: Language;
 };
+
+export function TestimonialProject({ id, language }: { id: string; language: Language }) {
+  const project = clientReferences.find((item) => item.id === id);
+  if (!project) return null;
+  const german = language === "de";
+  return (
+    <a className="testimonial-project" lang={language} href={`/${german ? "projekte" : "work"}/#${id}`}>
+      {german ? "Fallstudie" : "Case study"} · {caseLabel(project, language)} →
+    </a>
+  );
+}
 
 export function TestimonialGrid({ ids, language }: TestimonialGridProps) {
   const items = getTestimonials(ids);
@@ -19,6 +30,7 @@ export function TestimonialGrid({ ids, language }: TestimonialGridProps) {
           <figcaption>
             <strong>{item.author}</strong>
             <span>{item.role}</span>
+            {item.caseId && <TestimonialProject id={item.caseId} language={language} />}
             <a href={sourceUrl} target="_blank" rel="noreferrer">
               {isGerman
                 ? "Öffentliche LinkedIn-Empfehlung"

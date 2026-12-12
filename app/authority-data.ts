@@ -3,6 +3,7 @@ import type { Language } from "./site-data";
 export type Testimonial = {
   id: string;
   author: string;
+  caseId?: string;
   role: string;
   quote: Record<Language, string>;
 };
@@ -54,6 +55,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "kerstin-putschke",
+    caseId: "datev",
     author: "Kerstin Putschke",
     role: "Chefredakteurin Corporate Publishing · DATEV eG",
     quote: {
@@ -81,6 +83,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "jack-mamais",
+    caseId: "impeller-studios",
     author: "Jack Mamais",
     role: "Professor of Game Design",
     quote: {
@@ -117,7 +120,7 @@ export const testimonialIdsByService: Record<string, string[]> = {
   entwickeln: ["jack-mamais", "tom-acland", "florian-meimberg"],
 };
 
-export const clientReferences = [
+export const caseStudies: CaseStudy[] = [
   {
     id: "cobi",
     client: "COBI",
@@ -500,10 +503,6 @@ export const clientReferences = [
     },
     pillars: ["CREATE"],
   },
-] satisfies CaseStudy[];
-
-export const caseStudies: CaseStudy[] = [
-  ...clientReferences,
   {
     id: "acquisition-review",
     client: {
@@ -540,7 +539,97 @@ export const caseStudies: CaseStudy[] = [
     },
     pillars: ["SOLVE"],
   },
+  {
+    id: "datev",
+    client: "DATEV",
+    domain: {
+      en: "AI training · Corporate communications",
+      de: "KI-Training · Unternehmenskommunikation",
+    },
+    title: {
+      en: "A one-hour talk led to a six-hour AI workshop.",
+      de: "Aus einer Stunde KI-Einstieg wurden sechs Stunden Praxis.",
+    },
+    bottleneck: {
+      en: "Where could AI help DATEV’s communications teams in their daily work? A product announcement and a crisis statement call for very different judgement.",
+      de: "Wo hilft KI den Kommunikationsteams von DATEV im Alltag? Ein Beitrag über ein neues Produkt und eine Stellungnahme im Krisenfall verlangen ganz unterschiedliche Entscheidungen.",
+    },
+    execution: {
+      en: "I analysed AI applications across marketing operations, media planning, content and editorial. After my introductory talk and Q&A, DATEV commissioned a six-hour workshop. I designed eight exercises, from turning product information into a LinkedIn post to drafting a crisis response.",
+      de: "Ich analysierte KI-Anwendungen für Marketingprozesse, Mediaplanung, Content und Redaktion. Nach meinem Einführungsvortrag mit Fragerunde beauftragte mich DATEV mit einem sechsstündigen Workshop. Ich entwickelte acht Übungen, vom LinkedIn-Beitrag auf Basis von Produktinformationen bis zur ersten Stellungnahme im Krisenfall.",
+    },
+    result: {
+      en: "Each exercise gave participants ten minutes to write, ten to discuss their choices and ten to compare their drafts with worked examples. They could see where a different instruction changed the tone, accuracy or usefulness of the text.",
+      de: "Pro Übung hatten die Teilnehmenden zehn Minuten zum Schreiben, zehn für die Diskussion und zehn für den Vergleich mit Musterlösungen. So konnten sie prüfen, wie sich andere Anweisungen auf Tonfall, Genauigkeit und Nutzwert der Texte auswirkten.",
+    },
+    metrics: {
+      en: ["1-hour introduction", "6-hour follow-up", "8 practical exercises"],
+      de: ["1 Stunde Einstieg", "6 Stunden Vertiefung", "8 Praxisübungen"],
+    },
+    pillars: ["EDUCATE", "SOLVE"],
+  },
+  {
+    id: "universal-pictures",
+    client: "Universal Pictures",
+    domain: {
+      en: "Film marketing · AI masterclass · Creative development",
+      de: "Filmmarketing · KI-Masterclass · Konzeptentwicklung",
+    },
+    title: {
+      en: "AI suggested 20 German film titles. Which four would you pitch?",
+      de: "Die KI schlägt 20 Filmtitel vor. Welche vier kommen in die engere Wahl?",
+    },
+    bottleneck: {
+      en: "A film title can suggest a thriller to one audience and a comedy to another. How do you judge whether a title sets the right expectations for the people you want to reach?",
+      de: "Derselbe Filmtitel kann für die einen nach Thriller klingen, für die anderen nach Komödie. Wie lässt sich beurteilen, ob er beim gewünschten Publikum die richtigen Erwartungen weckt?",
+    },
+    execution: {
+      en: "Through Neon Gold Innovations, I taught a prompt engineering masterclass for Universal Pictures using two film briefs. I showed how to build audience profiles, develop German title options and assess each one against the film’s tone and intended audience.",
+      de: "Über Neon Gold Innovations leitete ich für Universal Pictures eine Masterclass zum Prompt Engineering. Anhand zweier Filmbriefings zeigte ich, wie man Zielgruppenprofile erstellt, deutsche Titel entwickelt und prüft, welche Vorschläge zu Film und Publikum passen.",
+    },
+    result: {
+      en: "For the first film, I narrowed 20 titles to four and explained the choices. For the second, I developed eight promotional concepts, including a social video series and a soundtrack playlist. The team received reusable prompts for future briefs.",
+      de: "Für den ersten Film wählte ich aus 20 Titeln vier aus und begründete meine Auswahl. Für den zweiten entwickelte ich acht Werbeideen, darunter eine Videoserie für Social Media und eine Playlist zum Soundtrack. Das Team erhielt Prompt-Vorlagen für weitere Briefings.",
+    },
+    metrics: {
+      en: ["20 German title options", "4 titles shortlisted", "8 promotional concepts"],
+      de: ["20 deutsche Titelvorschläge", "4 Titel in der engeren Wahl", "8 Werbeideen"],
+    },
+    pillars: ["EDUCATE", "CREATE"],
+  },
+  {
+    id: "impeller-studios",
+    client: "Impeller Studios",
+    domain: {
+      en: "Game launch strategy · AI-assisted campaign development",
+      de: "Markteinführung · KI-gestützte Kampagnenentwicklung",
+    },
+    title: {
+      en: "How do you sell the physics of spaceflight before anyone plays?",
+      de: "Wie macht man die Physik des Raumflugs schon vor dem ersten Spiel erlebbar?",
+    },
+    bottleneck: {
+      en: "Impeller Studios wanted more players to add In The Black to their Steam wishlist. A screenshot could show the spacecraft. How could it convey the feel of flying one under realistic conditions?",
+      de: "Impeller Studios wollte mehr Spieler dazu bewegen, In The Black auf ihre Steam-Wunschliste zu setzen. Ein Screenshot zeigt das Raumschiff. Doch wie vermittelt man das Gefühl, es unter realistischen Bedingungen zu fliegen?",
+    },
+    execution: {
+      en: "I structured the launch brief around 18 questions about the audience, positioning, channels and commercial goals. From that brief, I developed 14 launch concepts for film, live events and social media with the help of AI.",
+      de: "Ich strukturierte das Briefing anhand von 18 Fragen zu Zielgruppe, Positionierung, Kanälen und Geschäftszielen. Auf dieser Grundlage entwickelte ich mit KI 14 Kampagnenkonzepte für Film, Live-Events und Social Media.",
+    },
+    result: {
+      en: "I proposed a film in which space experts test the game, a safety video for a fictional space airline and an augmented reality cockpit preview. Jack Mamais later credited my work with speeding up the studio’s marketing and PR.",
+      de: "Ich schlug unter anderem einen Spieltest mit Raumfahrtexperten, ein Sicherheitsvideo für eine fiktive Weltraumfluglinie und eine Cockpit-Vorschau in Augmented Reality vor. Laut Jack Mamais beschleunigte meine Arbeit die Marketing- und PR-Vorbereitung des Studios.",
+    },
+    metrics: {
+      en: ["18 briefing questions", "14 launch concepts", "Focus on Steam wishlists"],
+      de: ["18 Leitfragen", "14 Kampagnenideen", "Fokus auf Steam-Wunschlisten"],
+    },
+    pillars: ["SOLVE", "CREATE"],
+  },
 ];
+
+// The confidential acquisition belongs in the portfolio only.
+export const clientReferences = caseStudies.filter((item) => item.id !== "acquisition-review");
 
 /**
  * Why–How–What, as structured content rather than baked image text.
@@ -647,7 +736,7 @@ export const whyHowWhat = {
         },
         {
           title: { en: "Corporate workshops", de: "Unternehmens-Workshops" },
-          detail: { en: "E.ON, Universal, BBDO and others.", de: "E.ON, Universal, BBDO und weitere." },
+          detail: { en: "DATEV, Universal Pictures, E.ON, BBDO and others.", de: "DATEV, Universal Pictures, E.ON, BBDO und weitere." },
         },
         {
           title: { en: "AI for families and schools", de: "KI für Familien und Schulen" },

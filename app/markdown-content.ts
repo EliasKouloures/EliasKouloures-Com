@@ -1,4 +1,4 @@
-import { caseLabel, caseStudies, whyHowWhat } from "./authority-data";
+import { caseLabel, caseStudies, clientReferences, whyHowWhat } from "./authority-data";
 import { contact, services, type Language } from "./site-data";
 
 export const canonicalOrigin = "https://eliaskouloures.com";
@@ -110,6 +110,11 @@ export function profileMarkdown(language: Language) {
       ),
       "",
     ]),
+    `## ${isGerman ? "Ausgewählte Projekte" : "Selected projects"}`,
+    ...clientReferences.map(
+      (item) => `- [${caseLabel(item, language)}](${canonicalOrigin}/${isGerman ? "projekte" : "work"}/#${item.id})`,
+    ),
+    "",
     `## ${isGerman ? "Eckdaten" : "Selected facts"}`,
     isGerman ? "- 350+ Projekte" : "- 350+ engagements and projects",
     isGerman ? "- 150+ europäische Marken" : "- 150+ European brands",

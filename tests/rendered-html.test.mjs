@@ -83,10 +83,19 @@ test("renders the bilingual landing page with all six flat routes", async () => 
     "asu-max-planck",
     "laisterdam",
     "beat-em-hub",
+    "datev",
+    "universal-pictures",
+    "impeller-studios",
   ]) {
-    assert.match(html, new RegExp(`href="/work/#${anchor}"`));
+    assertIncludesAll(html, [`href="/work/#${anchor}"`, `href="/projekte/#${anchor}"`]);
   }
-  assert.doesNotMatch(html, /<form\b|<input\b|>DATEV</);
+  assertIncludesAll(html, [
+    "All 16 projects", "Alle 16 Projekte",
+    'href="#projects-en"', 'href="#projects-de"',
+    'id="projects-en"', 'id="projects-de"',
+    'class="testimonial-project" lang="de" href="/projekte/#datev"',
+  ]);
+  assert.doesNotMatch(html, /<form\b|<input\b|acquisition-review/);
   assert.doesNotMatch(html, /react-loading-skeleton|codex-preview/);
 });
 
@@ -557,11 +566,14 @@ test("renders bilingual profile pages with positioning, evidence, and role fit",
       "asu-max-planck",
       "laisterdam",
       "beat-em-hub",
+      "datev",
+      "universal-pictures",
+      "impeller-studios",
     ]) {
       const portfolio = html === german ? "projekte" : "work";
       assert.match(html, new RegExp(`href="/${portfolio}/#${anchor}"`));
     }
-    assert.doesNotMatch(html, />DATEV</);
+    assert.doesNotMatch(html, /acquisition-review/);
   }
 });
 
@@ -629,7 +641,7 @@ test("renders Why-How-What as native text, not baked image content", async () =>
   assert.doesNotMatch(german, /Elias_WHW-Kardashev_07-2026_V1/);
 });
 
-test("renders thirteen bilingual case studies while protecting confidential identities", async () => {
+test("renders sixteen bilingual case studies while protecting confidential identities", async () => {
   const [englishResponse, germanResponse] = await Promise.all([
     render("/work"),
     render("/projekte"),
@@ -643,7 +655,7 @@ test("renders thirteen bilingual case studies while protecting confidential iden
   ]);
 
   assertIncludesAll(english, [
-    "13 multifaceted cases",
+    "16 multifaceted cases",
     "COBI",
     "Samsung",
     "E.ON",
@@ -661,7 +673,7 @@ test("renders thirteen bilingual case studies while protecting confidential iden
     "35 jobs protected",
   ]);
   assertIncludesAll(german, [
-    "13 vielschichtige Projekte",
+    "16 vielschichtige Projekte",
     "Ich löse Herausforderungen mit Systemdenken, Kreativität und KI.",
     "Von der automatisierten Anfrage zur Verantwortung für KI und Marketing.",
     "1.872 Unterstützer",
@@ -709,8 +721,8 @@ test("serves machine-readable markdown, llms, sitemap, and staging robots", asyn
     "not legal advice or certification of regulatory compliance",
     "The three pillars form one connected practice, not separate businesses.",
     "Use the .md sources below for clean retrieval.",
-    "13 case studies",
-    "13 Fallstudien",
+    "16 case studies",
+    "16 Fallstudien",
     "distinguish deployed work from proposals and prototypes",
     "past results from guarantees",
     "## Core sources — English",
@@ -1080,7 +1092,7 @@ test("keeps English and German entry offers, case links and retrieval text in sy
     assert.ok(workMd.includes(`## ${project.name}`));
     assert.ok(galapagos.includes(project.description) && workMd.includes(project.description));
 
-    assert.equal(collection.mainEntity.itemListElement.length, 13);
+    assert.equal(collection.mainEntity.itemListElement.length, 16);
     for (const [position, id, en, de] of [
       [1, "cobi", "450+ press articles", "450+ Presseartikel"],
       [2, "samsung", "16-week rollout approved", "16-wöchiger Rollout genehmigt"],
@@ -1093,6 +1105,9 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       [10, "asu-max-planck", "24-slide pilot proposal", "24-seitiger Pilotvorschlag"],
       [11, "laisterdam", "8-week pilot design", "8 Wochen Pilotdauer geplant"],
       [12, "beat-em-hub", "Games Ground keynote invitation", "Einladung als Games-Ground-Keynote-Speaker"],
+      [14, "datev", "8 practical exercises", "8 Praxisübungen"],
+      [15, "universal-pictures", "20 German title options", "20 deutsche Titelvorschläge"],
+      [16, "impeller-studios", "14 launch concepts", "14 Kampagnenideen"],
     ]) {
       const item = collection.mainEntity.itemListElement[position - 1];
       assert.equal(item.position, position);
@@ -1149,6 +1164,43 @@ test("keeps English and German entry offers, case links and retrieval text in sy
   }
 });
 
+test("links the new projects in both languages and keeps proposals distinct from published work", async () => {
+  for (const [work, profile, solve, train, create] of [
+    ["work", "profile", "solve", "educate", "create"],
+    ["projekte", "profil", "loesen", "fortbilden", "entwickeln"],
+  ]) {
+    const de = work === "projekte";
+    const html = await (await render("/" + work)).text();
+    const md = await (await request("/" + work + ".md", "text/markdown")).text();
+    const newCases = [
+      [14, "datev", "DATEV", [solve, train], de ? "sechsstündigen Workshop" : "six-hour workshop"],
+      [15, "universal-pictures", "Universal Pictures", [train, create], "Neon Gold Innovations"],
+      [16, "impeller-studios", "Impeller Studios", [solve, create], "In The Black"],
+    ];
+    for (const [number, id, label, services, fact] of newCases) {
+      const card = html.split(`id="${id}"`)[1].split("</article>")[0];
+      assertIncludesAll(card.replaceAll("<!-- -->", ""), [`${number} · ${label}`, fact]);
+      assertIncludesAll(md, [`## ${label}:`, fact]);
+      if (id === "impeller-studios") {
+        assert.match(card, /Jack Mamais/);
+        assert.ok(html.includes(`class="testimonial-project" lang="${de ? "de" : "en"}" href="/${work}/#impeller-studios"`));
+      }
+      for (const slug of [profile, ...services]) {
+        const path = `/${work}/#${id}`;
+        const page = await (await render("/" + slug)).text();
+        const text = await (await request("/" + slug + ".md", "text/markdown")).text();
+        assertIncludesAll(page, [`href="${path}"`, label]);
+        assertIncludesAll(text, [`[${label}](https://eliaskouloures.com${path})`]);
+      }
+    }
+    for (const text of [html, md]) {
+      assertIncludesAll(text, de
+        ? ["4 Titel in der engeren Wahl", "8 Werbeideen", "18 Leitfragen", "Steam-Wunschliste"]
+        : ["4 titles shortlisted", "8 promotional concepts", "18 briefing questions", "Steam wishlist"]);
+    }
+  }
+});
+
 test("serves localised documents, unique metadata and a sitemap without guessed dates", async () => {
   const sitemap = await (await request("/sitemap.xml", "application/xml")).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, u]) => new URL(u));
@@ -1164,7 +1216,7 @@ test("serves localised documents, unique metadata and a sitemap without guessed 
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     assert.ok(title?.endsWith("· Elias Kouloures") && description, pathname);
     if (pathname === "/work/" || pathname === "/projekte/") {
-      assert.match(description, german ? /13 Projekte/ : /13 projects/);
+      assert.match(description, german ? /16 Projekte/ : /16 projects/);
       assertIncludesAll(description, ["Samsung", "COBI", "Kickstarter", german ? "KI-Prototyp" : "prototype"]);
     } else {
       assert.doesNotMatch(html, /acquisition-review|Confidential acquisition|Vertrauliche Firmenübernahme/, pathname);

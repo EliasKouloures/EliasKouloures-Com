@@ -49,7 +49,7 @@ Use the .md sources below for clean retrieval. For human-facing citations and li
 ## Core sources — English
 
 - [Professional profile](${canonicalOrigin}/profile.md): Identity, positioning, operating principles, multidisciplinary scope, selected facts and engagement formats.
-- [Selected work](${canonicalOrigin}/work.md): ${caseStudies.length} case studies structured by bottleneck, execution, result and metrics, including explicit evidence qualifiers.
+- [Selected work](${canonicalOrigin}/work.md): ${caseStudies.length} case studies with scope, execution and results, including DATEV’s AI training, the Universal Pictures masterclass and launch concepts for Impeller Studios.
 
 ## Services — English
 
@@ -60,7 +60,7 @@ Use the .md sources below for clean retrieval. For human-facing citations and li
 ## Kernquellen — Deutsch
 
 - [Professionelles Profil](${canonicalOrigin}/profil.md): Identität, Positionierung, Arbeitsprinzipien, multidisziplinäres Profil, Eckdaten und Zusammenarbeitsformate.
-- [Ausgewählte Projekte](${canonicalOrigin}/projekte.md): ${caseStudies.length} Fallstudien mit Engpass, Umsetzung, Ergebnis, Kennzahlen und klaren Nachweis-Hinweisen.
+- [Ausgewählte Projekte](${canonicalOrigin}/projekte.md): ${caseStudies.length} Fallstudien mit Engpass, Umsetzung und Ergebnis, darunter das KI-Training für DATEV, die Masterclass für Universal Pictures und die Kampagnenideen für Impeller Studios.
 
 ## Angebote — Deutsch
 

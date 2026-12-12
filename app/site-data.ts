@@ -228,6 +228,18 @@ export const services: Record<string, ServicePageData> = {
         title: "AI systems",
         text: "Designed prompt architectures, evaluation gates and retrieval systems for outputs people can inspect.",
       },
+      {
+        caseId: "datev",
+        situation: "Which tasks are worth testing with AI?",
+        title: "DATEV",
+        text: "I mapped AI use cases across four communications functions and turned everyday writing tasks into eight practical exercises.",
+      },
+      {
+        caseId: "impeller-studios",
+        situation: "How do you make a game’s realism visible?",
+        title: "Impeller Studios",
+        text: "I turned the goal of attracting more Steam wishlist entries into a launch brief and 14 campaign concepts for In The Black.",
+      },
     ],
     engagementHeading: "Three proven approaches. Infinitely many more available.",
     engagements: [
@@ -393,6 +405,18 @@ export const services: Record<string, ServicePageData> = {
         title: "KI-Systeme",
         text: "Prompt-Architekturen, Evaluationsschranken und Retrieval-Systeme für überprüfbare Ergebnisse entwickelt.",
       },
+      {
+        caseId: "datev",
+        situation: "Bei welchen Aufgaben lohnt sich KI?",
+        title: "DATEV",
+        text: "Ich untersuchte KI-Anwendungen in vier Kommunikationsbereichen und entwickelte aus typischen Schreibaufgaben acht Praxisübungen.",
+      },
+      {
+        caseId: "impeller-studios",
+        situation: "Wie wird der Realismus eines Spiels sichtbar?",
+        title: "Impeller Studios",
+        text: "Wie kommt In The Black auf die Steam-Wunschlisten der Spieler? Aus dieser Frage entwickelte ich das Briefing zur Markteinführung und 14 Kampagnenideen.",
+      },
     ],
     engagementHeading:
       "Drei Arten der Zusammenarbeit. Unendlich flexibel anpassbar.",
@@ -505,6 +529,18 @@ export const services: Record<string, ServicePageData> = {
       {
         title: "Schools & families",
         text: "Clear, age-aware guidance for using AI without surrendering curiosity, judgment or agency.",
+      },
+      {
+        caseId: "datev",
+        situation: "From keynote to practice",
+        title: "DATEV",
+        text: "After an introductory talk, DATEV booked a six-hour workshop. Participants drafted texts, discussed their choices and compared them with worked examples.",
+      },
+      {
+        caseId: "universal-pictures",
+        situation: "Film marketing with AI",
+        title: "Universal Pictures",
+        text: "In a masterclass for Universal Pictures, I showed how to assess 20 German title suggestions against a film’s audience and tone.",
       },
     ],
     engagementHeading:
@@ -679,6 +715,18 @@ export const services: Record<string, ServicePageData> = {
       {
         title: "Schulen & Familien",
         text: "Klare, altersgerechte Orientierung für KI-Nutzung ohne Verlust von Neugier, Urteilskraft oder Selbstbestimmung.",
+      },
+      {
+        caseId: "datev",
+        situation: "Vom Vortrag in die Praxis",
+        title: "DATEV",
+        text: "Nach dem Einstiegsvortrag buchte DATEV einen sechsstündigen Workshop. Die Teilnehmenden schrieben Texte, diskutierten ihre Entscheidungen und verglichen sie mit Musterlösungen.",
+      },
+      {
+        caseId: "universal-pictures",
+        situation: "Filmmarketing mit KI",
+        title: "Universal Pictures",
+        text: "In einer Masterclass für Universal Pictures zeigte ich, wie sich 20 deutsche Titelvorschläge nach Zielgruppe und Ton des Films beurteilen lassen.",
       },
     ],
     engagementHeading:
@@ -857,6 +905,18 @@ export const services: Record<string, ServicePageData> = {
         title: "GTM content",
         text: "Modular assets mapped to audience, channel, funnel moment and production reality.",
       },
+      {
+        caseId: "universal-pictures",
+        situation: "One film, eight ways to promote it",
+        title: "Universal Pictures",
+        text: "For a film marketing workshop, I developed eight promotional concepts, from a social video series to a soundtrack playlist.",
+      },
+      {
+        caseId: "impeller-studios",
+        situation: "A game launch built around physics",
+        title: "Impeller Studios",
+        text: "A fictional space airline’s safety video and an augmented reality cockpit preview were two of the 14 concepts I proposed for In The Black.",
+      },
     ],
     engagementHeading:
       "Three client favourites. Many more to be defined together.",
@@ -971,6 +1031,18 @@ export const services: Record<string, ServicePageData> = {
       {
         title: "GTM-Content",
         text: "Modulare Assets, abgestimmt auf Zielgruppe, Kanal, Funnel-Moment und Produktionsrealität.",
+      },
+      {
+        caseId: "universal-pictures",
+        situation: "Ein Film, acht Werbeideen",
+        title: "Universal Pictures",
+        text: "Für einen Filmmarketing-Workshop entwickelte ich acht Konzepte, von einer Videoserie für Social Media bis zur Playlist zum Soundtrack.",
+      },
+      {
+        caseId: "impeller-studios",
+        situation: "Spielphysik als Kampagnenidee",
+        title: "Impeller Studios",
+        text: "Ein Sicherheitsvideo für eine fiktive Weltraumfluglinie und eine Cockpit-Vorschau in Augmented Reality waren zwei meiner 14 Ideen für In The Black.",
       },
     ],
     engagementHeading:

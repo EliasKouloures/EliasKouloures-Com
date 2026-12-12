@@ -2259,15 +2259,51 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
+.project-languages {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 38px;
+}
+
+.project-languages a {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  scroll-margin-top: 100px;
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.project-languages a:hover,
+.project-languages a:focus-visible {
+  color: var(--teal);
+}
+
+.landing-page:not(:has(#deutsch:target, #projects-de:target)) #projects-en,
+.landing-page:has(#deutsch:target, #projects-de:target) #projects-de {
+  border-color: var(--teal);
+  color: var(--ink);
+}
+
+.landing-page:not(:has(#deutsch:target, #projects-de:target)) .project-overview[lang="de"],
+.landing-page:has(#deutsch:target, #projects-de:target) .project-overview[lang="en"] {
+  display: none;
+}
+
 .landing-wordmarks {
   display: grid;
-  margin-top: 38px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
 
-.landing-wordmarks {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.landing-wordmarks a:last-child {
+  color: var(--teal);
 }
 
 .landing-wordmarks a {
@@ -2993,10 +3029,6 @@ button:focus-visible {
   border-top: 1px solid var(--line);
 }
 
-.profile-wordmarks {
-  margin-top: 0;
-}
-
 .testimonial-section {
   border-top: 1px solid var(--line);
   background:
@@ -3056,6 +3088,18 @@ button:focus-visible {
 
 .testimonial-card figcaption a:hover {
   color: var(--teal);
+}
+
+.landing-quote .testimonial-project,
+.testimonial-card .testimonial-project {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  color: var(--teal);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .authority-closing {
@@ -3183,6 +3227,12 @@ button:focus-visible {
 
 .case-index a[href="#acquisition-review"] {
   grid-column: 1 / -1;
+}
+
+@media (min-width: 1081px) {
+  .case-index a[href="#acquisition-review"] ~ a {
+    grid-column: span 2;
+  }
 }
 
 .case-index a:hover,
@@ -3460,6 +3510,10 @@ button:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
     padding: 10px;
+  }
+
+  .case-index a:last-child {
+    grid-column: 1 / -1;
   }
 
   .case-study {

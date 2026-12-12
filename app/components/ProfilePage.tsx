@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link } from "./StaticLink";
-import { clientReferences, whyHowWhat } from "../authority-data";
+import { whyHowWhat } from "../authority-data";
+import { ProjectLinks } from "./ProjectLinks";
 import { contact, type Language } from "../site-data";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -238,13 +239,7 @@ export function ProfilePage({ language }: ProfilePageProps) {
                 : "From enterprise and EU programmes to startups and education."}
             </h2>
           </div>
-          <div className="landing-wordmarks profile-wordmarks" aria-label={isGerman ? "Ausgewählte Organisationen" : "Selected organisations"}>
-            {clientReferences.map((item) => (
-              <Link href={`/${isGerman ? "projekte" : "work"}/#${item.id}`} key={item.id}>
-                {item.client}
-              </Link>
-            ))}
-          </div>
+          <ProjectLinks language={language} />
           <p className="context-note">
             {isGerman
               ? "Die Zusammenarbeit erfolgte je nach Kontext direkt, über Agenturpartner oder im Rahmen von Konsortien und Veranstaltungen."
