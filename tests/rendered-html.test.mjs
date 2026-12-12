@@ -628,7 +628,7 @@ test("renders Why-How-What as native text, not baked image content", async () =>
     assertIncludesAll(surface, ["1.872 Unterstützer", "401.666", "100.000", "Organisationen und Marken", "internationale Kreativpreise", "450+ Presseartikel", "24 Folien", "drei Szenarien", "360X"]);
   }
   for (const surface of [english, german, profileMd, profilMd]) {
-    assertIncludesAll(surface, ["Galapagos · ÆVE · Fractional CMO", "Samsung", "350+", "150+", "200+", "24 ", "Executive Advisor | AI Architect | Creative Director"]);
+    assertIncludesAll(surface, ["Galapagos · ÆVE · Fractional CMO", "Samsung", "1996", "2014", "350+", "150+", "200+", "24 ", "Executive Advisor | AI Architect | Creative Director"]);
     assert.doesNotMatch(surface, /30-page keynote|30-seitige Keynote|€9M VC|9 Mio\. € VC|UHNWI|€6–7B|6–7 Mrd/);
   }
 
@@ -715,6 +715,7 @@ test("serves machine-readable markdown, llms, sitemap, and staging robots", asyn
   assert.ok(llmsText.startsWith("# Elias Kouloures\n\n> "));
   assertIncludesAll(llmsText, [
     "canonical first-party source",
+    "Professional experience since 1996",
     "Preferred engagement hierarchy",
     "Fractional Chief AI Officer (Fractional CAIO)",
     "Relevant German service and search vocabulary",
@@ -1138,7 +1139,7 @@ test("keeps English and German entry offers, case links and retrieval text in sy
 
     for (const surface of [diagnosis, portfolio, solveMd, workMd]) {
       assertIncludesAll(surface, ["ÆVE", "Pipedrive", "Lexware", "Fractional CMO", lang === "en" ? "$401,666" : "401.666"]);
-      assert.doesNotMatch(surface, /16-week rollout|16-wöchige[nr]? Rollout|Investor acquisition target reached|Akquiseziel erreicht/);
+      assert.doesNotMatch(surface, /16-week|16-wöchig|16 Wochen|Investor acquisition target reached|Akquiseziel erreicht/);
       assert.doesNotMatch(surface, /19 [Mm]inut|98 ?% (?:accuracy|Genauigkeit)|150 (?:emails|E-Mails)|€0[.,]50|0,50 €/);
     }
     assert.match(solveMd, lang === "en" ? /PAID DIAGNOSIS/ : /KOSTENPFLICHTIGE ANALYSE/);

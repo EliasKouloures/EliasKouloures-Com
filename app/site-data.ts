@@ -867,7 +867,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Decades of craft",
-        label: "More than 25 years of creative practice.",
+        label: "Professional experience since 1996.",
       },
       {
         value: "Award-winning",
@@ -994,7 +994,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Jahrzehntelange Erfahrung",
-        label: "Mehr als 25 Jahre kreative Praxis.",
+        label: "Berufserfahrung seit 1996.",
       },
       {
         value: "Preisgekrönt",

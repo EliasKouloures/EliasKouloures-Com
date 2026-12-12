@@ -181,8 +181,8 @@ export function ProfilePage({ language }: ProfilePageProps) {
           <div className="section-heading">
             <p className="eyebrow">
               {isGerman
-                ? "BERUFSERFAHRUNG · SELBSTSTÄNDIG SEIT 2014 · BERLIN"
-                : "EXPERIENCE · SELF-EMPLOYED SINCE 2014 · BERLIN"}
+                ? "BERUFSERFAHRUNG SEIT 1996 · SELBSTSTÄNDIG SEIT 2014 · BERLIN"
+                : "EXPERIENCE SINCE 1996 · SELF-EMPLOYED SINCE 2014 · BERLIN"}
             </p>
             <h2>{profile.roles}</h2>
             <p>{profile.experience[language]}</p>

@@ -77,7 +77,7 @@ export function profileMarkdown(language: Language) {
     `# Elias Kouloures — ${profile.title[language]} | ${profile.headline[language]} | ${profile.formats}`,
     `Canonical: ${canonicalOrigin}/${isGerman ? "profil" : "profile"}/`,
     "",
-    `## ${isGerman ? "Berufserfahrung · Selbstständig seit 2014" : "Experience · Self-employed since 2014"}`,
+    `## ${isGerman ? "Berufserfahrung seit 1996 · Selbstständig seit 2014" : "Experience since 1996 · Self-employed since 2014"}`,
     profile.roles,
     profile.experience[language],
     "",

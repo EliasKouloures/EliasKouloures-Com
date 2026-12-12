@@ -170,12 +170,12 @@ export const caseStudies: CaseStudy[] = [
       de: "Ich konzipierte die Benutzerführung, strukturierte die Produktdaten und schrieb die Anweisungen für die KI. Gemeinsam mit dem Entwicklungsteam testete ich, wie der Assistent Produktfragen per Text und Sprache beantwortete.",
     },
     result: {
-      en: "We developed a prototype and proposed a 16-week pilot to test it with sales staff. The long-term target was 7,200 stores in Germany.",
-      de: "Wir entwickelten einen Prototyp und schlugen einen 16-wöchigen Praxistest mit Verkaufsteams vor. Langfristig sollte der Assistent in 7.200 Geschäften in Deutschland zum Einsatz kommen.",
+      en: "Our working prototype answered product questions by text and voice. The target was 7,200 stores in Germany.",
+      de: "Unser Prototyp beantwortete Produktfragen per Text und Sprache. Ziel waren 7.200 Geschäfte in Deutschland.",
     },
     metrics: {
-      en: ["8-day prototype", "7,200 target stores", "16-week pilot proposed"],
-      de: ["8 Tage bis zum Prototyp", "7.200 Zielstandorte", "16 Wochen Pilotphase vorgeschlagen"],
+      en: ["Team prototype", "8 days", "7,200 target stores"],
+      de: ["Prototyp im Team", "8 Tage", "7.200 Zielstandorte"],
     },
     pillars: ["SOLVE", "EDUCATE"],
   },
