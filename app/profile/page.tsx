@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ProfilePage } from "../components/ProfilePage";
 
 export const metadata: Metadata = {
-  title: "Applied AI Architect & Executive Advisor",
+  title: "Applied AI Architect & Executive Advisor in Berlin",
   description:
-    "Profile of Elias Kouloures: applied AI architecture, executive advisory, AI transformation, enablement and multidisciplinary delivery.",
+    "Meet Elias Kouloures. Explore his experience in AI implementation, executive advisory, training and creative technology across Germany and Europe.",
   alternates: {
     canonical: "/profile/",
     languages: { en: "/profile/", de: "/profil/", "x-default": "/profile/" },

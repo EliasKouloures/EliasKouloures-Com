@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import { Link } from "./StaticLink";
 import { caseStudies, whyHowWhat } from "../authority-data";
 import { contact, type Language } from "../site-data";
 import { SiteFooter } from "./SiteFooter";
@@ -240,7 +240,7 @@ export function ProfilePage({ language }: ProfilePageProps) {
           </div>
           <div className="landing-wordmarks profile-wordmarks" aria-label={isGerman ? "Ausgewählte Organisationen" : "Selected organisations"}>
             {caseStudies.map((item) => (
-              <Link href={`/work/#${item.id}`} key={item.id}>
+              <Link href={`/${isGerman ? "projekte" : "work"}/#${item.id}`} key={item.id}>
                 {item.client}
               </Link>
             ))}

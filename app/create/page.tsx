@@ -3,9 +3,9 @@ import { ServicePage } from "../components/ServicePage";
 import { services } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Create",
+  title: "Creative Direction & AI Content Production",
   description:
-    "Creative direction and reusable AI production systems for high-impact multimedia.",
+    "Commission creative direction, campaigns, films and images or build a reusable AI production workflow with Elias Kouloures in Berlin.",
   alternates: {
     canonical: "/create/",
     languages: { en: "/create/", de: "/entwickeln/", "x-default": "/create/" },

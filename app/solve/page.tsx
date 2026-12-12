@@ -3,9 +3,9 @@ import { ServicePage } from "../components/ServicePage";
 import { services } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Solve",
+  title: "AI Consulting, Business Automation & Crisis Intervention",
   description:
-    "First-principles diagnosis and working solutions for complex growth, innovation and AI challenges.",
+    "Stalled AI pilot, unanswered enquiries or a launch at risk? Work with Elias Kouloures to diagnose the bottleneck, decide what to fix and implement the change.",
   alternates: {
     canonical: "/solve/",
     languages: { en: "/solve/", de: "/loesen/", "x-default": "/solve/" },

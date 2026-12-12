@@ -1,17 +1,44 @@
 import { caseStudies, whyHowWhat } from "./authority-data";
-import { services, type Language } from "./site-data";
+import { contact, services, type Language } from "./site-data";
 
 export const canonicalOrigin = "https://eliaskouloures.com";
 
 export function serviceMarkdown(slug: keyof typeof services) {
   const data = services[slug];
   const isGerman = data.language === "de";
+  const { flagship, entryOffer, fixedPriceSection: prices } = data;
   const sections = [
     `# ${data.label} — ${data.title}`,
     data.intro,
     `Canonical: ${canonicalOrigin}/${data.slug}/`,
     `Language: ${data.language}`,
     "",
+    ...(flagship ? [
+      `## ${flagship.eyebrow}`,
+      flagship.title,
+      flagship.intro,
+      `### ${flagship.signalHeading}`,
+      ...flagship.signals.map((signal) => `- **${signal.title}** — ${signal.text}`),
+      flagship.response,
+    ] : []),
+    ...(entryOffer ? [
+      `## ${entryOffer.eyebrow}`,
+      entryOffer.title,
+      entryOffer.text,
+    ] : []),
+    ...(prices ? [
+      `## ${prices.title}`,
+      prices.intro,
+      ...prices.offers.flatMap((offer) => [
+        `### ${offer.title} · ${offer.price} ${offer.tax}`,
+        offer.duration,
+        offer.positioning,
+        ...offer.bullets.map((bullet) => `- ${bullet}`),
+      ]),
+      `### ${prices.bundle.title} · ${prices.bundle.price} ${prices.bundle.tax}`,
+      prices.bundle.text,
+      prices.honesty,
+    ] : []),
     `## ${data.capabilityHeading}`,
     data.capabilityIntro,
     ...data.capabilities.flatMap((item) => [
@@ -21,19 +48,24 @@ export function serviceMarkdown(slug: keyof typeof services) {
     "",
     `## ${data.workHeading}`,
     data.workIntro,
-    ...data.work.flatMap((item) => [`### ${item.title}`, item.text]),
+    ...data.work.flatMap((item) => [
+      `### ${item.situation ?? item.title}`,
+      item.text,
+      ...(item.caseId ? [
+        `[${item.title}](${canonicalOrigin}/${isGerman ? "projekte" : "work"}/#${item.caseId})`,
+      ] : []),
+    ]),
     "",
     `## ${data.engagementHeading}`,
+    ...(data.engagementIntro ? [data.engagementIntro] : []),
     ...data.engagements.flatMap((item) => [
       `### ${item.title} — ${item.timing}`,
       item.text,
     ]),
     "",
     `## ${isGerman ? "Kontakt" : "Contact"}`,
-    isGerman
-      ? "Gespräch buchen: https://calendar.app.google/ANb76KDuvg4J7LS28"
-      : "Book a call: https://calendar.app.google/ANb76KDuvg4J7LS28",
-    "Email: Elias.Kouloures@gmail.com",
+    `[${isGerman ? "Gespräch buchen" : "Book a call"}](${contact.calendar})`,
+    `${isGerman ? "E-Mail" : "Email"}: ${contact.email}`,
   ];
 
   return sections.join("\n\n");
@@ -65,7 +97,7 @@ export function profileMarkdown(language: Language) {
       : "First-principles and systems thinking combine with global experience across AI, IT, business, strategy, communication and creativity.",
     "",
     "## WHAT",
-    "SOLVE / EDUCATE / CREATE",
+    isGerman ? "LÖSEN / FORTBILDEN / ENTWICKELN" : "SOLVE / EDUCATE / CREATE",
     "",
     // The three pillars with their evidence, so search and AI retrieval can
     // read the proof that used to be locked inside a keynote image.
@@ -79,19 +111,19 @@ export function profileMarkdown(language: Language) {
       "",
     ]),
     `## ${isGerman ? "Eckdaten" : "Selected facts"}`,
-    "- 350+ engagements and projects",
-    "- 150+ European brands",
-    "- 200+ keynotes and workshops",
-    "- 24 international awards",
-    "- Berlin-based; native German and English",
+    isGerman ? "- 350+ Projekte" : "- 350+ engagements and projects",
+    isGerman ? "- 150+ europäische Marken" : "- 150+ European brands",
+    isGerman ? "- 200+ Keynotes und Workshops" : "- 200+ keynotes and workshops",
+    isGerman ? "- 24 internationale Auszeichnungen" : "- 24 international awards",
+    isGerman ? "- Berlin, Muttersprachen Deutsch und Englisch" : "- Berlin-based, native German and English",
     "",
     `## ${isGerman ? "Zusammenarbeit" : "Ways to work together"}`,
     isGerman
       ? "Freelance zuerst. Verfügbar für hochwertige Projekte, Fractional- und Interim-Rollen, Keynotes und Workshops. Offen für eine außergewöhnliche Festanstellung bei einem KI-Labor oder Unternehmen, das angewandte KI wirklich ernst nimmt."
       : "Freelance first. Available for high-value projects, fractional and interim leadership, keynotes and workshops. Open to an exceptional permanent role at an AI lab or company that takes applied AI seriously.",
     "",
-    "Book a call: https://calendar.app.google/ANb76KDuvg4J7LS28",
-    "Email: Elias.Kouloures@gmail.com",
+    `[${isGerman ? "Gespräch buchen" : "Book a call"}](${contact.calendar})`,
+    `${isGerman ? "E-Mail" : "Email"}: ${contact.email}`,
   ].join("\n\n");
 }
 
@@ -111,15 +143,15 @@ export function workMarkdown(language: Language) {
 
   const items = caseStudies.flatMap((item) => [
     `## ${item.client}: ${item.title[language]}`,
-    `Domain: ${item.domain[language]}`,
-    `Pillars: ${item.pillars.join(" / ")}`,
+    `${isGerman ? "Bereich" : "Domain"}: ${item.domain[language]}`,
+    `${isGerman ? "Leistungen" : "Pillars"}: ${item.pillars.join(" / ")}`,
     `### ${isGerman ? "Engpass" : "Bottleneck"}`,
     item.bottleneck[language],
     `### ${isGerman ? "Umsetzung" : "Execution"}`,
     item.execution[language],
     `### ${isGerman ? "Ergebnis" : "Result"}`,
     item.result[language],
-    `Metrics: ${item.metrics[language].join(" · ")}`,
+    `${isGerman ? "Eckdaten" : "Highlights"}: ${item.metrics[language].join(" · ")}`,
   ]);
 
   return [...intro, ...items].join("\n\n");

@@ -3,9 +3,9 @@ import { ServicePage } from "../components/ServicePage";
 import { services } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Entwickeln",
+  title: "Creative Direction & KI-Content-Produktion",
   description:
-    "Kreativdirektion und wiederverwendbare KI-Produktionssysteme für wirkungsvolle Multimedia-Inhalte.",
+    "Kreativdirektion für Kampagnen, Filme und Bilder. Elias Kouloures entwickelt einzelne Medien und wiederverwendbare KI-Produktionsprozesse für Ihr Team.",
   alternates: {
     canonical: "/entwickeln/",
     languages: { en: "/create/", de: "/entwickeln/", "x-default": "/create/" },

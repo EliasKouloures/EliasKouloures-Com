@@ -63,7 +63,12 @@ test("renders the bilingual landing page with all six flat routes", async () => 
     "Selected work",
     "REVIEW MY CREDENTIALS",
     "BRIEF ME · PROJEKT ANFRAGEN",
-    "Challenge or desired outcome",
+    "Send your project brief by email.",
+    "Schicken Sie Ihre Projektanfrage per E-Mail.",
+    'href="/educate/#fixed-price-offers"',
+    'href="/fortbilden/#fixed-price-offers"',
+    'href="/projekte/"',
+    'href="/profil/"',
   ]);
   for (const anchor of [
     "cobi",
@@ -81,7 +86,7 @@ test("renders the bilingual landing page with all six flat routes", async () => 
   ]) {
     assert.match(html, new RegExp(`href="/work/#${anchor}"`));
   }
-  assert.doesNotMatch(html, />DATEV</);
+  assert.doesNotMatch(html, /<form\b|<input\b|>DATEV</);
   assert.doesNotMatch(html, /react-loading-skeleton|codex-preview/);
 });
 
@@ -205,7 +210,7 @@ test("renders paired English and German service pages", async () => {
     englishResponse.text(),
     germanResponse.text(),
   ]);
-  assert.match(english, /Give me your challenges where no playbook exists\./);
+  assert.match(english, /When the stakes are high and the way forward is unclear\./);
   assert.match(english, /href="\/loesen\/"/);
   assert.match(english, />DEUTSCH</);
   assert.match(english, /APPLIED AI ARCHITECT · EXECUTIVE ADVISOR/);
@@ -225,12 +230,9 @@ test("renders paired English and German service pages", async () => {
     "When your house is on fire. And panic flares up.",
     "Projects that started in chaos. And ended in cheers.",
     "Trust is earned through work others praise.",
-    "RevOps automation",
-    "3–5 days to 19 minutes",
-    "~150 emails daily",
-    "€0.50/day",
-    "98% accuracy",
-    "full pipeline visibility",
+    "Start with one bottleneck.",
+    "one-page decision brief",
+    "flags ambiguous cases for the team to review",
   ]);
   assert.match(
     english,
@@ -239,7 +241,7 @@ test("renders paired English and German service pages", async () => {
   assert.doesNotMatch(english, /Federal budget/);
   assert.match(
     german,
-    /Bringen Sie mir Herausforderungen, für die es kein Handbuch gibt\./,
+    /Wenn viel auf dem Spiel steht und der Lösungsweg unklar ist\./,
   );
   assert.match(german, /href="\/solve\/"/);
   assert.match(german, />ENGLISH</);
@@ -257,17 +259,14 @@ test("renders paired English and German service pages", async () => {
     /Bringen Sie mir Probleme, die andere weder begreifen, strukturieren noch lösen können\./,
   );
   assertIncludesAll(german, [
-    "Bringen Sie mir Herausforderungen, für die es kein Handbuch gibt.",
+    "Wenn viel auf dem Spiel steht und der Lösungsweg unklar ist.",
     "Wenn Ihr Projekt brennt. Und Panik auflodert.",
     "Ausgewählte Ergebnisse, die unter Hochdruck entstanden.",
     "Vertrauen entsteht durch Arbeit, die andere loben.",
     "Drei Arten der Zusammenarbeit. Unendlich flexibel anpassbar.",
-    "RevOps-Automatisierung",
-    "3–5 Tagen auf 19 Minuten",
-    "rund 150 E-Mails",
-    "€0,50",
-    "98 % Genauigkeit",
-    "volle Pipeline-Transparenz",
+    "Beginnen wir mit einem Engpass.",
+    "einseitige Entscheidungsvorlage",
+    "legt unklare Fälle dem Team zur Prüfung vor",
   ]);
   assert.doesNotMatch(german, /Bundeshaushalt/);
   assert.match(english, /Award-winning/);
@@ -351,7 +350,7 @@ test("renders the revised educate and create headlines in both languages", async
   );
 
   assertIncludesAll(educate, [
-    "Transform AI confusion into your supercharged advantage.",
+    "Make AI useful in your everyday work.",
     "Eliminate your drudgery. And leverage your knowledge.",
     "Upskill at any AI level. Practise with relevant, smart and creative use cases.",
     "Tailor-made education that suits you best.",
@@ -360,12 +359,12 @@ test("renders the revised educate and create headlines in both languages", async
     "You define the capabilities. I upskill your teams.",
   ]);
   assertIncludesAll(fortbilden, [
-    "Verwandeln Sie KI-Verwirrung in Ihren Wettbewerbsvorteil. Mit Fortbildungen nach Maß.",
+    "Machen Sie KI im Alltag wirklich nutzbar.",
     "Befreien Sie sich von unnötiger Arbeit. Und profitieren Sie von Ihrem Erfahrungsschatz.",
     "Verbessern Sie Ihre KI-Skills. Mit relevanten, smarten und kreativen Übungen.",
     "Fortbildungen nach Maß. Für CEOs, ICs, Teams, Teens, Eltern, Lehrkräfte und n00bs.",
     "Vertrauen entsteht durch Arbeit, die andere loben.",
-    "Drei Formatvorschläge. Unendlich viele Optionen.",
+    "Welches Format passt zu Ihrem Vorhaben?",
     "Sie definieren die Fähigkeiten. Ich upskille Ihre Teams.",
   ]);
   assertIncludesAll(create, [
@@ -559,7 +558,8 @@ test("renders bilingual profile pages with positioning, evidence, and role fit",
       "laisterdam",
       "beat-em-hub",
     ]) {
-      assert.match(html, new RegExp(`href="/work/#${anchor}"`));
+      const portfolio = html === german ? "projekte" : "work";
+      assert.match(html, new RegExp(`href="/${portfolio}/#${anchor}"`));
     }
     assert.doesNotMatch(html, />DATEV</);
   }
@@ -640,13 +640,13 @@ test("renders twelve detailed bilingual case studies without sensitive cases", a
     "ASU &amp; Max Planck",
     "Laisterdam Rijksmonument",
     "Beat Em Hub · Games Ground",
-    "5 days → 19 minutes max",
+    "Connecting the inbox to Pipedrive.",
     "€9M VC round within 6 months",
     "35 jobs protected",
   ]);
   assertIncludesAll(german, [
     "Ich löse Herausforderungen mit Systemdenken, Kreativität und KI.",
-    "5 Tage → max. 19 Minuten",
+    "Vom E-Mail-Eingang zu Pipedrive.",
     "9 Mio. € VC-Runde in 6 Monaten",
     "35 Arbeitsplätze gesichert",
     "End2End Compliance für Investoren-Journey",
@@ -847,35 +847,25 @@ test("renders fixed-price offers only on EDUCATE and FORTBILDEN", async () => {
   assertIncludesAll(educateOffers, [
     "TWO FIXED-PRICE OFFERS",
     "Two offers. Fixed prices. No proposal phase.",
-    "Most training engagements start with four weeks of alignment. These two do not. They are pre-configured, fixed-price, and deliverable the week after you say yes.",
-    "AI Literacy under Article 4 of the EU AI Act",
-    "The documented training your management can file.",
-    "Role-specific: leadership, functional teams and everyday users get different examples, not the same slide.",
+    "AI Literacy",
     "Attendance records for every person in the room.",
-    "A one-page competence concept as an annex for your records.",
-    "An inventory of the tools you actually use, including the unofficial ones.",
-    "I will also tell you what you do not need.",
+    "A one-page competence concept for your records.",
+    "An inventory of the tools you actually use",
     "3 hours · up to 25 people · on-site or online",
     "€2,400",
-    "AI Family Evening for your employees",
-    "The benefit nobody else offers.",
-    "90 minutes online, for employees together with their children aged 10 to 18.",
-    "Every family receives the 107-page AI for Families guidebook.",
+    "AI Family Evening",
+    "children aged 10 to 18",
+    "Every family receives the AI for Families guidebook in German.",
     "Age-appropriate system prompts for ages 8, 12 and 16.",
-    "The Teen Career Explorer, for the question that actually gets asked at home.",
+    "The Teen Career Explorer",
     "90 minutes · online · unlimited attendees",
     "€1,400",
     "Both in one week",
-    "The obligation in the morning, the benefit in the evening. One invoice, one date, one signature.",
     "€3,500",
-    "For the record: since 27 July 2026, Article 4 of the EU AI Act is a best-efforts obligation with no dedicated penalty tier. Anyone selling you otherwise is selling you fear. What counts is the documentation, and that is what you get here.",
+    "I run the demonstrations without entering children’s personal data.",
     "Book a call",
     "Email me",
   ]);
-  assert.match(
-    educateOffers,
-    /No child(?:'|&#x27;)s data goes into an AI\. I operate the tools, your children do not\./,
-  );
   assert.equal(educateOffers.match(/>plus VAT</g)?.length, 3);
 
   const fortbilden = pages["/fortbilden"];
@@ -889,29 +879,22 @@ test("renders fixed-price offers only on EDUCATE and FORTBILDEN", async () => {
   assertIncludesAll(fortbildenOffers, [
     "ZWEI FESTPREIS-ANGEBOTE",
     "Zwei Angebote. Feste Preise. Keine Angebotsphase.",
-    "Die meisten Weiterbildungen beginnen mit vier Wochen Abstimmung. Diese beiden nicht. Sie sind fertig konfiguriert, fest bepreist und in der Woche nach Ihrer Zusage lieferbar.",
-    "KI-Basiskompetenz nach Art. 4 EU AI Act",
-    "Die dokumentierte Schulung, die Ihre Geschäftsführung ablegen kann.",
-    "Rollenspezifisch: Führung, Fachbereiche und Alltagsnutzer bekommen unterschiedliche Beispiele, nicht dieselbe Folie.",
+    "KI-Basiskompetenz",
     "Teilnahmenachweise für jede anwesende Person.",
-    "Einseitiges Kompetenzkonzept als Anlage für Ihre Ablage.",
-    "Bestandsaufnahme Ihrer real genutzten Werkzeuge, inklusive der inoffiziellen.",
-    "Was Sie nicht brauchen, sage ich Ihnen auch.",
+    "Einseitiges Kompetenzkonzept für Ihre Unterlagen.",
+    "Bestandsaufnahme Ihrer real genutzten Werkzeuge",
     "3 Stunden · bis 25 Personen · vor Ort oder online",
     "2.400 €",
-    "KI-Familienabend für Ihre Mitarbeitenden",
-    "Der Benefit, den sonst niemand anbietet.",
-    "90 Minuten online, für Mitarbeitende gemeinsam mit ihren Kindern von 10 bis 18.",
-    "Jede Familie bekommt den 107-seitigen KI-Familien-Ratgeber auf Deutsch.",
+    "KI-Familienabend",
+    "Kinder von 10 bis 18 Jahren",
+    "Jede Familie bekommt den KI-Familien-Ratgeber auf Deutsch.",
     "Altersgerechte System-Prompts für 8, 12 und 16 Jahre.",
-    "Der „Teen Career Explorer“ für die Frage, die zu Hause wirklich gestellt wird.",
-    "Keine Kinderdaten in einer KI. Ich führe die Werkzeuge, nicht Ihre Kinder.",
+    "Teen Career Explorer",
+    "ohne persönliche Daten der Kinder einzugeben",
     "90 Minuten · online · unbegrenzte Teilnehmerzahl",
     "1.400 €",
     "Beides in einer Woche",
-    "Die Pflicht am Vormittag, der Benefit am Abend. Eine Rechnung, ein Termin, eine Unterschrift.",
     "3.500 €",
-    "Zur Einordnung: Artikel 4 EU AI Act ist seit dem 27. Juli 2026 eine Bemühenspflicht und hat keine eigene Bußgeldstufe. Wer Ihnen etwas anderes verkauft, verkauft Ihnen Angst. Was zählt, ist die Dokumentation — und die bekommen Sie hier.",
     "Gespräch buchen",
     "E-Mail senden",
   ]);
@@ -929,21 +912,25 @@ test("renders fixed-price offers only on EDUCATE and FORTBILDEN", async () => {
   }
 
   assertIncludesAll(educate, [
-    "Role-specific AI learning for leaders, teams and families, translated into useful workflows and roadmaps. Two fixed-price offers from €1,400.",
-    '"name":"AI Literacy under Article 4 of the EU AI Act"',
-    '"name":"AI Family Evening for your employees"',
+    "AI literacy training for up to 25 people for €2,400 plus VAT.",
+    '"name":"AI Literacy"',
+    '"name":"AI Family Evening"',
     '"price":"2400","priceCurrency":"EUR"',
     '"price":"1400","priceCurrency":"EUR"',
   ]);
   assertIncludesAll(fortbilden, [
-    "Rollenbasierte KI-Weiterbildung für Führungskräfte, Teams und Familien mit praktischen Workflows und Roadmaps. Zwei Festpreis-Angebote ab 1.400 €.",
-    '"name":"KI-Basiskompetenz nach Art. 4 EU AI Act"',
-    '"name":"KI-Familienabend für Ihre Mitarbeitenden"',
+    "KI-Basisschulung für bis zu 25 Personen für 2.400 € zzgl. USt.",
+    '"name":"KI-Basiskompetenz"',
+    '"name":"KI-Familienabend"',
     '"price":"2400","priceCurrency":"EUR"',
     '"price":"1400","priceCurrency":"EUR"',
   ]);
-  assert.equal(educate.match(/"priceCurrency":"EUR"/g)?.length, 2);
-  assert.equal(fortbilden.match(/"priceCurrency":"EUR"/g)?.length, 2);
+  for (const html of [educate, fortbilden]) {
+    assert.equal(html.match(/"priceCurrency":"EUR"/g)?.length, 3);
+    assert.equal(html.match(/"valueAddedTaxIncluded":false/g)?.length, 3);
+    assert.match(html, /"price":"3500"/);
+    assert.doesNotMatch(html, /107-(?:page|seitigen)|nobody else offers|den sonst niemand anbietet|best-efforts obligation|Bemühenspflicht|week after you say yes|Woche nach Ihrer Zusage/);
+  }
 
   const css = await readFile(
     new URL("../app/components/FixedPriceOffers.module.css", import.meta.url),
@@ -1028,4 +1015,66 @@ test("uses optimized desktop and mobile visual assets", async () => {
     await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     /url: "\/og\.jpg"/,
   );
+});
+
+test("keeps English and German entry offers, case links and retrieval text in sync", async () => {
+  for (const [solve, work, train, lang] of [
+    ["solve", "work", "educate", "en"],
+    ["loesen", "projekte", "fortbilden", "de"],
+  ]) {
+    const read = async (slug) => (await render("/" + slug)).text();
+    const [diagnosis, portfolio, prices, solveMd, workMd, trainMd] =
+      await Promise.all([solve, work, train, solve + ".md", work + ".md", train + ".md"].map(read));
+
+    assertIncludesAll(diagnosis, ['href="#flagship"', 'id="decision-brief"']);
+    assert.ok(portfolio.includes(`href="/?lang=${lang}#brief"`));
+    for (const id of ["galapagos", "360x", "samsung", "berlin-hospitality", "cobi"]) {
+      assert.ok(diagnosis.includes(`href="/${work}/#${id}"`));
+      assert.ok(portfolio.includes(`id="${id}"`));
+      assert.ok(solveMd.includes(`/${work}/#${id}`));
+    }
+    for (const surface of [diagnosis, portfolio, solveMd, workMd]) {
+      assert.match(surface, /Pipedrive/);
+      assert.doesNotMatch(surface, /19 [Mm]inut|98 ?% (?:accuracy|Genauigkeit)|150 (?:emails|E-Mails)|€0[.,]50|0,50 €/);
+    }
+    assert.match(solveMd, lang === "en" ? /PAID DIAGNOSIS/ : /KOSTENPFLICHTIGE ANALYSE/);
+    const hero = prices.split('class="proof-band"')[0];
+    assertIncludesAll(hero, ['href="#fixed-price-offers"', 'href="#ai-literacy"', 'href="#family-evening"']);
+    for (const id of ["ai-literacy", "family-evening", "training-bundle"]) {
+      assert.ok(prices.includes(`id="${id}"`));
+    }
+    const mail = [...prices.matchAll(/href="(mailto:[^"]+\?subject=[^"]+)"/g)];
+    assert.equal(mail.length, 3);
+    for (const [, href] of mail) {
+      const { searchParams } = new URL(href.replaceAll("&amp;", "&"));
+      assert.match(searchParams.get("subject"), lang === "en" ? /^Enquiry – / : /^Anfrage – /);
+      assert.match(searchParams.get("body"), lang === "en" ? /Audience:.*Preferred date:.*Format:/s : /Zielgruppe:.*Wunschtermin:.*Format:/s);
+    }
+    for (const surface of [prices, trainMd]) {
+      assertIncludesAll(surface, lang === "en"
+        ? ["€2,400", "€1,400", "€3,500", "plus VAT", "libraries", "guidebook in German"]
+        : ["2.400 €", "1.400 €", "3.500 €", "zzgl. USt.", "Bibliotheken", "Ratgeber auf Deutsch"]);
+    }
+  }
+});
+
+test("serves localised documents, unique metadata and a sitemap without guessed dates", async () => {
+  const sitemap = await (await request("/sitemap.xml", "application/xml")).text();
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, u]) => new URL(u));
+  assert.equal(urls.length, 12);
+  assert.doesNotMatch(sitemap, /<lastmod>2026-08-12/);
+  const titles = new Set(), descriptions = new Set();
+  for (const { pathname } of urls) {
+    const resp = await render(pathname.replace(/\/$/, "") || "/");
+    const html = await resp.text();
+    const german = ["/profil/", "/projekte/", "/loesen/", "/fortbilden/", "/entwickeln/", "/impressum-datenschutz/"].includes(pathname);
+    assert.ok(html.includes(`<html lang="${german ? "de" : "en"}"`), pathname);
+    const title = html.match(/<title>(.+?)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title?.endsWith("· Elias Kouloures") && description, pathname);
+    titles.add(title);
+    descriptions.add(description);
+  }
+  assert.equal(titles.size, 12);
+  assert.equal(descriptions.size, 12);
 });

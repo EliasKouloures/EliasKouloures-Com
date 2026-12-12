@@ -1,4 +1,12 @@
 import { canonicalOrigin } from "../markdown-content";
+import { services } from "../site-data";
+
+function offerSummary(slug: "educate" | "fortbilden") {
+  const section = services[slug].fixedPriceSection!;
+  return [...section.offers, section.bundle]
+    .map((offer) => `${offer.title} ${offer.price} ${offer.tax}`)
+    .join(" · ");
+}
 
 export function GET() {
   const body = `# Elias Kouloures
@@ -44,8 +52,8 @@ Use the .md sources below for clean retrieval. For human-facing citations and li
 
 ## Services — English
 
-- [EDUCATE](${canonicalOrigin}/educate.md): AI keynotes, executive briefings, applied workshops, role-based upskilling and capability programmes for leaders, teams, organisations, schools and families.
-- [SOLVE](${canonicalOrigin}/solve.md): Executive advisory, first-principles diagnosis, crisis intervention, applied AI architecture, workflow automation and defensible solutions for complex growth, innovation and business challenges.
+- [EDUCATE](${canonicalOrigin}/educate.md): AI keynotes, executive briefings, applied workshops, role-based upskilling and capability programmes for leaders, teams, organisations, schools and families. ${offerSummary("educate")}.
+- [SOLVE](${canonicalOrigin}/solve.md): Executive advisory, first-principles diagnosis, crisis intervention, optional paid one-process diagnosis with a one-page decision brief, applied AI architecture, workflow automation and defensible solutions for complex growth, innovation and business challenges.
 - [CREATE](${canonicalOrigin}/create.md): Creative technology, AI images, film and music, multimedia production systems, campaigns and deep-tech communication.
 
 ## Kernquellen — Deutsch
@@ -55,14 +63,14 @@ Use the .md sources below for clean retrieval. For human-facing citations and li
 
 ## Angebote — Deutsch
 
-- [FORTBILDEN](${canonicalOrigin}/fortbilden.md): KI-Keynotes, Executive Briefings, Praxisworkshops, rollenbasierte KI-Schulung und Weiterbildungsprogramme für Führungskräfte, Teams, Organisationen, Schulen und Familien.
-- [LÖSEN](${canonicalOrigin}/loesen.md): Executive Advisory, Erstprinzipien-Diagnose, Krisenintervention, angewandte KI-Architektur, Workflow-Automatisierung und belastbare Lösungen für komplexe Wachstums-, Innovations- und Business-Herausforderungen.
+- [FORTBILDEN](${canonicalOrigin}/fortbilden.md): KI-Keynotes, Executive Briefings, Praxisworkshops, rollenbasierte KI-Schulung und Weiterbildungsprogramme für Führungskräfte, Teams, Organisationen, Schulen und Familien. ${offerSummary("fortbilden")}.
+- [LÖSEN](${canonicalOrigin}/loesen.md): Executive Advisory, Erstprinzipien-Diagnose, Krisenintervention, optionale kostenpflichtige Analyse eines Prozesses mit einseitiger Entscheidungsvorlage, angewandte KI-Architektur, Workflow-Automatisierung und belastbare Lösungen für komplexe Wachstums-, Innovations- und Business-Herausforderungen.
 - [ENTWICKELN](${canonicalOrigin}/entwickeln.md): Creative Technology, KI-Bilder, -Filme und -Musik, Multimedia-Produktionssysteme, Kampagnen und Deep-Tech-Kommunikation.
 
 ## Contact
 
-- [Brief Elias](${canonicalOrigin}/#brief): Preferred first step. Provide the organisation, desired outcome and timing to establish fit for a keynote, workshop, advisory mandate, creative project, AI implementation or leadership role.
-- [Book a call](https://calendar.app.google/ANb76KDuvg4J7LS28): Schedule a direct conversation about a project or role.
+- [Brief Elias](${canonicalOrigin}/#brief): Prepare an email with your name, email and challenge or desired outcome. Organisation and timing are optional. Send it in your email app.
+- [Book a call](https://calendar.app.google/ANb76KDuvg4J7LS28): Schedule a 30-minute introductory video call.
 - [Email Elias Kouloures](mailto:Elias.Kouloures@gmail.com): Direct written contact.
 
 ## Optional

@@ -3,9 +3,9 @@ import { caseStudies } from "../authority-data";
 import { WorkPage } from "../components/WorkPage";
 
 export const metadata: Metadata = {
-  title: "Ausgewählte Projekte",
+  title: "Projekte für KI, Innovation & Transformation",
   description:
-    "Ausgewählte Projekte von Elias Kouloures zu KI-Transformation, Automatisierung, Weiterbildung, Go-to-Market und Creative Technology.",
+    "12 Projekte von Elias Kouloures mit Ausgangslage, Umsetzung und Ergebnis. Von CRM-Automatisierung und KI-Workshops bis zum Start neuer Unternehmen.",
   alternates: {
     canonical: "/projekte/",
     languages: { en: "/work/", de: "/projekte/", "x-default": "/work/" },

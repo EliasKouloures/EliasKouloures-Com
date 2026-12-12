@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import { Link } from "./StaticLink";
 import { caseStudies } from "../authority-data";
 import { contact, type Language } from "../site-data";
 import { SiteFooter } from "./SiteFooter";
@@ -146,7 +146,7 @@ export function WorkPage({ language }: WorkPageProps) {
               className="button button-secondary"
               data-event="brief_open"
               data-event-label="Work to brief"
-              href="/#brief"
+              href={`/?lang=${language}#brief`}
             >
               {isGerman ? "Projekt beschreiben" : "Brief me"}
             </Link>

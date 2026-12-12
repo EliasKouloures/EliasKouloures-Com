@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ProfilePage } from "../components/ProfilePage";
 
 export const metadata: Metadata = {
-  title: "Architekt für angewandte KI & Executive Advisor",
+  title: "KI-Architekt & Executive Advisor in Berlin",
   description:
-    "Profil von Elias Kouloures: angewandte KI-Architektur, Executive Advisory, KI-Transformation, Weiterbildung und multidisziplinäre Umsetzung.",
+    "Lernen Sie Elias Kouloures kennen. Erfahrung in KI-Projekten, strategischer Beratung, Weiterbildung und kreativer Technologie in Deutschland und Europa.",
   alternates: {
     canonical: "/profil/",
     languages: { en: "/profile/", de: "/profil/", "x-default": "/profile/" },

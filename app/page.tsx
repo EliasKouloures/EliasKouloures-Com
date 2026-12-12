@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "./components/StaticLink";
+import styles from "./page.module.css";
 import { BriefForm } from "./components/BriefForm";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -7,9 +8,9 @@ import { caseStudies, getTestimonials } from "./authority-data";
 import { contact, landingStacks, landingTestimonials } from "./site-data";
 
 export const metadata: Metadata = {
-  title: "How may I help you?",
+  title: "AI Consulting, Training & Creative Technology",
   description:
-    "Applied AI architecture, executive advisory, AI enablement and creative technology by Elias Kouloures.",
+    "Berlin-based AI consultant Elias Kouloures helps organisations resolve business bottlenecks, train teams and produce creative work in German and English.",
   alternates: {
     canonical: "/",
   },
@@ -74,10 +75,20 @@ export default function Home() {
                       <span />
                       {card.lang}
                     </p>
-                    <h3>{card.label}</h3>
+                    {stack.heading ? <h3>{card.label}</h3> : <h2>{card.label}</h2>}
                     <p>{card.text}</p>
                   </Link>
                 ))}
+                <a
+                  className={styles.priceLink}
+                  lang={stack.lang}
+                  href={stack.lang === "de"
+                    ? "/fortbilden/#fixed-price-offers"
+                    : "/educate/#fixed-price-offers"}
+                >
+                  {stack.lang === "de" ? "Festpreise ansehen" : "View fixed prices"}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
               </div>
             </div>
           ))}
@@ -108,6 +119,12 @@ export default function Home() {
                 </Link>
                 <Link href="/work/">
                   Selected work <span aria-hidden="true">↗</span>
+                </Link>
+                <Link href="/profil/" lang="de">
+                  Profil <span aria-hidden="true">↗</span>
+                </Link>
+                <Link href="/projekte/" lang="de">
+                  Projekte <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
@@ -158,10 +175,10 @@ export default function Home() {
               href={`${contact.linkedin}/details/recommendations/`}
               target="_blank"
               rel="noreferrer"
-              aria-label="Public LinkedIn recommendations – opens in a new window · Öffentliche LinkedIn-Empfehlungen – öffnet in neuem Fenster"
+              aria-label="Public LinkedIn recommendations · Öffentliche LinkedIn-Empfehlungen – opens in a new window · öffnet in neuem Fenster"
             >
               Public LinkedIn recommendations · Öffentliche LinkedIn-Empfehlungen
-              ↗
+              <span aria-hidden="true">↗</span>
             </a>
           </p>
         </div>
@@ -176,15 +193,27 @@ export default function Home() {
               Was soll möglich werden?
             </p>
             <p>
-              Five fields are enough to establish the challenge, the stakes and
-              whether I can help.
+              Tell me what you need, then send the prepared message in your email app.
             </p>
             <p className="brief-note-de" lang="de">
-              Fünf Angaben reichen, um Herausforderung, Tragweite und mögliche
-              Zusammenarbeit einzuordnen.
+              Beschreiben Sie Ihr Anliegen und senden Sie die vorbereitete Nachricht in Ihrem E-Mail-Programm ab.
             </p>
           </div>
           <BriefForm />
+          <aside className={styles.call}>
+            <p>
+              <strong>30-minute introductory video call</strong>
+              We discuss your challenge, desired outcome and deadline, then establish whether and how I can help.
+            </p>
+            <p lang="de">
+              <strong>30-minütiges Kennenlerngespräch per Video</strong>
+              Wir besprechen Ihre Herausforderung, Ihr Ziel und Ihren Zeitrahmen. Anschließend klären wir, ob und wie ich Sie unterstützen kann.
+            </p>
+            <a className="button button-secondary" href={contact.calendar}
+              target="_blank" rel="noreferrer" data-event="book_call_click" data-event-label="Brief">
+              Book a call · Termin buchen
+            </a>
+          </aside>
         </div>
       </section>
       <SiteFooter />

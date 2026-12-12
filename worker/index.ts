@@ -94,16 +94,6 @@ const worker = {
       }, allowedWidths);
     }
 
-    const appResponse = await handler.fetch(request, env, ctx);
-    const headers = new Headers(appResponse.headers);
-    headers.set("x-content-type-options", "nosniff");
-    headers.set("referrer-policy", "strict-origin-when-cross-origin");
-    headers.set(
-      "permissions-policy",
-      "camera=(), microphone=(), geolocation=(), payment=()",
-    );
-    headers.set("x-frame-options", "SAMEORIGIN");
-
     const germanRoutes = new Set([
       "/loesen",
       "/fortbilden",
@@ -117,28 +107,30 @@ const worker = {
         ? url.pathname.slice(0, -1)
         : url.pathname;
     const language = germanRoutes.has(languagePathname) ? "de" : "en";
+    // Set the language before rendering, including for static exports and hydration.
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-site-language", language);
+    const appResponse = await handler.fetch(
+      new Request(request, { headers: requestHeaders }),
+      env,
+      ctx,
+    );
+    const headers = new Headers(appResponse.headers);
+    headers.set("x-content-type-options", "nosniff");
+    headers.set("referrer-policy", "strict-origin-when-cross-origin");
+    headers.set(
+      "permissions-policy",
+      "camera=(), microphone=(), geolocation=(), payment=()",
+    );
+    headers.set("x-frame-options", "SAMEORIGIN");
+
     headers.set("content-language", language);
 
-    let response = new Response(appResponse.body, {
+    return new Response(appResponse.body, {
       status: appResponse.status,
       statusText: appResponse.statusText,
       headers,
     });
-
-    if (
-      headers.get("content-type")?.startsWith("text/html") &&
-      typeof HTMLRewriter !== "undefined"
-    ) {
-      response = new HTMLRewriter()
-        .on("html", {
-          element(element) {
-            element.setAttribute("lang", language);
-          },
-        })
-        .transform(response);
-    }
-
-    return response;
   },
 };
 

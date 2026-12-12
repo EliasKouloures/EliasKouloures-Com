@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Analytics } from "./components/Analytics";
 import { contact } from "./site-data";
 import "./globals.css";
@@ -64,13 +65,14 @@ export const viewport: Viewport = {
   themeColor: "#07070b",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const language = (await headers()).get("x-site-language") === "de" ? "de" : "en";
   return (
-    <html lang="en">
+    <html lang={language}>
       <body>
         {/* React 19 hoists these into <head>; woff2 fonts gate first paint. */}
         <link
@@ -87,6 +89,21 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        {/* A fragment jump fires popstate in Chrome. Keep the browser's native
+            scrolling on static pages instead of fetching a non-existent .rsc route. */}
+        {isProduction && (
+          <script
+            dangerouslySetInnerHTML={{ __html: `(() => {
+              const page = location.pathname + location.search;
+              addEventListener("popstate", event => {
+                if (page === location.pathname + location.search) {
+                  event.stopImmediatePropagation();
+                }
+              }, true);
+              addEventListener("load", () => { history.scrollRestoration = "auto"; });
+            })();` }}
+          />
+        )}
         {children}
         <Analytics />
         <script

@@ -1,0 +1,35 @@
+.priceLink {
+  grid-column: 2;
+  grid-row: 2;
+  place-self: start center;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+
+@media (max-width: 760px) {
+  .priceLink {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+.call {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.call p {
+  margin: 0 0 16px;
+}
+
+.call strong {
+  display: block;
+  color: var(--ink);
+}

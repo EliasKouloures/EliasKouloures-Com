@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { ServicePage } from "../components/ServicePage";
 import { services } from "../site-data";
 
+const literacy = services.educate.fixedPriceSection!.offers.find((offer) => offer.id === "ai-literacy")!;
+
 export const metadata: Metadata = {
-  title: "Educate",
+  title: "AI Workshops, Executive Briefings & AI Literacy",
   description:
-    "Role-specific AI learning for leaders, teams and families, translated into useful workflows and roadmaps. Two fixed-price offers from €1,400.",
+    `Practical AI workshops and executive briefings in German and English. AI literacy training for up to 25 people for ${literacy.price} plus VAT. Online or on-site.`,
   alternates: {
     canonical: "/educate/",
     languages: { en: "/educate/", de: "/fortbilden/", "x-default": "/educate/" },

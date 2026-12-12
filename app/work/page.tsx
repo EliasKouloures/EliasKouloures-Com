@@ -3,9 +3,9 @@ import { caseStudies } from "../authority-data";
 import { WorkPage } from "../components/WorkPage";
 
 export const metadata: Metadata = {
-  title: "Selected Work",
+  title: "AI, Innovation & Business Transformation Projects",
   description:
-    "Selected AI transformation, automation, enablement, go-to-market and creative technology work by Elias Kouloures.",
+    "Explore 12 projects by Elias Kouloures, from CRM automation and AI workshops to venture launches. See the problem, the work and the result in each case.",
   alternates: {
     canonical: "/work/",
     languages: { en: "/work/", de: "/projekte/", "x-default": "/work/" },

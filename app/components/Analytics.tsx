@@ -27,10 +27,7 @@ export function Analytics() {
 
       window.plausible?.(tracked.dataset.event || "link_click", {
         props: {
-          label:
-            tracked.dataset.eventLabel ||
-            tracked.textContent?.trim().slice(0, 100) ||
-            "Unlabelled",
+          label: tracked.dataset.eventLabel || "Unlabelled",
         },
       });
     };

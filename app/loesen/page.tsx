@@ -3,9 +3,9 @@ import { ServicePage } from "../components/ServicePage";
 import { services } from "../site-data";
 
 export const metadata: Metadata = {
-  title: "Lösen",
+  title: "KI-Beratung, Prozessautomatisierung & Krisenintervention",
   description:
-    "Erstprinzipien-Diagnose und funktionierende Lösungen für komplexe Wachstums-, Innovations- und KI-Herausforderungen.",
+    "Ihr KI-Pilot stockt, Anfragen bleiben liegen oder der Launch ist gefährdet? Elias Kouloures analysiert den Engpass und setzt die erste Verbesserung um.",
   alternates: {
     canonical: "/loesen/",
     languages: { en: "/solve/", de: "/loesen/", "x-default": "/solve/" },

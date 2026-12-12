@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { contact } from "../site-data";
 
 declare global {
@@ -24,10 +24,15 @@ const copy = {
     timing: "Timing",
     timingPlaceholder: "Now, this quarter, exploring",
     optional: "optional",
-    submit: "Send brief",
+    submit: "Prepare email",
+    subject: "Project brief",
+    language: "Preferred language: English",
+    to: "To",
+    subjectLabel: "Subject",
     note: "Opens your email app with a prepared message. No form data is stored on this website.",
-    fallbackHeading: "No email window opened?",
-    fallbackBody: "Copy the prepared message below and send it from any email tool to",
+    fallbackHeading: "Your email is ready.",
+    fallbackBody: "Please send it from your email app. If no window opened, copy the message below and send it manually.",
+    manualCopy: "Copy the selected message manually.",
     copy: "Copy message",
     copied: "Copied",
     preparedLabel: "Prepared message",
@@ -41,10 +46,15 @@ const copy = {
     timing: "Zeitrahmen",
     timingPlaceholder: "Jetzt, dieses Quartal, Orientierung",
     optional: "optional",
-    submit: "Anfrage senden",
+    submit: "E-Mail vorbereiten",
+    subject: "Projektanfrage",
+    language: "Bevorzugte Sprache: Deutsch",
+    to: "An",
+    subjectLabel: "Betreff",
     note: "Öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Diese Website speichert keine Formulardaten.",
-    fallbackHeading: "Kein E-Mail-Fenster geöffnet?",
-    fallbackBody: "Kopieren Sie die vorbereitete Nachricht und senden Sie sie mit einem beliebigen E-Mail-Programm an",
+    fallbackHeading: "Ihre E-Mail ist vorbereitet.",
+    fallbackBody: "Bitte senden Sie sie in Ihrem E-Mail-Programm ab. Falls sich kein Fenster geöffnet hat, kopieren Sie die Nachricht unten und versenden Sie sie manuell.",
+    manualCopy: "Kopieren Sie die markierte Nachricht manuell.",
     copy: "Nachricht kopieren",
     copied: "Kopiert",
     preparedLabel: "Vorbereitete Nachricht",
@@ -52,83 +62,77 @@ const copy = {
 } as const;
 
 const noopSubscribe = () => () => {};
-const readBrowserPrefersGerman = () =>
-  navigator.language?.toLowerCase().startsWith("de") ?? false;
-/** Static export always renders English; the client corrects on hydration. */
-const serverPrefersGerman = () => false;
+function readFormLanguage(): FormLanguage {
+  const language = new URLSearchParams(window.location.search).get("lang");
+  if (language === "de" || language === "en") return language;
+  return navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
+}
 
 export function BriefForm() {
-  // Hydration-safe browser-language detection: no effect, no mismatch.
-  const prefersGerman = useSyncExternalStore(
-    noopSubscribe,
-    readBrowserPrefersGerman,
-    serverPrefersGerman,
-  );
+  const preferred = useSyncExternalStore(noopSubscribe, readFormLanguage, () => null);
   const [chosen, setChosen] = useState<FormLanguage | null>(null);
   const [prepared, setPrepared] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const language: FormLanguage = chosen ?? (prefersGerman ? "de" : "en");
-  const setLanguage = setChosen;
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
+  const message = useRef<HTMLTextAreaElement>(null);
 
+  // With no handler a native GET would put the brief in the page URL.
+  if (!preferred) {
+    return (
+      <div className="brief-form">
+        <p>Send your project brief by email.</p>
+        <p lang="de">Schicken Sie Ihre Projektanfrage per E-Mail.</p>
+        <a className="text-link" href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+    );
+  }
+
+  const language = chosen ?? preferred;
   const t = copy[language];
 
-  function submitBrief(event: FormEvent<HTMLFormElement>) {
+  function prepareBrief(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const name = String(form.get("name") || "");
-    const email = String(form.get("email") || "");
-    const organisation = String(form.get("organisation") || "");
-    const challenge = String(form.get("challenge") || "");
-    const timing = String(form.get("timing") || "");
-    const languageName = language === "de" ? "Deutsch" : "English";
-
-    window.plausible?.("brief_submit", {
-      props: {
-        language: languageName,
-        organisation: organisation || "Not supplied",
-      },
-    });
-
-    const subjectText = `Project brief · ${organisation || name}`;
     const bodyText = [
-      `Preferred language: ${languageName}`,
-      `Name: ${name}`,
-      `Work email: ${email}`,
-      `Organisation: ${organisation}`,
-      `Timing: ${timing}`,
+      t.language,
+      `${t.name}: ${form.get("name")}`,
+      `${t.email}: ${form.get("email")}`,
+      `${t.organisation}: ${form.get("organisation")}`,
+      `${t.timing}: ${form.get("timing")}`,
       "",
-      "Challenge / desired outcome:",
-      challenge,
+      `${t.challenge}:`,
+      form.get("challenge"),
     ].join("\n");
 
-    // Fallback for visitors without a configured mail client: the same
-    // message stays available on the page for manual copy and send.
-    setCopied(false);
+    setCopyState("idle");
     setPrepared(
-      [`To: ${contact.email}`, `Subject: ${subjectText}`, "", bodyText].join(
-        "\n",
-      ),
+      [`${t.to}: ${contact.email}`, `${t.subjectLabel}: ${t.subject}`, "", bodyText].join("\n"),
     );
 
-    const subject = encodeURIComponent(subjectText);
+    const subject = encodeURIComponent(t.subject);
     const body = encodeURIComponent(bodyText);
 
     window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+    window.plausible?.("brief_prepared", { props: { language } });
   }
 
   async function copyPrepared() {
     if (!prepared) return;
     try {
       await navigator.clipboard.writeText(prepared);
-      setCopied(true);
-      window.plausible?.("brief_copy_fallback");
+      setCopyState("copied");
     } catch {
-      // Clipboard unavailable: the message stays selectable in the textarea.
+      message.current?.select();
+      setCopyState("manual");
     }
   }
 
   return (
-    <form className="brief-form" lang={language} onSubmit={submitBrief}>
+    <form
+      className="brief-form"
+      lang={language}
+      onChange={() => setPrepared(null)}
+      onSubmit={prepareBrief}
+    >
       <div
         aria-label={t.toggleLabel}
         className="brief-lang-toggle"
@@ -139,7 +143,10 @@ export function BriefForm() {
             aria-pressed={language === code}
             className="brief-lang-option"
             key={code}
-            onClick={() => setLanguage(code)}
+            onClick={() => {
+              if (language !== code) setPrepared(null);
+              setChosen(code);
+            }}
             type="button"
           >
             {code === "en" ? "EN" : "DE"}
@@ -182,14 +189,13 @@ export function BriefForm() {
       {prepared ? (
         <div className="brief-fallback" role="status">
           <p className="brief-fallback-heading">{t.fallbackHeading}</p>
-          <p>
-            {t.fallbackBody}{" "}
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>.
-          </p>
+          <p>{t.fallbackBody}</p>
+          <a className="text-link" href={`mailto:${contact.email}`}>{contact.email}</a>
           <textarea
             aria-label={t.preparedLabel}
             className="brief-fallback-text"
             readOnly
+            ref={message}
             rows={8}
             value={prepared}
           />
@@ -198,8 +204,9 @@ export function BriefForm() {
             onClick={copyPrepared}
             type="button"
           >
-            {copied ? `${t.copied} ✓` : t.copy}
+            {copyState === "copied" ? `${t.copied} ✓` : t.copy}
           </button>
+          {copyState === "manual" ? <p>{t.manualCopy}</p> : null}
         </div>
       ) : null}
     </form>

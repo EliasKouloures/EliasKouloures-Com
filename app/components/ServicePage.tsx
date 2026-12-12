@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import { Link } from "./StaticLink";
 import { testimonialIdsByService } from "../authority-data";
 import { contact, type ServicePageData } from "../site-data";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TestimonialGrid } from "./TestimonialGrid";
 import styles from "./FixedPriceOffers.module.css";
+import offers from "./Offers.module.css";
 
 type ServicePageProps = {
   data: ServicePageData;
@@ -32,6 +33,25 @@ function backgroundStyle(image: string): CSSProperties {
 
 export function ServicePage({ data }: ServicePageProps) {
   const isGerman = data.language === "de";
+  const serviceUrl = `https://eliaskouloures.com/${data.slug}/`;
+
+  function offerEnquiry(title: string) {
+    const subject = `${isGerman ? "Anfrage" : "Enquiry"} – ${title}`;
+    const body = isGerman
+      ? "Zielgruppe: \r\nWunschtermin: \r\nFormat: "
+      : "Audience: \r\nPreferred date: \r\nFormat: ";
+    return (
+      <a
+        className={`text-link ${offers.enquiry}`}
+        data-event="email_click"
+        data-event-label={`${data.label} ${title}`}
+        href={`mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
+      >
+        {isGerman ? `${title} anfragen` : `Enquire about ${title}`}
+      </a>
+    );
+  }
+
   const spaciousCapabilityHeading = [
     "create",
     "loesen",
@@ -54,10 +74,10 @@ export function ServicePage({ data }: ServicePageProps) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            "@id": `https://eliaskouloures.com/${data.slug}#service`,
+            "@id": `${serviceUrl}#service`,
             name: data.label,
             description: data.intro,
-            url: `https://eliaskouloures.com/${data.slug}`,
+            url: serviceUrl,
             areaServed: ["Germany", "Austria", "Switzerland", "European Union"],
             availableLanguage: isGerman ? ["de", "en"] : ["en", "de"],
             provider: {
@@ -74,10 +94,15 @@ export function ServicePage({ data }: ServicePageProps) {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@graph": data.fixedPriceSection.offers.map((offer) => ({
+              "@graph": [
+                ...data.fixedPriceSection.offers,
+                data.fixedPriceSection.bundle,
+              ].map((offer) => ({
                 "@type": "Service",
+                "@id": `${serviceUrl}#${offer.id}`,
+                url: `${serviceUrl}#${offer.id}`,
                 name: offer.title,
-                description: offer.positioning,
+                description: "positioning" in offer ? offer.positioning : offer.text,
                 provider: {
                   "@type": "Person",
                   "@id": "https://eliaskouloures.com/#elias-kouloures",
@@ -87,6 +112,10 @@ export function ServicePage({ data }: ServicePageProps) {
                   "@type": "Offer",
                   price: offer.schemaPrice,
                   priceCurrency: "EUR",
+                  priceSpecification: {
+                    "@type": "UnitPriceSpecification",
+                    valueAddedTaxIncluded: false,
+                  },
                 },
               })),
             }),
@@ -101,13 +130,29 @@ export function ServicePage({ data }: ServicePageProps) {
         className="service-hero image-section"
         style={backgroundStyle(data.heroImage)}
       >
-        <div className="shell service-hero-content">
+        <div className={`shell service-hero-content${data.fixedPriceSection ? ` ${offers.trainingHero}` : ""}`}>
           <p className="eyebrow">{data.eyebrow}</p>
           <h1>{data.title}</h1>
           <p className="hero-intro">{data.intro}</p>
+          {data.fixedPriceSection ? (
+            <div className={offers.prices}>
+              {data.fixedPriceSection.offers.map((offer) => (
+                <a className="text-link" href={`#${offer.id}`} key={offer.id}>
+                  {`${offer.title} · ${offer.price}`}
+                </a>
+              ))}
+              <small>{data.fixedPriceSection.offers[0].tax}</small>
+            </div>
+          ) : null}
           <div className="hero-actions">
+            {data.fixedPriceSection ? (
+              <a className="button" href="#fixed-price-offers">
+                {isGerman ? "Angebote und Preise ansehen" : "View offers and prices"}
+                <span aria-hidden="true">↓</span>
+              </a>
+            ) : null}
             <a
-              className="button"
+              className={data.fixedPriceSection ? "button button-secondary" : "button"}
               data-event="book_call_click"
               data-event-label={`${data.label} hero`}
               href={contact.calendar}
@@ -127,7 +172,11 @@ export function ServicePage({ data }: ServicePageProps) {
             </a>
           </div>
         </div>
-        <a className="scroll-cue" href="#capabilities" aria-label="Scroll to content">
+        <a
+          className="scroll-cue"
+          href={data.flagship ? "#flagship" : "#capabilities"}
+          aria-label={isGerman ? "Zum Inhalt" : "Scroll to content"}
+        >
           <span />
           {isGerman ? "MEHR" : "EXPLORE"}
         </a>
@@ -182,6 +231,21 @@ export function ServicePage({ data }: ServicePageProps) {
               </ol>
               <p className="flagship-response">{data.flagship.response}</p>
             </div>
+            {data.entryOffer ? (
+              <div id="decision-brief" className={`flagship-lede ${offers.entry}`}>
+                <p className="eyebrow">{data.entryOffer.eyebrow}</p>
+                <h2>{data.entryOffer.title}</h2>
+                <p className="flagship-intro">{data.entryOffer.text}</p>
+                <a
+                  className="button button-secondary"
+                  data-event="email_click"
+                  data-event-label={`${data.label} decision brief`}
+                  href={`mailto:${contact.email}?subject=${encodeURIComponent(data.entryOffer.cta)}`}
+                >
+                  {data.entryOffer.cta}
+                </a>
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}
@@ -241,8 +305,16 @@ export function ServicePage({ data }: ServicePageProps) {
           <div className="work-grid">
             {data.work.map((item) => (
               <article className="work-card" key={item.title}>
-                <h3>{item.title}</h3>
+                <h3>{item.situation ?? item.title}</h3>
                 <p>{item.text}</p>
+                {item.caseId ? (
+                  <Link
+                    className="text-link"
+                    href={`/${isGerman ? "projekte" : "work"}/#${item.caseId}`}
+                  >
+                    {isGerman ? "Fallstudie" : "Case study"} · {item.title} →
+                  </Link>
+                ) : null}
               </article>
             ))}
           </div>
@@ -285,6 +357,7 @@ export function ServicePage({ data }: ServicePageProps) {
                 data.engagementHeading
               )}
             </h2>
+            {data.engagementIntro ? <p>{data.engagementIntro}</p> : null}
           </div>
           <div className="engagement-list">
             {data.engagements.map((item) => (
@@ -316,7 +389,7 @@ export function ServicePage({ data }: ServicePageProps) {
             </div>
             <div className={`engagement-list ${styles.offerGrid}`}>
               {data.fixedPriceSection.offers.map((offer) => (
-                <article className={styles.offerCard} key={offer.title}>
+                <article className={styles.offerCard} id={offer.id} key={offer.id}>
                   <div>
                     <h3>{offer.title}</h3>
                     <p className={styles.positioning}>{offer.positioning}</p>
@@ -330,15 +403,17 @@ export function ServicePage({ data }: ServicePageProps) {
                     <p className={styles.duration}>{offer.duration}</p>
                     <p className={styles.price}>{offer.price}</p>
                     <small className={styles.tax}>{offer.tax}</small>
+                    {offerEnquiry(offer.title)}
                   </div>
                 </article>
               ))}
             </div>
             <div className={`engagement-list ${styles.bundleList}`}>
-              <article className={styles.bundle}>
+              <article className={styles.bundle} id={data.fixedPriceSection.bundle.id}>
                 <div>
                   <h3>{data.fixedPriceSection.bundle.title}</h3>
                   <p>{data.fixedPriceSection.bundle.text}</p>
+                  {offerEnquiry(data.fixedPriceSection.bundle.title)}
                 </div>
                 <div className={styles.bundlePrice}>
                   <strong>{data.fixedPriceSection.bundle.price}</strong>
@@ -415,6 +490,17 @@ export function ServicePage({ data }: ServicePageProps) {
           <p className="eyebrow">{isGerman ? "NÄCHSTER SCHRITT" : "NEXT STEP"}</p>
           <h2>{data.closingTitle}</h2>
           <p>{data.closingText}</p>
+          <p>
+            <strong>
+              {isGerman
+                ? "30-minütiges Kennenlerngespräch per Video"
+                : "30-minute introductory video call"}
+            </strong>
+            <br />
+            {isGerman
+              ? "Wir besprechen Ihre Herausforderung, Ihr Ziel und Ihren Zeitrahmen. Anschließend klären wir, ob und wie ich Sie unterstützen kann."
+              : "We discuss your challenge, desired outcome and deadline, then establish whether and how I can help."}
+          </p>
           <div className="hero-actions">
             <a
               className="button"

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "./StaticLink";
 import { contact, type Language } from "../site-data";
 
 type SiteHeaderProps = {
@@ -25,7 +25,7 @@ export function SiteHeader({
         <Link
           className="brand-lockup"
           href="/"
-          aria-label={isGerman ? "Elias Kouloures Startseite" : "Elias Kouloures home"}
+          aria-label={`Elias Kouloures Applied AI Architect · Executive Advisor — ${isGerman ? "Startseite" : "Home"}`}
         >
           <span>ELIAS KOULOURES</span>
           <span className="brand-role">
@@ -45,7 +45,7 @@ export function SiteHeader({
             <a
               className="language-link"
               href="#deutsch"
-              aria-label="Zum deutschen Angebot auf dieser Seite springen"
+              aria-label="Deutsch · Zum deutschen Angebot auf dieser Seite springen"
             >
               DEUTSCH
             </a>
@@ -67,11 +67,11 @@ export function SiteHeader({
             rel="noreferrer"
             aria-label={
               isGerman
-                ? "Gespräch buchen – öffnet in neuem Fenster"
+                ? "Termin buchen – öffnet in neuem Fenster"
                 : "Book a call – opens in a new window"
             }
           >
-            {isGerman ? "Gespräch buchen" : "Book a call"}
+            {isGerman ? "Termin buchen" : "Book a call"}
             <span aria-hidden="true">↗</span>
           </a>
         </nav>

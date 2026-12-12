@@ -15,6 +15,7 @@ export type FlagshipOffer = {
 };
 
 type FixedPriceOffer = {
+  id: string;
   title: string;
   positioning: string;
   bullets: string[];
@@ -30,9 +31,11 @@ type FixedPriceSection = {
   intro: string;
   offers: FixedPriceOffer[];
   bundle: {
+    id: string;
     title: string;
     text: string;
     price: string;
+    schemaPrice: string;
     tax: string;
   };
   honesty: string;
@@ -47,6 +50,7 @@ export type ServicePageData = {
   title: string;
   intro: string;
   flagship?: FlagshipOffer;
+  entryOffer?: { eyebrow: string; title: string; text: string; cta: string };
   heroImage: string;
   editorialImage: string;
   playlistId: string;
@@ -60,8 +64,9 @@ export type ServicePageData = {
   editorialText: string;
   workHeading: string;
   workIntro: string;
-  work: Array<{ title: string; text: string }>;
+  work: Array<{ title: string; text: string; caseId?: string; situation?: string }>;
   engagementHeading: string;
+  engagementIntro?: string;
   engagements: Array<{ title: string; timing: string; text: string }>;
   fixedPriceSection?: FixedPriceSection;
   closingTitle: string;
@@ -89,9 +94,9 @@ export const services: Record<string, ServicePageData> = {
     language: "en",
     label: "SOLVE",
     eyebrow: "SOLVE · SENIOR ADVISORY",
-    title: "Give me your challenges where no playbook exists.",
+    title: "When the stakes are high and the way forward is unclear.",
     intro:
-      "First-principles diagnosis, evidence-traced decisions and working solutions for complex growth, innovation and AI challenges—built for EU and German realities.",
+      "Customer enquiries are going unanswered. Your AI pilot is stuck. The launch date won’t move. I find the bottleneck, establish what the evidence supports and implement the first change that matters.",
     flagship: {
       eyebrow: "FLAGSHIP MANDATE · CRISIS INTERVENTION",
       title: "When your house is on fire. And panic flares up.",
@@ -113,8 +118,14 @@ export const services: Record<string, ServicePageData> = {
         },
       ],
       response:
-        "Typical shape: a diagnosis within days, a defensible decision path inside the first week, working output in weeks. EU and German requirements are designed in from the first hour rather than retrofitted at the end.",
+        "If the situation is urgent, contact me directly. We can start crisis intervention without a separate decision brief.",
       cta: "Book a call",
+    },
+    entryOffer: {
+      eyebrow: "OPTIONAL · PAID DIAGNOSIS",
+      title: "Start with one bottleneck.",
+      text: "We agree on the scope, fee and deadline upfront. I examine one critical process and document where it breaks. You receive a one-page decision brief with the evidence, recommended first intervention, responsibilities and success criteria. You decide whether I implement it.",
+      cta: "Request a decision brief",
     },
     heroImage:
       "/images/EliasKouloures-Com_Background_Image_Person_in_Command_Center.jpg",
@@ -172,7 +183,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         title: "Evidence over hype",
-        text: "Every claim ships with a number, a source or a mechanism—EU- and Germany-correct, so legal and the board can sign off.",
+        text: "I show your team the evidence behind each decision and flag the assumptions we still need to test.",
       },
     ],
     editorialKicker: "THE OPERATING PRINCIPLE",
@@ -184,24 +195,34 @@ export const services: Record<string, ServicePageData> = {
       "The contexts change. The pattern does not: make the hard problem legible, assemble the right system and deliver at decision speed.",
     work: [
       {
-        title: "Samsung",
-        text: "In 8 days, built a B2B assistant proposal for 7,200 German retail stores—from use case logic to delivery system.",
+        caseId: "galapagos",
+        situation: "Enquiries are getting lost in the inbox",
+        title: "Galapagos",
+        text: "I connected the incoming email workflow to Pipedrive. The system matches enquiries to existing records, routes eligible new opportunities and flags ambiguous cases for the team to review.",
       },
       {
+        caseId: "360x",
+        situation: "The launch date won’t move",
         title: "Commerzbank · 360X",
         text: "In 2 weeks, launched a venture website with language aligned for BaFin and Deutsche Börse stakeholders.",
       },
       {
+        caseId: "samsung",
+        situation: "Sales teams need product answers on the spot",
+        title: "Samsung",
+        text: "In 8 days, built a B2B assistant proposal for 7,200 German retail stores—from use case logic to delivery system.",
+      },
+      {
+        caseId: "berlin-hospitality",
+        situation: "The business has to survive a closure",
         title: "Berlin hospitality",
         text: "Designed a zero-CAPEX livestream response that kept a nightlife SME operating and protected 35 jobs during lockdown.",
       },
       {
+        caseId: "cobi",
+        situation: "A new product is hard to explain",
         title: "COBI",
         text: "Helped take a connected-bike proposition through Kickstarter, 13 markets, 250+ press features and the path to acquisition by Bosch.",
-      },
-      {
-        title: "RevOps automation",
-        text: "Built an AI-first n8n, Claude and Pipedrive intake engine that cut response times from 3–5 days to 19 minutes, triaged ~150 emails daily at €0.50/day with 98% accuracy, and gave the CEO full pipeline visibility.",
       },
       {
         title: "AI systems",
@@ -237,9 +258,9 @@ export const services: Record<string, ServicePageData> = {
     language: "de",
     label: "LÖSEN",
     eyebrow: "LÖSEN · SENIOR ADVISORY",
-    title: "Bringen Sie mir Herausforderungen, für die es kein Handbuch gibt.",
+    title: "Wenn viel auf dem Spiel steht und der Lösungsweg unklar ist.",
     intro:
-      "Erstprinzipien-Diagnose, nachvollziehbare Entscheidungen und funktionierende Lösungen für komplexe Wachstums-, Innovations- und KI-Herausforderungen—ausgerichtet auf Deutschland und die EU.",
+      "Kundenanfragen bleiben liegen. Ihr KI-Pilot steckt fest. Der Launch-Termin steht. Ich finde den Engpass, prüfe die Fakten und setze die erste entscheidende Verbesserung um.",
     flagship: {
       eyebrow: "KERNMANDAT · KRISENINTERVENTION",
       title: "Wenn Ihr Projekt brennt. Und Panik auflodert.",
@@ -261,8 +282,14 @@ export const services: Record<string, ServicePageData> = {
         },
       ],
       response:
-        "Typischer Ablauf: Diagnose innerhalb von Tagen, ein belastbarer Entscheidungspfad in der ersten Woche, funktionierende Ergebnisse in Wochen. EU- und DE-Anforderungen sind ab der ersten Stunde eingeplant und werden nicht nachträglich ergänzt.",
+        "Wenn die Zeit drängt, kontaktieren Sie mich direkt. Wir können ohne separate Entscheidungsvorlage mit der Krisenintervention beginnen.",
       cta: "Gespräch buchen",
+    },
+    entryOffer: {
+      eyebrow: "OPTIONAL · KOSTENPFLICHTIGE ANALYSE",
+      title: "Beginnen wir mit einem Engpass.",
+      text: "Wir vereinbaren vorab Umfang, Honorar und Termin. Ich untersuche einen geschäftskritischen Prozess und dokumentiere, wo er scheitert. Sie erhalten eine einseitige Entscheidungsvorlage mit Belegen, der empfohlenen ersten Maßnahme, Verantwortlichkeiten und Erfolgskriterien. Sie entscheiden, ob ich die Umsetzung übernehme.",
+      cta: "Entscheidungsvorlage anfragen",
     },
     heroImage:
       "/images/EliasKouloures-Com_Background_Image_Person_in_Command_Center.jpg",
@@ -320,7 +347,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         title: "Substanz statt Hype",
-        text: "Jede Aussage kommt mit Zahl, Quelle oder Mechanismus—EU- und deutschlandkonform, sodass Legal und Vorstand unterschreiben können.",
+        text: "Ich zeige Ihrem Team, welche Belege die Entscheidung stützen und welche Annahmen wir noch prüfen müssen.",
       },
     ],
     editorialKicker: "DAS ARBEITSPRINZIP",
@@ -333,24 +360,34 @@ export const services: Record<string, ServicePageData> = {
       "Die Kontexte wechseln. Das Muster bleibt: das schwierige Problem verständlich machen, das richtige System bauen und in Entscheidungsgeschwindigkeit liefern.",
     work: [
       {
-        title: "Samsung",
-        text: "In 8 Tagen ein B2B-Assistant-Konzept für 7.200 deutsche Stores entwickelt—von der Use-Case-Logik bis zum Umsetzungssystem.",
+        caseId: "galapagos",
+        situation: "Anfragen bleiben im Postfach liegen",
+        title: "Galapagos",
+        text: "Ich habe den E-Mail-Eingang mit Pipedrive verbunden. Das System ordnet Anfragen bestehenden Datensätzen zu, leitet geeignete neue Verkaufschancen weiter und legt unklare Fälle dem Team zur Prüfung vor.",
       },
       {
+        caseId: "360x",
+        situation: "Der Launch-Termin steht",
         title: "Commerzbank · 360X",
         text: "In 2 Wochen eine Venture-Website gelauncht; Formulierungen auf BaFin- und Deutsche-Börse-Stakeholder abgestimmt.",
       },
       {
+        caseId: "samsung",
+        situation: "Verkaufsteams brauchen sofort Produktwissen",
+        title: "Samsung",
+        text: "In 8 Tagen ein B2B-Assistant-Konzept für 7.200 deutsche Stores entwickelt—von der Use-Case-Logik bis zum Umsetzungssystem.",
+      },
+      {
+        caseId: "berlin-hospitality",
+        situation: "Der Betrieb muss die Schließung überstehen",
         title: "Berliner Gastronomie",
         text: "Zero-CAPEX-Livestream-Lösung entwickelt, die einen Nightlife-Mittelständler handlungsfähig hielt und im Lockdown 35 Arbeitsplätze sicherte.",
       },
       {
+        caseId: "cobi",
+        situation: "Das neue Produkt ist schwer zu erklären",
         title: "COBI",
         text: "Eine Connected-Bike-Idee über Kickstarter, 13 Märkte und 250+ Presseberichte bis auf den Weg zur Bosch-Übernahme begleitet.",
-      },
-      {
-        title: "RevOps-Automatisierung",
-        text: "Ein KI-basiertes Intake-System mit n8n, Claude und Pipedrive gebaut: Reaktionszeit von 3–5 Tagen auf 19 Minuten gesenkt, täglich rund 150 E-Mails für €0,50 bei 98 % Genauigkeit bearbeitet und dem CEO volle Pipeline-Transparenz verschafft.",
       },
       {
         title: "KI-Systeme",
@@ -387,9 +424,9 @@ export const services: Record<string, ServicePageData> = {
     language: "en",
     label: "EDUCATE",
     eyebrow: "EDUCATE · APPLIED AI LITERACY",
-    title: "Transform AI confusion into your supercharged advantage.",
+    title: "Make AI useful in your everyday work.",
     intro:
-      "Role-specific learning for leaders, teams and families—translated into useful workflows, shared language and a roadmap people can act on.",
+      "I teach leaders, teams and families how to use AI, evaluate its output and recognise its limitations. Using practical examples from their own world.",
     heroImage:
       "/images/EliasKouloures-Com_Background_Image_Education_Family.jpg",
     editorialImage:
@@ -472,38 +509,50 @@ export const services: Record<string, ServicePageData> = {
     ],
     engagementHeading:
       "Pick a format. Or let’s create a new one just for you.",
+    engagementIntro:
+      "I quote each tailored format individually. Tell me about your audience, group size, preferred date and the outcome you want.",
     engagements: [
       {
         title: "Executive briefing",
         timing: "60–180 minutes",
-        text: "A focused decision room for leaders who need signal, implications and next moves.",
+        text: "Bring one decision about AI to the session. We compare the options, risks and likely consequences for your organisation.",
       },
       {
         title: "Applied workshop",
         timing: "Half or full day",
-        text: "A hands-on working session that produces role-specific assets and repeatable practice.",
+        text: "Your team practises a task from its own work, builds a reusable prompt and checks the result against agreed criteria.",
       },
       {
         title: "Capability programme",
         timing: "Several weeks",
-        text: "A sequenced learning path with transfer tasks, office hours and measurable adoption.",
+        text: "Teams test workflows between sessions. In follow-up meetings, we review what people used and where they need support.",
+      },
+      {
+        title: "Short-notice AI speaker",
+        timing: "Subject to availability",
+        text: "I can give a talk or run a workshop with live demos. Send the date, topic, audience and expected number of participants so I can check availability.",
+      },
+      {
+        title: "Family workshops for schools, libraries and other institutions",
+        timing: "By arrangement",
+        text: "Families try age-appropriate tasks, such as checking an AI answer to a homework question. We agree on the equipment and participation requirements in advance.",
       },
     ],
     fixedPriceSection: {
       eyebrow: "TWO FIXED-PRICE OFFERS",
       title: "Two offers. Fixed prices. No proposal phase.",
       intro:
-        "Most training engagements start with four weeks of alignment. These two do not. They are pre-configured, fixed-price, and deliverable the week after you say yes.",
+        "Choose training for your team, an online evening for employees and their children, or both in the same week.",
       offers: [
         {
-          title: "AI Literacy under Article 4 of the EU AI Act",
-          positioning: "The documented training your management can file.",
+          id: "ai-literacy",
+          title: "AI Literacy",
+          positioning: "Your team practises using AI and checking its answers on tasks from your organisation.",
           bullets: [
-            "Role-specific: leadership, functional teams and everyday users get different examples, not the same slide.",
+            "Examples tailored to the roles of the people in the room.",
             "Attendance records for every person in the room.",
-            "A one-page competence concept as an annex for your records.",
+            "A one-page competence concept for your records.",
             "An inventory of the tools you actually use, including the unofficial ones.",
-            "I will also tell you what you do not need.",
           ],
           duration: "3 hours · up to 25 people · on-site or online",
           price: "€2,400",
@@ -511,14 +560,14 @@ export const services: Record<string, ServicePageData> = {
           tax: "plus VAT",
         },
         {
-          title: "AI Family Evening for your employees",
-          positioning: "The benefit nobody else offers.",
+          id: "family-evening",
+          title: "AI Family Evening",
+          positioning: "Employees and their children aged 10 to 18 explore AI together online.",
           bullets: [
-            "90 minutes online, for employees together with their children aged 10 to 18.",
-            "Every family receives the 107-page AI for Families guidebook.",
+            "Every family receives the AI for Families guidebook in German.",
             "Age-appropriate system prompts for ages 8, 12 and 16.",
-            "The Teen Career Explorer, for the question that actually gets asked at home.",
-            "No child's data goes into an AI. I operate the tools, your children do not.",
+            "The Teen Career Explorer helps teenagers explore career options.",
+            "I run the demonstrations without entering children’s personal data.",
           ],
           duration: "90 minutes · online · unlimited attendees",
           price: "€1,400",
@@ -527,13 +576,15 @@ export const services: Record<string, ServicePageData> = {
         },
       ],
       bundle: {
+        id: "training-bundle",
         title: "Both in one week",
-        text: "The obligation in the morning, the benefit in the evening. One invoice, one date, one signature.",
+        text: "Book AI Literacy and the AI Family Evening together on one invoice.",
         price: "€3,500",
+        schemaPrice: "3500",
         tax: "plus VAT",
       },
       honesty:
-        "For the record: since 27 July 2026, Article 4 of the EU AI Act is a best-efforts obligation with no dedicated penalty tier. Anyone selling you otherwise is selling you fear. What counts is the documentation, and that is what you get here.",
+        "Tell me who will attend, your preferred date and the format. I’ll check availability and confirm the details with you.",
     },
     closingTitle: "You define the capabilities. I upskill your teams.",
     closingText:
@@ -545,10 +596,9 @@ export const services: Record<string, ServicePageData> = {
     language: "de",
     label: "FORTBILDEN",
     eyebrow: "FORTBILDEN · ANGEWANDTE KI-KOMPETENZ",
-    title:
-      "Verwandeln Sie KI-Verwirrung in Ihren Wettbewerbsvorteil. Mit Fortbildungen nach Maß.",
+    title: "Machen Sie KI im Alltag wirklich nutzbar.",
     intro:
-      "Rollenspezifische Weiterbildung für Führungskräfte, Teams und Familien—übersetzt in nützliche Workflows, eine gemeinsame Sprache und einen umsetzbaren Fahrplan.",
+      "Ich zeige Führungskräften, Teams und Familien, wie sie KI einsetzen, Ergebnisse prüfen und Grenzen erkennen. An konkreten Beispielen aus ihrer eigenen Welt.",
     heroImage:
       "/images/EliasKouloures-Com_Background_Image_Education_Family.jpg",
     editorialImage:
@@ -632,40 +682,52 @@ export const services: Record<string, ServicePageData> = {
       },
     ],
     engagementHeading:
-      "Drei Formatvorschläge. Unendlich viele Optionen.",
+      "Welches Format passt zu Ihrem Vorhaben?",
+    engagementIntro:
+      "Für jedes maßgeschneiderte Format erstelle ich Ihnen ein individuelles Angebot. Nennen Sie mir Zielgruppe, Teilnehmerzahl, Wunschtermin und Ihr Ziel.",
     engagements: [
       {
         title: "Executive Briefing",
         timing: "60–180 Minuten",
-        text: "Ein fokussierter Entscheidungsraum für Führungskräfte, die Signal, Folgen und nächste Schritte brauchen.",
+        text: "Bringen Sie eine konkrete Entscheidung zum KI-Einsatz mit. Wir vergleichen die Optionen, Risiken und möglichen Folgen für Ihre Organisation.",
       },
       {
         title: "Praxisworkshop",
         timing: "Halber oder ganzer Tag",
-        text: "Eine Hands-on-Session, die rollenspezifische Arbeitsmittel und wiederholbare Praxis erzeugt.",
+        text: "Ihr Team bearbeitet eine Aufgabe aus dem Arbeitsalltag, entwickelt einen wiederverwendbaren Prompt und prüft das Ergebnis anhand vereinbarter Kriterien.",
       },
       {
         title: "Kompetenzprogramm",
         timing: "Mehrere Wochen",
-        text: "Ein gestufter Lernpfad mit Transferaufgaben, Sprechstunden und messbarer Anwendung.",
+        text: "Zwischen den Terminen testen die Teams neue Arbeitsabläufe. In Sprechstunden prüfen wir, was sie anwenden und wo sie Unterstützung brauchen.",
+      },
+      {
+        title: "Kurzfristiger KI-Vortrag oder Workshop",
+        timing: "Nach Verfügbarkeit",
+        text: "Sie suchen kurzfristig einen Referenten für einen Vortrag oder Workshop mit Live-Demos? Nennen Sie mir Termin, Thema, Zielgruppe und Teilnehmerzahl. Ich prüfe meine Verfügbarkeit.",
+      },
+      {
+        title: "Familienworkshops für Schulen, Bibliotheken und andere Einrichtungen",
+        timing: "Nach Vereinbarung",
+        text: "Familien üben an altersgerechten Beispielen, etwa indem sie eine KI-Antwort zu einer Hausaufgabe prüfen. Technik vor Ort und Teilnahmevoraussetzungen stimmen wir vorab ab.",
       },
     ],
     fixedPriceSection: {
       eyebrow: "ZWEI FESTPREIS-ANGEBOTE",
       title: "Zwei Angebote. Feste Preise. Keine Angebotsphase.",
       intro:
-        "Die meisten Weiterbildungen beginnen mit vier Wochen Abstimmung. Diese beiden nicht. Sie sind fertig konfiguriert, fest bepreist und in der Woche nach Ihrer Zusage lieferbar.",
+        "Wählen Sie eine Schulung für Ihr Team, einen Online-Abend für Mitarbeitende und ihre Kinder oder beides in derselben Woche.",
       offers: [
         {
-          title: "KI-Basiskompetenz nach Art. 4 EU AI Act",
+          id: "ai-literacy",
+          title: "KI-Basiskompetenz",
           positioning:
-            "Die dokumentierte Schulung, die Ihre Geschäftsführung ablegen kann.",
+            "Ihr Team übt an eigenen Aufgaben, wie es KI einsetzt und die Antworten prüft.",
           bullets: [
-            "Rollenspezifisch: Führung, Fachbereiche und Alltagsnutzer bekommen unterschiedliche Beispiele, nicht dieselbe Folie.",
+            "Beispiele aus dem Arbeitsalltag der Teilnehmenden.",
             "Teilnahmenachweise für jede anwesende Person.",
-            "Einseitiges Kompetenzkonzept als Anlage für Ihre Ablage.",
+            "Einseitiges Kompetenzkonzept für Ihre Unterlagen.",
             "Bestandsaufnahme Ihrer real genutzten Werkzeuge, inklusive der inoffiziellen.",
-            "Was Sie nicht brauchen, sage ich Ihnen auch.",
           ],
           duration: "3 Stunden · bis 25 Personen · vor Ort oder online",
           price: "2.400 €",
@@ -673,14 +735,14 @@ export const services: Record<string, ServicePageData> = {
           tax: "zzgl. USt.",
         },
         {
-          title: "KI-Familienabend für Ihre Mitarbeitenden",
-          positioning: "Der Benefit, den sonst niemand anbietet.",
+          id: "family-evening",
+          title: "KI-Familienabend",
+          positioning: "Mitarbeitende und ihre Kinder von 10 bis 18 Jahren erkunden gemeinsam online, wie KI funktioniert.",
           bullets: [
-            "90 Minuten online, für Mitarbeitende gemeinsam mit ihren Kindern von 10 bis 18.",
-            "Jede Familie bekommt den 107-seitigen KI-Familien-Ratgeber auf Deutsch.",
+            "Jede Familie bekommt den KI-Familien-Ratgeber auf Deutsch.",
             "Altersgerechte System-Prompts für 8, 12 und 16 Jahre.",
-            "Der „Teen Career Explorer“ für die Frage, die zu Hause wirklich gestellt wird.",
-            "Keine Kinderdaten in einer KI. Ich führe die Werkzeuge, nicht Ihre Kinder.",
+            "Mit dem „Teen Career Explorer“ erkunden Jugendliche mögliche Berufe.",
+            "Ich führe die Werkzeuge vor, ohne persönliche Daten der Kinder einzugeben.",
           ],
           duration: "90 Minuten · online · unbegrenzte Teilnehmerzahl",
           price: "1.400 €",
@@ -689,13 +751,15 @@ export const services: Record<string, ServicePageData> = {
         },
       ],
       bundle: {
+        id: "training-bundle",
         title: "Beides in einer Woche",
-        text: "Die Pflicht am Vormittag, der Benefit am Abend. Eine Rechnung, ein Termin, eine Unterschrift.",
+        text: "Buchen Sie KI-Basiskompetenz und KI-Familienabend zusammen und erhalten Sie eine gemeinsame Rechnung.",
         price: "3.500 €",
+        schemaPrice: "3500",
         tax: "zzgl. USt.",
       },
       honesty:
-        "Zur Einordnung: Artikel 4 EU AI Act ist seit dem 27. Juli 2026 eine Bemühenspflicht und hat keine eigene Bußgeldstufe. Wer Ihnen etwas anderes verkauft, verkauft Ihnen Angst. Was zählt, ist die Dokumentation — und die bekommen Sie hier.",
+        "Nennen Sie mir Zielgruppe, Wunschtermin und Format. Ich prüfe die Verfügbarkeit und stimme die Details mit Ihnen ab.",
     },
     closingTitle:
       "Sie definieren die Fähigkeiten. Ich upskille Ihre Teams.",
@@ -967,7 +1031,7 @@ export const landingStacks: LandingStack[] = [
         label: "EDUCATE",
         slug: "educate",
         lang: "EN",
-        text: "Role-based upskilling, C-suite briefings and actionable roadmaps. Practical workflows for tomorrow’s AI world.",
+        text: "AI workshops, executive briefings and practical training for teams, schools and families.",
       },
       {
         index: "03",
@@ -995,7 +1059,7 @@ export const landingStacks: LandingStack[] = [
         label: "FORTBILDEN",
         slug: "fortbilden",
         lang: "DE",
-        text: "Rollenbasierte Weiterbildung, C-Suite-Briefings und umsetzbare Roadmaps für eine handlungsfähige KI-Zukunft.",
+        text: "KI-Workshops, Executive Briefings und praxisnahe Fortbildungen für Teams, Schulen und Familien.",
       },
       {
         index: "03",
