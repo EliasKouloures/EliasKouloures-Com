@@ -642,20 +642,18 @@ test("renders thirteen bilingual case studies while protecting confidential iden
     "Laisterdam Rijksmonument",
     "Beat Em Hub · Games Ground",
     "From automating enquiries to leading AI and marketing.",
-    "€9M VC round within 6 months",
+    "1,872 backers",
     "35 jobs protected",
   ]);
   assertIncludesAll(german, [
     "13 vielschichtige Projekte",
     "Ich löse Herausforderungen mit Systemdenken, Kreativität und KI.",
     "Von der automatisierten Anfrage zur Verantwortung für KI und Marketing.",
-    "9 Mio. € VC-Runde in 6 Monaten",
+    "1.872 Unterstützer",
     "35 Arbeitsplätze gesichert",
-    "End2End Compliance für Investoren-Journey",
   ]);
   assertIncludesAll(english, [
     "I solve challenges with systems thinking, creativity &amp; AI.",
-    "End2End compliance for investor journey",
     "Multifaceted challenges. Single-minded trust.",
     "Your project has no playbook? Let’s build something great together.",
   ]);
@@ -664,9 +662,9 @@ test("renders thirteen bilingual case studies while protecting confidential iden
   // The rescued venue must never be identifiable by its original name.
   assert.doesNotMatch(english, /Insomnia/i);
   assert.doesNotMatch(german, /Insomnia/i);
-  // Modelled projections must stay labelled as projections.
-  assert.match(english, /Modelled: −60% draft complaints/);
-  assert.match(german, /Modelliert: −60 % Zugluftbeschwerden/);
+  // The retrofit figures are pilot targets, not measured reductions.
+  assertIncludesAll(english, ["60% fewer draught complaints targeted", "25% lower heating runtime targeted"]);
+  assertIncludesAll(german, ["Ziel −60 % Zugluftbeschwerden", "Ziel −25 % Heizlaufzeit"]);
   assert.match(english, /"@type":"CollectionPage"/);
 });
 
@@ -1037,10 +1035,22 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       assert.ok(portfolio.includes(`id="${id}"`));
       assert.ok(solveMd.includes(`/${work}/#${id}`));
     }
-    const summary = lang === "en"
-      ? "Marketing generates enquiries. What happens next?"
-      : "Das Marketing bringt Anfragen. Was passiert danach?";
-    for (const surface of [diagnosis, solveMd]) assert.ok(surface.includes(summary));
+    const summaries = lang === "en"
+      ? [
+          "Marketing generates enquiries. What happens next?",
+          "proof of ownership",
+          "Samsung approved a 16-week rollout for 7,200 stores",
+          "€13,000 in monthly fixed costs",
+          "450+ press articles",
+        ]
+      : [
+          "Das Marketing bringt Anfragen. Was passiert danach?",
+          "Eigentumsnachweis",
+          "Samsung gab den 16-wöchigen Rollout für 7.200 Geschäfte",
+          "13.000 Euro Fixkosten",
+          "450 Presseartikel",
+        ];
+    for (const surface of [diagnosis, solveMd]) assertIncludesAll(surface, summaries);
     const galapagos = portfolio.split('id="galapagos"')[1].split("</article>")[0];
     assertIncludesAll(galapagos, [
       "ÆVE · Fractional Chief AI &amp; Marketing Officer",
@@ -1056,6 +1066,32 @@ test("keeps English and German entry offers, case links and retrieval text in sy
     assert.ok(galapagos.includes(project.description) && workMd.includes(project.description));
 
     assert.equal(collection.mainEntity.itemListElement.length, 13);
+    for (const [position, id, en, de] of [
+      [1, "cobi", "450+ press articles", "450+ Presseartikel"],
+      [2, "samsung", "16-week rollout approved", "16-wöchiger Rollout genehmigt"],
+      [3, "eon", "€50,000 team engagement", "50.000 € Teamauftrag"],
+      [5, "360x", "2 qualification journeys", "2 Qualifizierungsprozesse"],
+      [6, "waldorf-future-lab", "4 AI assistants", "4 KI-Assistenten"],
+      [7, "hazumfefer", "12 sales assets", "12 Vertriebsmedien"],
+      [8, "berlin-hospitality", "20,000 subscribers", "20.000 Abonnenten"],
+      [9, "eu-transform", "20 emerging skills", "20 Zukunftskompetenzen"],
+      [10, "asu-max-planck", "24-slide pilot proposal", "24-seitiger Pilotvorschlag"],
+      [11, "laisterdam", "8-week pilot design", "8 Wochen Pilotdauer"],
+      [12, "beat-em-hub", "Games Ground keynote invitation", "Einladung als Games-Ground-Keynote-Speaker"],
+    ]) {
+      const item = collection.mainEntity.itemListElement[position - 1];
+      assert.equal(item.position, position);
+      assert.equal(item.url, `https://eliaskouloures.com/${work}/#${id}`);
+      assertIncludesAll(portfolio, [`href="#${id}"`, `id="${id}"`]);
+      const card = portfolio.split(`id="${id}"`)[1].split("</article>")[0];
+      const proof = lang === "en" ? en : de;
+      assert.ok(item.description, `Missing ${lang} result for ${id}`);
+      assertIncludesAll(card, [item.description, proof]);
+      assertIncludesAll(workMd, [`## ${item.name}`, item.description, proof]);
+    }
+    for (const surface of [portfolio, workMd]) {
+      assert.doesNotMatch(surface, /€9M VC round|9 Mio\. € VC-Runde|End2End [Cc]ompliance|30-page keynote|30-seitige Keynote|8,000 visitors|8\.000 Besucher/);
+    }
     const review = collection.mainEntity.itemListElement[12];
     const label = lang === "en" ? "Confidential acquisition" : "Vertrauliche Firmenübernahme";
     const headline = lang === "en"
@@ -1114,6 +1150,7 @@ test("serves localised documents, unique metadata and a sitemap without guessed 
     assert.ok(title?.endsWith("· Elias Kouloures") && description, pathname);
     if (pathname === "/work/" || pathname === "/projekte/") {
       assert.match(description, german ? /13 Projekte/ : /13 projects/);
+      assertIncludesAll(description, ["Samsung", "COBI", "Kickstarter", german ? "KI-Prototyp" : "prototype"]);
     } else {
       assert.doesNotMatch(html, /acquisition-review|Confidential acquisition|Vertrauliche Firmenübernahme/, pathname);
     }

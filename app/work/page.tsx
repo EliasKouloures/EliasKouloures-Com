@@ -5,7 +5,7 @@ import { WorkPage } from "../components/WorkPage";
 export const metadata: Metadata = {
   title: "AI, Innovation & Business Transformation Projects",
   description:
-    `Explore ${caseStudies.length} projects by Elias Kouloures, from M&A due diligence and CRM automation to AI workshops and venture launches. See the work and results.`,
+    `Explore ${caseStudies.length} projects by Elias Kouloures, from Samsung’s AI sales assistant prototype and COBI’s Kickstarter campaign to executive workshops and M&A due diligence.`,
   alternates: {
     canonical: "/work/",
     languages: { en: "/work/", de: "/projekte/", "x-default": "/work/" },
@@ -33,7 +33,7 @@ export default function EnglishWorkPage() {
                 position: index + 1,
                 url: `https://eliaskouloures.com/work/#${item.id}`,
                 name: `${caseLabel(item, "en")}: ${item.title.en}`,
-                description: item.id === "galapagos" || item.id === "acquisition-review" ? item.result.en : undefined,
+                description: item.result.en,
               })),
             },
           }),
