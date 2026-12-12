@@ -582,15 +582,16 @@ test("renders Why-How-What as native text, not baked image content", async () =>
   // Proof points are selectable text in both languages, not pixels.
   assertIncludesAll(english, [
     "Rescued Berlin hospitality venue",
-    "IP failsafes",
-    "groundtruth dataset",
+    "E.ON",
+    "Decision Theater Ideathon",
     "Comparative Research Network",
     "C-Suite Coach",
     "Secure AI for Schools",
   ]);
   assertIncludesAll(german, [
     "Berliner Gastronomiebetrieb gerettet",
-    "IP-Absicherung",
+    "E.ON",
+    "Decision Theater Ideathon",
     "Comparative Research Network",
   ]);
 
@@ -608,6 +609,20 @@ test("renders Why-How-What as native text, not baked image content", async () =>
     "Gleichberechtigt, friedlich und glücklich.",
     "Berliner Gastronomiebetrieb gerettet",
   ]);
+
+  for (const surface of [english, profileMd]) {
+    assertIncludesAll(surface, ["1,872 backers", "450+ press articles", "24 slides", "three launch scenarios", "360X"]);
+  }
+  for (const surface of [german, profilMd]) {
+    assertIncludesAll(surface, ["1.872 Unterstützer", "450+ Presseartikel", "24 Folien", "drei Szenarien", "360X"]);
+  }
+  for (const surface of [english, german, profileMd, profilMd]) {
+    assert.doesNotMatch(surface, /30-page keynote|30-seitige Keynote|€9M VC|9 Mio\. € VC|UHNWI|€6–7B|6–7 Mrd/);
+  }
+
+  // The original illustration predates the revised project figures.
+  assert.match(english, /archived keynote slide \(July 2026\)/);
+  assert.match(german, /Archivierte Keynote-Folie ansehen \(Stand Juli 2026\)/);
 
   // The old baked-image version must not come back.
   assert.doesNotMatch(english, /Elias_WHW-Kardashev_07-2026_V1/);
@@ -1076,7 +1091,7 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       [8, "berlin-hospitality", "20,000 subscribers", "20.000 Abonnenten"],
       [9, "eu-transform", "20 emerging skills", "20 Zukunftskompetenzen"],
       [10, "asu-max-planck", "24-slide pilot proposal", "24-seitiger Pilotvorschlag"],
-      [11, "laisterdam", "8-week pilot design", "8 Wochen Pilotdauer"],
+      [11, "laisterdam", "8-week pilot design", "8 Wochen Pilotdauer geplant"],
       [12, "beat-em-hub", "Games Ground keynote invitation", "Einladung als Games-Ground-Keynote-Speaker"],
     ]) {
       const item = collection.mainEntity.itemListElement[position - 1];
@@ -1090,7 +1105,7 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       assertIncludesAll(workMd, [`## ${item.name}`, item.description, proof]);
     }
     for (const surface of [portfolio, workMd]) {
-      assert.doesNotMatch(surface, /€9M VC round|9 Mio\. € VC-Runde|End2End [Cc]ompliance|30-page keynote|30-seitige Keynote|8,000 visitors|8\.000 Besucher/);
+      assert.doesNotMatch(surface, /€9M VC round|9 Mio\. € VC-Runde|End2End [Cc]ompliance|30-page keynote|30-seitige Keynote|capital commitments|invited to return|8,000 visitors|8\.000 Besucher/);
     }
     const review = collection.mainEntity.itemListElement[12];
     const label = lang === "en" ? "Confidential acquisition" : "Vertrauliche Firmenübernahme";

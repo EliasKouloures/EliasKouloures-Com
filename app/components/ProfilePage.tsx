@@ -173,13 +173,13 @@ export function ProfilePage({ language }: ProfilePageProps) {
               rel="noreferrer"
               aria-label={
                 isGerman
-                  ? "Keynote-Slide – öffnet in neuem Fenster"
-                  : "Keynote slide – opens in a new window"
+                  ? "Archivierte Keynote-Folie vom Juli 2026 – öffnet in neuem Fenster"
+                  : "Archived keynote slide from July 2026 – opens in a new window"
               }
             >
               {isGerman
-                ? "Dieselbe Übersicht als Keynote-Slide ansehen"
-                : "View the same overview as a keynote slide"}{" "}
+                ? "Archivierte Keynote-Folie ansehen (Stand Juli 2026)"
+                : "View the archived keynote slide (July 2026)"}{" "}
               <span aria-hidden="true">↗</span>
             </a>
           </p>

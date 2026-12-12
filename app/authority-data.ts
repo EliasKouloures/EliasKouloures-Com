@@ -134,16 +134,16 @@ export const clientReferences = [
       de: "COBI hatte drei Wochen bis zum Marktstart eines vernetzten Fahrradsystems. Die größte Herausforderung war zu erklären, warum man es überhaupt braucht.",
     },
     execution: {
-      en: "I developed the positioning around one simple promise. Upgrade the bike you already own. I translated the technology into everyday riding experiences, designed the Kickstarter customer journey, wrote the campaign copy and led international PR.",
-      de: "Ich entwickelte die Positionierung rund um ein einfaches Versprechen. Mach mehr aus dem Fahrrad, das du schon hast. Ich übersetzte die Technologie in konkrete Fahrerlebnisse, konzipierte die Kickstarter-Kampagne, schrieb die Verkaufstexte und steuerte die internationale Pressearbeit.",
+      en: "I built the campaign around one promise. Upgrade the bike you already own. I translated the technology into everyday riding experiences, designed the Kickstarter customer journey, wrote the campaign copy and led international PR.",
+      de: "Ich stellte ein Versprechen ins Zentrum der Kampagne. Mach mehr aus dem Fahrrad, das du schon hast. Ich übersetzte die Technologie in konkrete Fahrerlebnisse, konzipierte die Kickstarter-Kampagne, schrieb die Verkaufstexte und steuerte die internationale Pressearbeit.",
     },
     result: {
-      en: "1,872 backers pledged over $401,000. Within 103 days of the campaign, COBI reported more than 450 press articles, 260 industry enquiries and €5 million in funding from 13 investors.",
-      de: "1.872 Unterstützer sagten über 401.000 US-Dollar zu. 103 Tage nach der Kampagne meldete COBI mehr als 450 Presseartikel, 260 Branchenanfragen und fünf Millionen Euro Finanzierung durch 13 Investoren.",
+      en: "1,872 backers pledged over $401,000. 103 days after the campaign, COBI reported 450+ press articles, 260+ industry enquiries and €5 million in funding from 13 investors.",
+      de: "1.872 Unterstützer sagten über 401.000 US-Dollar zu. 103 Tage nach der Kampagne meldete COBI über 450 Presseartikel, mehr als 260 Anfragen aus der Branche und fünf Millionen Euro von 13 Investoren.",
     },
     metrics: {
       en: ["1,872 backers", "4× funding goal", "450+ press articles"],
-      de: ["1.872 Unterstützer", "Vierfaches Finanzierungsziel", "450+ Presseartikel"],
+      de: ["1.872 Unterstützer", "4× das Finanzierungsziel", "450+ Presseartikel"],
     },
     pillars: ["SOLVE", "CREATE"],
   },
@@ -155,20 +155,20 @@ export const clientReferences = [
       de: "KI-Entwicklung · Wissensarchitektur · Verkaufsunterstützung",
     },
     title: {
-      en: "Eight days to build an AI sales assistant for 7,200 stores.",
-      de: "In acht Tagen zum KI-Verkaufsassistenten für 7.200 Geschäfte.",
+      en: "An AI sales assistant for 7,200 stores. A working prototype in eight days.",
+      de: "Ein KI-Verkaufsassistent für 7.200 Geschäfte. Der Prototyp stand nach acht Tagen.",
     },
     bottleneck: {
-      en: "Samsung needed sales staff across Germany to understand new products immediately. Training every store in person could take months.",
-      de: "Samsung musste das Verkaufspersonal in ganz Deutschland kurzfristig mit neuen Produkten vertraut machen. Präsenzschulungen hätten Monate gedauert.",
+      en: "Samsung needed sales staff across Germany to answer questions about new products from day one. In-person training alone couldn’t reach every store in time.",
+      de: "Das Verkaufspersonal sollte ab dem ersten Tag Fragen zu neuen Samsung-Produkten beantworten können. Mit Präsenzschulungen allein ließen sich nicht alle Geschäfte rechtzeitig erreichen.",
     },
     execution: {
       en: "I designed the product and its AI architecture, converted product spreadsheets into a structured knowledge base and built a multimodal sales assistant. Staff could ask product questions, retrieve relevant information and flag answers that needed improvement.",
       de: "Ich entwickelte das Produkt und seine KI-Architektur, überführte Produkttabellen in eine strukturierte Wissensdatenbank und programmierte einen multimodalen Verkaufsassistenten. Mitarbeitende konnten Produktfragen stellen, gezielt Informationen abrufen und verbesserungsbedürftige Antworten melden.",
     },
     result: {
-      en: "Within eight days, I delivered a working prototype and an implementation strategy. Samsung’s leadership approved the proposed 16-week rollout.",
-      de: "Nach acht Tagen präsentierte ich einen funktionierenden Prototyp und die Umsetzungsstrategie. Die Geschäftsführung gab den geplanten 16-wöchigen Rollout frei.",
+      en: "I presented the working prototype and implementation plan to Samsung’s leadership. They approved a 16-week rollout.",
+      de: "Ich präsentierte der Samsung-Geschäftsführung den Prototyp und den Umsetzungsplan. Sie gab den 16-wöchigen Rollout frei.",
     },
     metrics: {
       en: ["8-day prototype", "7,200 target stores", "16-week rollout approved"],
@@ -242,20 +242,20 @@ export const clientReferences = [
       de: "Fintech-Positionierung · Digitale Kundenreisen · UX-Writing",
     },
     title: {
-      en: "How do you make a Picasso investable online?",
-      de: "Wie macht man einen Picasso online investierbar?",
+      en: "How do you buy a share in a work of art online?",
+      de: "Wie kauft man online Anteile an einem Kunstwerk?",
     },
     bottleneck: {
-      en: "360X needed to explain how investors could acquire fractional interests in high-value assets such as artworks and real estate. It also needed to attract the owners willing to offer those assets.",
-      de: "360X musste erklären, wie Anleger Anteile an hochwertigen Kunstwerken und Immobilien erwerben können. Gleichzeitig galt es, Eigentümer für das Angebot ihrer Vermögenswerte zu gewinnen.",
+      en: "360X needed to show investors how to buy shares in art and real estate. The platform also had to attract owners willing to offer those assets.",
+      de: "360X musste erklären, wie Anleger Anteile an Kunstwerken und Immobilien erwerben können. Gleichzeitig galt es, Eigentümer dafür zu gewinnen, diese auf der Plattform anzubieten.",
     },
     execution: {
-      en: "Working with Try No Agency, I developed the website strategy, information architecture and English copy. I designed separate application journeys for professional investors and asset owners, covering investment preferences, capital commitments and proof of ownership.",
-      de: "Mit Try No Agency entwickelte ich die Website-Strategie, Informationsarchitektur und englischen Texte. Für professionelle Anleger und Eigentümer konzipierte ich getrennte Bewerbungsprozesse, von Anlagepräferenzen und Investitionsvolumen bis zum Eigentumsnachweis.",
+      en: "Working with Try No Agency, I developed the website strategy, information architecture and English copy. I designed separate applications for professional investors and asset owners. Investors could specify what they wanted to invest in and how much. Owners could submit proof of ownership.",
+      de: "Mit Try No Agency entwickelte ich Strategie, Struktur und englische Texte für die Website. Ich konzipierte zwei Anmeldewege. Professionelle Anleger konnten angeben, worin und wie viel sie investieren wollten. Eigentümer konnten ihren Eigentumsnachweis einreichen.",
     },
     result: {
-      en: "Within ten days, I delivered the foundation for a website that could qualify both sides of the marketplace. The pre-launch campaign reached its target of five to ten high-net-worth investors.",
-      de: "Innerhalb von zehn Tagen entstand die Grundlage für eine Website, die beide Marktseiten qualifizieren konnte. Die Vorabkampagne erreichte ihr Ziel von fünf bis zehn vermögenden Investoren.",
+      en: "Within ten days, I delivered the website concept and first draft of the copy. The pre-launch campaign reached its target of five to ten high-net-worth investors.",
+      de: "Nach zehn Tagen lagen das Website-Konzept und der erste Textentwurf vor. Die Vorabkampagne erreichte ihr Ziel von fünf bis zehn vermögenden Investoren.",
     },
     metrics: {
       en: ["10-day sprint", "2 qualification journeys", "Investor acquisition target reached"],
@@ -283,8 +283,8 @@ export const clientReferences = [
       de: "Ich entwickelte und leitete vier Praxisworkshops. Die Teilnehmenden erstellten eigene KI-Assistenten, planten handwerkliche Projekte, überprüften Rechercheergebnisse anhand von Originalquellen und erkundeten mögliche Berufswege.",
     },
     result: {
-      en: "More than 100 teachers, parents and students worked with four purpose-built assistants and over 100 pages of learning material. Each workshop connected AI capabilities to Waldorf education’s emphasis on thinking, feeling and doing.",
-      de: "Mehr als 100 Lehrkräfte, Eltern und Schüler arbeiteten mit vier speziell entwickelten KI-Assistenten und über 100 Seiten Lernmaterial. Jeder Workshop verband die Möglichkeiten der KI mit dem Waldorf-Prinzip von Kopf, Herz und Hand.",
+      en: "More than 100 teachers, parents and students took part. I developed four AI assistants and over 100 pages of learning material for the workshops. Each workshop connected AI capabilities to Waldorf education’s emphasis on thinking, feeling and doing.",
+      de: "Mehr als 100 Lehrkräfte, Eltern und Schüler nahmen teil. Für die Workshops entwickelte ich vier KI-Assistenten und über 100 Seiten Lernmaterial. Jeder Workshop verband die Möglichkeiten der KI mit dem Waldorf-Prinzip von Kopf, Herz und Hand.",
     },
     metrics: {
       en: ["4 hands-on workshops", "100+ participants", "4 AI assistants"],
@@ -380,7 +380,7 @@ export const clientReferences = [
       de: "Nach meinem Beitrag als KI-Experte im Ethikpanel von TRANSFORM entwickelte ich ein vierteiliges Weiterbildungsmodell. Ich ordnete aufkommende menschliche und technische Kompetenzen sieben rückläufigen Tätigkeitsfeldern zu und erarbeitete konkrete berufliche Übergänge.",
     },
     result: {
-      en: "One example moves employees from entering data to checking its quality and managing exceptions. The framework gives organisations a starting point for designing and measuring similar transitions across their workforce.",
+      en: "One proposed transition would take employees from entering data to checking its quality and handling exceptions. The framework gives organisations a starting point for designing and measuring similar transitions across their workforce.",
       de: "Ein Beispiel ist der Wechsel von der Dateneingabe zur Qualitätssicherung und Bearbeitung von Ausnahmefällen. Das Modell liefert Unternehmen eine Grundlage, um solche Übergänge gezielt zu planen und ihren Erfolg zu messen.",
     },
     metrics: {
@@ -442,12 +442,12 @@ export const clientReferences = [
       de: "Eine niederländische Schule kämpfte mit Zugluft, Einfachverglasung und einem Klassenzimmer, in dem nur einer von zwei Heizkörpern funktionierte. Der Denkmalschutz schränkte die Möglichkeiten zur Sanierung ein.",
     },
     execution: {
-      en: "Working independently at the CicloSchools hackathon, I used AI to develop a reversible retrofit strategy combining removable secondary glazing, heating controls and ventilation improvements. I also designed a classroom experiment that involved pupils in measuring the results.",
+      en: "Working independently at the CicloSchools hackathon, I used AI to develop a reversible retrofit strategy combining removable secondary glazing, heating controls and ventilation improvements. I also designed an experiment pupils could use to measure the results.",
       de: "Beim CicloSchools-Hackathon entwickelte ich eigenständig mit KI ein reversibles Sanierungskonzept aus herausnehmbarer Innenverglasung, Heizungssteuerung und verbesserter Lüftung. Zusätzlich konzipierte ich ein Experiment, mit dem die Schüler selbst die Wirkung messen können.",
     },
     result: {
       en: "I delivered a 90-day action plan and an eight-week pilot design. Its targets included 60% fewer complaints about draughts and at least 25% less heating runtime.",
-      de: "Ich erarbeitete einen 90-Tage-Maßnahmenplan und ein achtwöchiges Pilotprojekt. Zu den Zielen gehörten 60 Prozent weniger Beschwerden über Zugluft und mindestens 25 Prozent weniger Heizlaufzeit.",
+      de: "Ich erarbeitete einen 90-Tage-Maßnahmenplan und ein Konzept für einen achtwöchigen Pilotversuch. Zu den Zielen gehörten 60 Prozent weniger Beschwerden über Zugluft und mindestens 25 Prozent weniger Heizlaufzeit.",
     },
     metrics: {
       en: [
@@ -456,7 +456,7 @@ export const clientReferences = [
         "25% lower heating runtime targeted",
       ],
       de: [
-        "8 Wochen Pilotdauer",
+        "8 Wochen Pilotdauer geplant",
         "Ziel −60 % Zugluftbeschwerden",
         "Ziel −25 % Heizlaufzeit",
       ],
@@ -479,12 +479,12 @@ export const clientReferences = [
       de: "Beat Em Hub wusste, wie man Gaming-Communities zusammenbringt. Die Herausforderung bestand darin, daraus ein attraktives Angebot für Unternehmen, Festivals und Veranstalter zu entwickeln. Ohne bezahlte Werbung.",
     },
     execution: {
-      en: "I developed the positioning and go-to-market strategy, created the website and wrote tailored acquisition presentations for prospective clients. I translated the team’s gaming expertise into concrete event formats, from employee experiences to large-scale festival productions.",
+      en: "I developed the positioning and launch strategy, built the website and created sales decks tailored to individual prospects. I translated the team’s gaming expertise into concrete event formats, from employee experiences to large-scale festival productions.",
       de: "Ich entwickelte die Positionierung und Markteintrittsstrategie, erstellte die Website und schrieb individuelle Akquisepräsentationen für potenzielle Kunden. Aus der Gaming-Expertise des Teams entstanden konkrete Veranstaltungsangebote, vom Mitarbeiterevent bis zur großflächigen Festivalproduktion.",
     },
     result: {
-      en: "Beat Em Hub secured commercial bookings and established the foundation from which Games Ground Berlin subsequently grew. I was later invited to return as a keynote speaker at the festival.",
-      de: "Beat Em Hub gewann Geschäftskunden und legte mit seinem Erfolg den Grundstein für das spätere Games Ground Berlin. Später wurde ich selbst als Keynote-Speaker zum Festival eingeladen.",
+      en: "Beat Em Hub won commercial bookings and laid the groundwork for Games Ground Berlin. The festival later invited me to give a keynote.",
+      de: "Beat Em Hub gewann Geschäftskunden und legte den Grundstein für Games Ground Berlin. Das Festival lud mich später als Keynote-Speaker ein.",
     },
     metrics: {
       en: [
@@ -596,36 +596,36 @@ export const whyHowWhat = {
         {
           title: { en: "Rescued Berlin hospitality venue", de: "Berliner Gastronomiebetrieb gerettet" },
           detail: {
-            en: "€0 CAPEX, 35 jobs protected, €13k monthly fixed costs covered, 15k concurrent viewers, €12k profit by monetising a 20k newsletter with a single affiliate post.",
-            de: "0 € Investitionsausgaben, 35 Arbeitsplätze gesichert, 13.000 € monatliche Fixkosten gedeckt, 15.000 gleichzeitige Zuschauer, 12.000 € Gewinn durch die Monetarisierung eines 20.000er-Newsletters mit einem einzigen Affiliate-Post.",
+            en: "I turned the venue into a livestreaming studio using existing equipment. We covered €13,000 in monthly fixed costs and protected 35 jobs.",
+            de: "Mit vorhandener Technik verwandelte ich die Räume in ein Livestreaming-Studio. Wir deckten monatlich 13.000 € Fixkosten und sicherten 35 Arbeitsplätze.",
           },
         },
         {
-          title: { en: "New Singapore outpost", de: "Neuer Standort Singapur" },
+          title: { en: "E.ON innovation strategy", de: "Innovationsstrategie für E.ON" },
           detail: {
-            en: "Deep research, 360° strategy, legal approach, IP failsafes, videos, keynotes, on-brand HR advertising and multimedia assets for E.ON’s C-suite.",
-            de: "Tiefenrecherche, 360°-Strategie, rechtlicher Rahmen, IP-Absicherung, Videos, Keynotes, markenkonforme HR-Anzeige und Multimedia-Assets für das C-Level von E.ON.",
+            en: "With Challenger House, I compared three launch scenarios for an international innovation outpost in four hours.",
+            de: "Mit Challenger House verglich ich in vier Stunden drei Szenarien für den Aufbau eines internationalen Innovationsstandorts.",
           },
         },
         {
-          title: { en: "Reinvent civil engineering", de: "Bauingenieurwesen neu gedacht" },
+          title: { en: "E.ON executive bootcamp", de: "Führungskräfteprogramm für E.ON" },
           detail: {
-            en: "Addressed E.ON’s €6–7B CAPEX challenge and opened a new revenue path at the same time.",
-            de: "E.ONs CAPEX-Herausforderung von 6–7 Mrd. € adressiert und gleichzeitig einen neuen Erlöspfad eröffnet.",
+            en: "During the three-day programme, I taught executives how to use AI to develop and assess new business ideas.",
+            de: "Im dreitägigen Programm zeigte ich Führungskräften, wie sie mit KI Geschäftsideen entwickeln und bewerten können.",
           },
         },
         {
-          title: { en: "COBI startup launch", de: "COBI-Startup-Launch" },
+          title: { en: "COBI on Kickstarter", de: "COBI auf Kickstarter" },
           detail: {
-            en: "13 countries in 3 weeks: 401% of the Kickstarter goal, 250+ press features, €9M VC round and acquisition by Bosch.",
-            de: "13 Länder in 3 Wochen: 401 % des Kickstarter-Ziels, über 250 Presseberichte, 9 Mio. € VC-Runde und Übernahme durch Bosch.",
+            en: "1,872 backers pledged over $401,000. COBI reported 450+ press articles.",
+            de: "1.872 Unterstützer sagten über 401.000 US-Dollar zu. COBI meldete 450+ Presseartikel.",
           },
         },
         {
-          title: { en: "Commerzbank fintech GTM", de: "Commerzbank-Fintech-GTM" },
+          title: { en: "360X fintech website", de: "Fintech-Website für 360X" },
           detail: {
-            en: "Three UHNWI markets, delivered in 2 weeks.",
-            de: "Drei UHNWI-Märkte, geliefert in 2 Wochen.",
+            en: "With Try No Agency, I designed separate application paths for investors and asset owners.",
+            de: "Mit Try No Agency entwickelte ich getrennte Anmeldewege für Anleger und Eigentümer.",
           },
         },
       ],
@@ -639,10 +639,10 @@ export const whyHowWhat = {
       },
       proof: [
         {
-          title: { en: "Berlin Science Week hackathon", de: "Berlin Science Week Hackathon" },
+          title: { en: "Decision Theater Ideathon", de: "Decision Theater Ideathon" },
           detail: {
-            en: "AI-powered stakeholder simulation for Max Planck and ASU in 8 hours: a 30-page keynote, 24 visuals and a groundtruth dataset.",
-            de: "KI-gestützte Stakeholder-Simulation für Max Planck und ASU in 8 Stunden: 30-seitige Keynote, 24 Visuals und ein Groundtruth-Datensatz.",
+            en: "In 24 slides, I proposed how ASU and Max Planck could use AI to explore the effects of water policy on families, farmers and businesses in Phoenix.",
+            de: "Auf 24 Folien skizzierte ich für ASU und Max Planck, wie sich mit KI die Folgen der Wasserpolitik in Phoenix für Familien, Landwirte und Unternehmen simulieren lassen.",
           },
         },
         {
@@ -702,8 +702,8 @@ export const whyHowWhat = {
         {
           title: { en: "First-principles frameworks for an AI-powered future", de: "Erstprinzipien-Frameworks für eine KI-gestützte Zukunft" },
           detail: {
-            en: "EU upskilling initiative modelled to reach 41M workers, Exponential Education System, Superintelligent Democracy, Dual-Engine-Education, Vibe Matrix HR-Tool and the 8D-Business-Success-Matrix.",
-            de: "EU-Upskilling-Initiative, modelliert für 41 Mio. Beschäftigte, Exponential Education System, Superintelligent Democracy, Dual-Engine-Education, Vibe Matrix HR-Tool und die 8D-Business-Success-Matrix.",
+            en: "Four-module reskilling framework for EU TRANSFORM, Exponential Education System, Superintelligent Democracy, Dual-Engine-Education, Vibe Matrix HR-Tool and the 8D-Business-Success-Matrix.",
+            de: "Vierteiliges Weiterbildungsmodell für EU TRANSFORM, Exponential Education System, Superintelligent Democracy, Dual-Engine-Education, Vibe Matrix HR-Tool und die 8D-Business-Success-Matrix.",
           },
         },
       ],
