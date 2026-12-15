@@ -3,7 +3,7 @@ import { ProfilePage } from "../components/ProfilePage";
 import { profile, profilePreview } from "../site-data";
 
 export const metadata: Metadata = {
-  title: `${profile.title.de} in Berlin`,
+  title: `${profile.title.de} aus Berlin`,
   description: `${profile.headline.de} | ${profile.formats}`,
   ...profilePreview("de"),
   alternates: {

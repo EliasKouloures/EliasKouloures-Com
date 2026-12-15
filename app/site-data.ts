@@ -74,16 +74,16 @@ export type ServicePageData = {
 };
 
 export const profile = {
-  title: { en: "AI Architect & Creative Director", de: "KI-Architekt & Creative Director" },
+  title: { en: "AI Enablement & Adoption Consultant", de: "AI Enablement & Adoption Consultant" },
   headline: {
-    en: "I solve business problems that don’t fit in one department",
-    de: "Ich löse geschäftliche Probleme, die über eine Abteilung hinausgehen",
+    en: "I turn AI access into results",
+    de: "Ich mache aus KI-Zugang Ergebnisse",
   },
   formats: "Keynotes & Workshops · DE/EN",
-  roles: "Executive Advisor | AI Architect | Creative Director",
+  roles: "AI Enablement & Adoption Consultant",
   experience: {
-    en: "I solve complex business problems across strategy, technology and creativity. I advise executives, design products, build AI systems, develop brands and teach teams how to use emerging technologies.",
-    de: "Ich löse komplexe Geschäftsprobleme mit Strategie, Technologie und Kreativität. Ich berate Führungskräfte, konzipiere Produkte, baue KI-Systeme, entwickle Marken und zeige Teams, wie sie neue Technologien einsetzen.",
+    en: "Companies hire me to turn AI access into results. With systems thinking and first principles, I find the bottlenecks in any department and eliminate them, working with executives and with the experts who do the work, from sales teams to data scientists and chief AI officers. I train people on their own workflows and build the AI systems that keep running after the workshop.",
+    de: "Unternehmen holen mich, damit aus KI-Zugang Ergebnisse werden. Mit Systemdenken und Erstprinzipien finde ich die Engpässe in jeder Abteilung und beseitige sie. Ich arbeite mit Führungskräften und mit den Fachleuten, die die Arbeit machen: vom Vertriebsteam bis zu Data Scientists und Chief AI Officers. Ich schule Menschen an ihren eigenen Arbeitsabläufen und baue die KI-Systeme, die nach dem Workshop weiterlaufen.",
   },
 };
 
@@ -170,7 +170,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Award-winning",
-        label: "24 international creative awards.",
+        label: "25 international creative awards.",
       },
       {
         value: "1,872 backers",
@@ -237,7 +237,7 @@ export const services: Record<string, ServicePageData> = {
         caseId: "360x",
         situation: "A marketplace needs both buyers and sellers",
         title: "Commerzbank · 360X",
-        text: "With Try No Agency, I designed two application paths for the 360X website and wrote the English copy. Investors could specify how much they wanted to invest. Asset owners could submit proof of ownership.",
+        text: "I designed two application paths for the 360X website and wrote the English copy. Investors could specify how much they wanted to invest. Asset owners could submit proof of ownership.",
       },
       {
         caseId: "samsung",
@@ -346,7 +346,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Preisgekrönt",
-        label: "24 internationale Kreativpreise.",
+        label: "25 internationale Kreativpreise.",
       },
       {
         value: "1.872 Unterstützer",
@@ -414,7 +414,7 @@ export const services: Record<string, ServicePageData> = {
         caseId: "360x",
         situation: "Ein Marktplatz braucht Käufer und Verkäufer",
         title: "Commerzbank · 360X",
-        text: "Mit Try No Agency konzipierte ich zwei Anmeldewege für die 360X-Website und schrieb die englischen Texte. Anleger konnten ihre Investitionssumme angeben, Eigentümer ihren Eigentumsnachweis einreichen.",
+        text: "Ich konzipierte zwei Anmeldewege für die 360X-Website und schrieb die englischen Texte. Anleger konnten ihre Investitionssumme angeben, Eigentümer ihren Eigentumsnachweis einreichen.",
       },
       {
         caseId: "samsung",
@@ -871,7 +871,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "Award-winning",
-        label: "24 international creative awards.",
+        label: "25 international creative awards.",
       },
       {
         value: "Proven in practice",
@@ -998,7 +998,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "Preisgekrönt",
-        label: "24 internationale Kreativpreise.",
+        label: "25 internationale Kreativpreise.",
       },
       {
         value: "Vielfach bewährt",

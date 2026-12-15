@@ -195,16 +195,16 @@ export const caseStudies: CaseStudy[] = [
       de: "E.ON prüfte den Aufbau eines internationalen Innovationsstandorts. Nach monatelangen Diskussionen fehlte der Geschäftsführung weiterhin eine konkrete Entscheidungsgrundlage.",
     },
     execution: {
-      en: "Working with Challenger House, I developed a board-level strategy in four hours. I compared three launch scenarios, including staffing, costs, timelines and operational risks. During a subsequent executive bootcamp, I taught participants how to use AI to develop and evaluate new business opportunities.",
-      de: "Gemeinsam mit Challenger House erarbeitete ich in vier Stunden eine Vorstandsstrategie. Ich verglich drei Umsetzungsszenarien hinsichtlich Personal, Kosten, Zeitbedarf und operativer Risiken. Im anschließenden Führungskräfteprogramm vermittelte ich, wie sich mit KI neue Geschäftsmöglichkeiten entwickeln und bewerten lassen.",
+      en: "I developed a board-level strategy in four hours. I compared three launch scenarios, including staffing, costs, timelines and operational risks. In the three-day AI-Augmented Innovation Bootcamp that followed in April 2026, I created and led “The Embodied Centaur”, the 90-minute AI masterclass for 14 department heads and experts on day one. I equipped four teams with my prompt optimiser and Munich energy research for their venture pitch.",
+      de: "Ich erarbeitete in vier Stunden eine Vorstandsstrategie. Ich verglich drei Umsetzungsszenarien hinsichtlich Personal, Kosten, Zeitbedarf und operativer Risiken. Im anschließenden dreitägigen AI-Augmented Innovation Bootcamp im April 2026 entwickelte und leitete ich „The Embodied Centaur“, die 90-minütige KI-Masterclass für 14 Abteilungsleiter und Fachleute am ersten Tag. Vier Teams stattete ich für ihren Venture-Pitch mit meinem Prompt-Optimierer und meiner Münchner Energie-Recherche aus.",
     },
     result: {
-      en: "Our team secured a €50,000 engagement. The three-day programme gave E.ON’s executives practical experience of turning strategic research into venture proposals and decision-ready presentations.",
-      de: "Unser Team erhielt einen Auftrag über 50.000 Euro. Im dreitägigen Programm erarbeiteten die Führungskräfte, wie aus strategischer Recherche konkrete Geschäftsideen und entscheidungsreife Präsentationen entstehen.",
+      en: "The strategy was an unpaid proof of competence ahead of the pilot, first estimated at €50,000. The three-day bootcamp gave E.ON’s department heads and experts practical experience of turning strategic research into venture proposals and decision-ready presentations.",
+      de: "Die Strategie war ein unbezahlter Kompetenznachweis vor dem Pilotprojekt, das zunächst auf 50.000 Euro geschätzt wurde. Im dreitägigen Bootcamp erarbeiteten Abteilungsleiter und Fachleute von E.ON, wie aus strategischer Recherche konkrete Geschäftsideen und entscheidungsreife Präsentationen entstehen.",
     },
     metrics: {
-      en: ["4-hour strategy", "€50,000 team engagement", "3-day executive bootcamp"],
-      de: ["4 Stunden Strategieentwicklung", "50.000 € Teamauftrag", "3-tägiges Führungskräfteprogramm"],
+      en: ["4-hour strategy", "Pilot first estimated at €50,000", "90-minute AI masterclass"],
+      de: ["4 Stunden Strategieentwicklung", "Pilot zunächst auf 50.000 € geschätzt", "90-minütige KI-Masterclass"],
     },
     pillars: ["SOLVE", "EDUCATE"],
   },
@@ -228,8 +228,8 @@ export const caseStudies: CaseStudy[] = [
       de: "Mein erster Auftrag war die Automatisierung eingehender Anfragen mit Claude, n8n und Pipedrive. Daraus entstand die Verantwortung für die Neupositionierung von ÆVE, den Markenauftritt, die Website und Akquisekampagnen. Firmenanfragen betreute ich zeitweise selbst, bevor ich den Vertrieb wieder ans Team übergab.",
     },
     result: {
-      en: "AI now prepares personalised replies and identifies the next step for the sales team. Lexware updates payment status in Pipedrive. Weekly management reports distinguish open offers from confirmed bookings with verified deposits.",
-      de: "Die KI bereitet persönliche Antworten vor und zeigt dem Vertrieb den nächsten Schritt. Lexware aktualisiert den Zahlungsstand in Pipedrive. Der Wochenbericht für die Geschäftsführung unterscheidet offene Angebote von bestätigten Buchungen mit belegter Anzahlung.",
+      en: "AI now prepares personalised replies and identifies the next step for the sales team. The first response to B2B enquiries fell from 3–5 days at best (median: 12.5 days) to under 20 minutes, day and night. Lexware updates payment status in Pipedrive. Weekly management reports distinguish open offers from confirmed bookings with verified deposits.",
+      de: "Die KI bereitet persönliche Antworten vor und zeigt dem Vertrieb den nächsten Schritt. Die erste Antwort auf B2B-Anfragen kommt jetzt in unter 20 Minuten, Tag und Nacht. Vorher dauerte sie im besten Fall 3–5 Tage (Median: 12,5 Tage). Lexware aktualisiert den Zahlungsstand in Pipedrive. Der Wochenbericht für die Geschäftsführung unterscheidet offene Angebote von bestätigten Buchungen mit belegter Anzahlung.",
     },
     metrics: {
       en: ["Brand & acquisition", "AI-powered sales operations", "Payment tracking & reporting"],
@@ -253,8 +253,8 @@ export const caseStudies: CaseStudy[] = [
       de: "360X musste erklären, wie Anleger Anteile an Kunstwerken und Immobilien erwerben können. Gleichzeitig galt es, Eigentümer dafür zu gewinnen, diese auf der Plattform anzubieten.",
     },
     execution: {
-      en: "Working with Try No Agency, I developed the website strategy, information architecture and English copy. I designed separate applications for professional investors and asset owners. Investors could specify what they wanted to invest in and how much. Owners could submit proof of ownership.",
-      de: "Mit Try No Agency entwickelte ich Strategie, Struktur und englische Texte für die Website. Ich konzipierte zwei Anmeldewege. Professionelle Anleger konnten angeben, worin und wie viel sie investieren wollten. Eigentümer konnten ihren Eigentumsnachweis einreichen.",
+      en: "I developed the website strategy, information architecture and English copy. I designed separate applications for professional investors and asset owners. Investors could specify what they wanted to invest in and how much. Owners could submit proof of ownership.",
+      de: "Ich entwickelte Strategie, Struktur und englische Texte für die Website. Ich konzipierte zwei Anmeldewege. Professionelle Anleger konnten angeben, worin und wie viel sie investieren wollten. Eigentümer konnten ihren Eigentumsnachweis einreichen.",
     },
     result: {
       en: "Within ten days, I delivered the website concept and the first draft of the English copy for both application paths.",
@@ -514,24 +514,24 @@ export const caseStudies: CaseStudy[] = [
       de: "M&A-Due-Diligence · Unternehmensnachfolge · KI-Strategie",
     },
     title: {
-      en: "Nearly €900,000 at stake. A year to decide.",
-      de: "Knapp 900.000 € standen auf dem Spiel. Ein Jahr gewonnen.",
+      en: "Almost €1 million at stake. A year to decide.",
+      de: "Fast 1 Mio. € standen auf dem Spiel. Ein Jahr gewonnen.",
     },
     bottleneck: {
       en: "A prospective buyer asked me how AI could make an acquisition more profitable. Reviewing the offer, I discovered that he would personally guarantee bank loans while the seller retained operational control.",
       de: "Ein Kaufinteressent fragte mich, wie KI die Übernahme eines Unternehmens rentabler machen könnte. Bei der Prüfung des Angebots stellte ich fest, dass er persönlich für Bankkredite bürgen sollte, während der Verkäufer die operative Kontrolle behielt.",
     },
     execution: {
-      en: "Across five rounds, I reconstructed the financials, examined shareholder agreements, tested the IT infrastructure assumptions and modelled alternative deal structures in Python. The purchase price, transaction costs and proposed guarantees put nearly €900,000 at risk. I developed a counteroffer linking personal liability to decision-making authority and part of the purchase price to handover milestones.",
-      de: "In fünf Analyserunden rekonstruierte ich die Finanzlage, prüfte Gesellschaftsverträge und IT-Risiken und modellierte alternative Kaufkonditionen in Python. Kaufpreis, Nebenkosten und vorgesehene Bürgschaften ergaben ein Gesamtrisiko von knapp 900.000 €. Mein Gegenvorschlag koppelte die persönliche Haftung an Mitspracherechte und die Freigabe eines Teils des Kaufpreises an konkrete Übergabeziele.",
+      en: "Across five rounds, I reconstructed the financials, examined shareholder agreements, tested the IT infrastructure assumptions and modelled alternative deal structures in five financial models. The purchase price, transaction costs and proposed guarantees put almost €1 million at risk. I developed a counteroffer linking personal liability to decision-making authority and part of the purchase price to handover milestones.",
+      de: "In fünf Analyserunden rekonstruierte ich die Finanzlage, prüfte Gesellschaftsverträge und IT-Risiken und modellierte alternative Kaufkonditionen in fünf Finanzmodellen. Kaufpreis, Nebenkosten und vorgesehene Bürgschaften ergaben ein Gesamtrisiko von fast 1 Mio. €. Mein Gegenvorschlag koppelte die persönliche Haftung an Mitspracherechte und die Freigabe eines Teils des Kaufpreises an konkrete Übergabeziele.",
     },
     result: {
       en: "The parties agreed better terms in principle. The buyer gained a year to work alongside the seller before deciding whether to acquire the company. Both subsequently commissioned me to advise on business strategy, succession and AI implementation.",
       de: "Beide Seiten verständigten sich grundsätzlich auf bessere Konditionen für den Käufer. Er gewann ein Jahr, um mit dem Verkäufer zusammenzuarbeiten, bevor er über den Kauf entscheidet. Anschließend beauftragten mich beide mit der Beratung zu Unternehmensstrategie, Nachfolge und KI-Einsatz.",
     },
     metrics: {
-      en: ["5 analytical rounds in 25 days", "12,000 simulations per option¹", "Follow-on mandate from both sides"],
-      de: ["5 Analyserunden in 25 Tagen", "12.000 Simulationen je Variante¹", "Folgeauftrag von beiden Seiten"],
+      en: ["5 analytical rounds in 25 days", "Up to 20,000 simulated futures per option¹", "Follow-on mandate from both sides"],
+      de: ["5 Analyserunden in 25 Tagen", "Bis zu 20.000 simulierte Zukünfte je Variante¹", "Folgeauftrag von beiden Seiten"],
     },
     metricNote: {
       en: "¹ Final Monte Carlo model.",
@@ -584,8 +584,8 @@ export const caseStudies: CaseStudy[] = [
       de: "Derselbe Filmtitel kann für die einen nach Thriller klingen, für die anderen nach Komödie. Wie lässt sich beurteilen, ob er beim gewünschten Publikum die richtigen Erwartungen weckt?",
     },
     execution: {
-      en: "Through Neon Gold Innovations, I taught a prompt engineering masterclass for Universal Pictures using two film briefs. I showed how to build audience profiles, develop German title options and assess each one against the film’s tone and intended audience.",
-      de: "Über Neon Gold Innovations leitete ich für Universal Pictures eine Masterclass zum Prompt Engineering. Anhand zweier Filmbriefings zeigte ich, wie man Zielgruppenprofile erstellt, deutsche Titel entwickelt und prüft, welche Vorschläge zu Film und Publikum passen.",
+      en: "I taught a prompt engineering masterclass for Universal Pictures using two film briefs. I showed how to build audience profiles, develop German title options and assess each one against the film’s tone and intended audience.",
+      de: "Ich leitete für Universal Pictures eine Masterclass zum Prompt Engineering. Anhand zweier Filmbriefings zeigte ich, wie man Zielgruppenprofile erstellt, deutsche Titel entwickelt und prüft, welche Vorschläge zu Film und Publikum passen.",
     },
     result: {
       en: "For the first film, I narrowed 20 titles to four and explained the choices. For the second, I developed eight promotional concepts, including a social video series and a soundtrack playlist. The team received reusable prompts for future briefs.",
@@ -667,8 +667,8 @@ export const whyHowWhat = {
       de: "Fortschritt sichern und beschleunigen",
     },
     statement: {
-      en: "with unique AuDHD insight, first-principles systems thinking, global work experience and multidisciplinary know-how across AI, IT, business, strategy, communication and creativity.",
-      de: "mit einer seltenen AuDHD-Perspektive, Erstprinzipien-Systemdenken, globaler Berufserfahrung und multidisziplinärem Know-how in KI, IT, Business, Strategie, Kommunikation und Kreation.",
+      en: "with first-principles systems thinking, global work experience and multidisciplinary know-how across AI, IT, business, strategy, communication and creativity.",
+      de: "mit Erstprinzipien-Systemdenken, globaler Berufserfahrung und multidisziplinärem Know-how in KI, IT, Business, Strategie, Kommunikation und Kreation.",
     },
   },
   whatLabel: { en: "WHAT", de: "WHAT" },
@@ -706,15 +706,15 @@ export const whyHowWhat = {
         {
           title: { en: "E.ON innovation strategy", de: "Innovationsstrategie für E.ON" },
           detail: {
-            en: "With Challenger House, I compared three launch scenarios for an international innovation outpost in four hours.",
-            de: "Mit Challenger House verglich ich in vier Stunden drei Szenarien für den Aufbau eines internationalen Innovationsstandorts.",
+            en: "I compared three launch scenarios for an international innovation outpost in four hours.",
+            de: "Ich verglich in vier Stunden drei Szenarien für den Aufbau eines internationalen Innovationsstandorts.",
           },
         },
         {
-          title: { en: "E.ON executive bootcamp", de: "Führungskräfteprogramm für E.ON" },
+          title: { en: "E.ON AI masterclass", de: "KI-Masterclass für E.ON" },
           detail: {
-            en: "During the three-day programme, I taught executives how to use AI to develop and assess new business ideas.",
-            de: "Im dreitägigen Programm zeigte ich Führungskräften, wie sie mit KI Geschäftsideen entwickeln und bewerten können.",
+            en: "On day one of a three-day AI-Augmented Innovation Bootcamp, I led a 90-minute AI masterclass for 14 department heads and experts.",
+            de: "Am ersten Tag eines dreitägigen AI-Augmented Innovation Bootcamps leitete ich eine 90-minütige KI-Masterclass für 14 Abteilungsleiter und Fachleute.",
           },
         },
         {
@@ -727,8 +727,8 @@ export const whyHowWhat = {
         {
           title: { en: "360X fintech website", de: "Fintech-Website für 360X" },
           detail: {
-            en: "With Try No Agency, I designed two application paths for investors and asset owners and wrote the English website copy.",
-            de: "Mit Try No Agency konzipierte ich zwei Anmeldewege für Anleger und Eigentümer und schrieb die englischen Website-Texte.",
+            en: "I designed two application paths for investors and asset owners and wrote the English website copy.",
+            de: "Ich konzipierte zwei Anmeldewege für Anleger und Eigentümer und schrieb die englischen Website-Texte.",
           },
         },
       ],

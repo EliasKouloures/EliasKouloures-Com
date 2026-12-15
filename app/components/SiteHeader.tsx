@@ -29,7 +29,7 @@ export function SiteHeader({
         >
           <span>ELIAS KOULOURES</span>
           <span className="brand-role">
-            AI ARCHITECT · CREATIVE DIRECTOR
+            AI ENABLEMENT &amp; ADOPTION CONSULTANT
           </span>
         </Link>
 

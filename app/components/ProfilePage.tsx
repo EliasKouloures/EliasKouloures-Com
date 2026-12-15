@@ -82,7 +82,7 @@ export function ProfilePage({ language }: ProfilePageProps) {
             <span>{isGerman ? "Keynotes und Workshops" : "Keynotes and workshops"}</span>
           </div>
           <div className="proof-item">
-            <strong>24</strong>
+            <strong>25</strong>
             <span>{isGerman ? "internationale Kreativpreise" : "international creative awards"}</span>
           </div>
         </div>
