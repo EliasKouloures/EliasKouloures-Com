@@ -76,8 +76,8 @@ export type ServicePageData = {
 export const profile = {
   title: { en: "AI Enablement & Adoption Consultant", de: "AI Enablement & Adoption Consultant" },
   headline: {
-    en: "I turn AI access into results",
-    de: "Ich mache aus KI-Zugang Ergebnisse",
+    en: "I find your bottleneck, build the fix and train your team",
+    de: "Ich finde Ihren Engpass, baue die Lösung und schule Ihr Team",
   },
   formats: "Keynotes & Workshops · DE/EN",
   roles: "AI Enablement & Adoption Consultant",

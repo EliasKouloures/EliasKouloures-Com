@@ -58,7 +58,7 @@ test("renders the bilingual landing page with all six flat routes", async () => 
   );
   assertIncludesAll(html, [
     "AI ENABLEMENT &amp; ADOPTION CONSULTANT",
-    "I turn AI access into results",
+    "I find your bottleneck, build the fix and train your team",
     "Profile",
     "Selected work",
     "REVIEW MY CREDENTIALS",
@@ -537,10 +537,10 @@ test("renders bilingual profile pages with positioning, evidence, and role fit",
     "ÖFFENTLICHE EMPFEHLUNGEN",
     "lang=\"de\"",
   ]);
-  assert.match(english, /<h1>I turn AI access into results<\/h1>/);
-  assert.match(german, /<h1>Ich mache aus KI-Zugang Ergebnisse<\/h1>/);
+  assert.match(english, /<h1>I find your bottleneck, build the fix and train your team<\/h1>/);
+  assert.match(german, /<h1>Ich finde Ihren Engpass, baue die Lösung und schule Ihr Team<\/h1>/);
   assertIncludesAll(german, [
-    'property="og:description" content="Ich mache aus KI-Zugang Ergebnisse',
+    'property="og:description" content="Ich finde Ihren Engpass, baue die Lösung und schule Ihr Team',
     'name="twitter:title" content="Elias Kouloures · AI Enablement &amp; Adoption Consultant"',
   ]);
   assert.match(english, /"@type":"ProfilePage"/);
@@ -710,7 +710,7 @@ test("serves machine-readable markdown, llms, sitemap, and staging robots", asyn
   }
 
   assert.match(profile.headers.get("content-type") ?? "", /^text\/markdown/);
-  assert.match(await profile.text(), /AI Enablement & Adoption Consultant \| I turn AI access into results \| Keynotes & Workshops · DE\/EN/);
+  assert.match(await profile.text(), /AI Enablement & Adoption Consultant \| I find your bottleneck, build the fix and train your team \| Keynotes & Workshops · DE\/EN/);
   assert.match(await work.text(), /## Galapagos:/);
   const llmsText = await llms.text();
   assert.ok(llmsText.startsWith("# Elias Kouloures\n\n> "));
