@@ -170,7 +170,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Award-winning",
-        label: "25 international creative awards.",
+        label: "24 international creative awards.",
       },
       {
         value: "1,872 backers",
@@ -346,7 +346,7 @@ export const services: Record<string, ServicePageData> = {
     proof: [
       {
         value: "Preisgekrönt",
-        label: "25 internationale Kreativpreise.",
+        label: "24 internationale Kreativpreise.",
       },
       {
         value: "1.872 Unterstützer",
@@ -871,7 +871,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "Award-winning",
-        label: "25 international creative awards.",
+        label: "24 international creative awards.",
       },
       {
         value: "Proven in practice",
@@ -998,7 +998,7 @@ export const services: Record<string, ServicePageData> = {
       },
       {
         value: "Preisgekrönt",
-        label: "25 internationale Kreativpreise.",
+        label: "24 internationale Kreativpreise.",
       },
       {
         value: "Vielfach bewährt",

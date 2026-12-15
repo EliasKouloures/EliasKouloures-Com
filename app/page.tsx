@@ -128,7 +128,7 @@ export default function Home() {
             <div><strong>350+</strong><span>projects</span></div>
             <div><strong>150+</strong><span>organisations and brands</span></div>
             <div><strong>200+</strong><span>keynotes &amp; workshops</span></div>
-            <div><strong>25</strong><span>international creative awards</span></div>
+            <div><strong>24</strong><span>international creative awards</span></div>
           </div>
 
           <nav className="project-languages" aria-label="Project language · Projektsprache">

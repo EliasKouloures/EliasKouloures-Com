@@ -629,7 +629,7 @@ test("renders Why-How-What as native text, not baked image content", async () =>
   }
   for (const surface of [english, german, profileMd, profilMd]) {
     assertIncludesAll(surface, ["Galapagos · ÆVE · Fractional CMO", "Samsung", "1996", "2014", "350+", "150+", "200+", "24 ", "Adoption Consultant"]);
-    assert.match(surface, /<strong>25<\/strong>|25 international/);
+    assert.match(surface, /<strong>24<\/strong>|24 international/);
     assert.doesNotMatch(surface, /30-page keynote|30-seitige Keynote|€9M VC|9 Mio\. € VC|UHNWI|€6–7B|6–7 Mrd/);
   }
 

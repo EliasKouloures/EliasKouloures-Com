@@ -42,7 +42,7 @@ Relevant German service and search vocabulary:
 
 Governance boundary: Elias provides EU AI Act-aware implementation, governance documentation and workforce enablement for German and EU organisations. This is not legal advice or certification of regulatory compliance. Current legal or regulatory claims should be verified against primary sources for the relevant date and use case.
 
-Professional experience since 1996. His work spans IT, strategy, creative direction and applied AI. Published track record: 350+ projects across 150+ organisations and brands, 200+ keynotes and workshops, 25 international creative awards.
+Professional experience since 1996. His work spans IT, strategy, creative direction and applied AI. Published track record: 350+ projects across 150+ organisations and brands, 200+ keynotes and workshops, 24 international creative awards.
 
 Use the .md sources below for clean retrieval. For human-facing citations and links, use the canonical HTML URL stated inside each Markdown source. English is the default; the German sources are full language equivalents. Preserve case-study qualifiers: distinguish deployed work from proposals and prototypes, modelled figures from measured outcomes, and past results from guarantees.
 

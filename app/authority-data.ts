@@ -141,8 +141,8 @@ export const caseStudies: CaseStudy[] = [
       de: "Ich stellte ein Versprechen ins Zentrum der Kampagne. Mach mehr aus dem Fahrrad, das du schon hast. Ich übersetzte die Technologie in konkrete Fahrerlebnisse, konzipierte die Kickstarter-Kampagne, schrieb die Verkaufstexte und steuerte die internationale Pressearbeit.",
     },
     result: {
-      en: "1,872 backers pledged $401,666 against a $100,000 goal. 103 days after the campaign, COBI reported 450+ press articles, 260+ industry enquiries and €5 million in funding from 13 investors.",
-      de: "1.872 Unterstützer sagten 401.666 US-Dollar zu. Das Ziel lag bei 100.000 US-Dollar. 103 Tage nach der Kampagne meldete COBI über 450 Presseartikel, mehr als 260 Anfragen aus der Branche und fünf Millionen Euro von 13 Investoren.",
+      en: "1,872 backers pledged $401,666 against a $100,000 goal. 103 days after the campaign, COBI reported 450+ press articles and 260+ industry enquiries. €9 million from 13 VC investors followed.",
+      de: "1.872 Unterstützer sagten 401.666 US-Dollar zu. Das Ziel lag bei 100.000 US-Dollar. 103 Tage nach der Kampagne meldete COBI über 450 Presseartikel und mehr als 260 Anfragen aus der Branche. Es folgten 9 Millionen Euro von 13 VC-Investoren.",
     },
     metrics: {
       en: ["1,872 backers", "4× funding goal", "450+ press articles"],

@@ -116,7 +116,7 @@ export function profileMarkdown(language: Language) {
     isGerman ? "- 350+ Projekte" : "- 350+ projects",
     isGerman ? "- 150+ Organisationen und Marken" : "- 150+ organisations and brands",
     isGerman ? "- 200+ Keynotes und Workshops" : "- 200+ keynotes and workshops",
-    isGerman ? "- 25 internationale Kreativpreise" : "- 25 international creative awards",
+    isGerman ? "- 24 internationale Kreativpreise" : "- 24 international creative awards",
     isGerman ? "- Berlin, Muttersprachen Deutsch und Englisch" : "- Berlin-based, native German and English",
     "",
     `## ${isGerman ? "Zusammenarbeit" : "Ways to work together"}`,
