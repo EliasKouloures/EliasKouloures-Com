@@ -94,14 +94,14 @@ export function profilePreview(language: Language) {
     openGraph: {
       title,
       description,
-      images: [{ url: "/og.jpg", width: 1600, height: 900, alt: title }],
+      images: [{ url: "/og.jpg?v=2026-12-15", width: 1600, height: 900, alt: title }],
       type: "website" as const,
     },
     twitter: {
       card: "summary_large_image" as const,
       title,
       description,
-      images: ["/og.jpg"],
+      images: ["/og.jpg?v=2026-12-15"],
     },
   };
 }

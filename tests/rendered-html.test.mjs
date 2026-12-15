@@ -1042,7 +1042,7 @@ test("uses optimized desktop and mobile visual assets", async () => {
     new URL("../public/og.jpg", import.meta.url),
   );
   assert.ok(socialPreview.size < 400_000);
-  assert.match(data, /url: "\/og\.jpg"/);
+  assert.match(data, /url: "\/og\.jpg\?v=[\d-]+"/);
 });
 
 test("keeps English and German entry offers, case links and retrieval text in sync", async () => {
