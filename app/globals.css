@@ -751,6 +751,34 @@ button:focus-visible {
   animation: fade-up 700ms 100ms var(--ease) both;
 }
 
+.service-hero:has(.hero-case) h1 {
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+.service-hero:has(.hero-case) .hero-intro {
+  color: var(--ink);
+}
+
+.service-hero .hero-intro strong {
+  display: block;
+  margin-top: 0.5em;
+}
+
+.hero-case {
+  max-width: 650px;
+  margin-top: 22px;
+  padding-left: 16px;
+  border-left: 2px solid var(--teal);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.hero-case p {
+  margin: 0 0 6px;
+}
+
 .service-hero .hero-actions {
   margin-top: 36px;
   animation: fade-up 700ms 180ms var(--ease) both;

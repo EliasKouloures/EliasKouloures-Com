@@ -6,10 +6,17 @@ export const canonicalOrigin = "https://eliaskouloures.com";
 export function serviceMarkdown(slug: keyof typeof services) {
   const data = services[slug];
   const isGerman = data.language === "de";
-  const { flagship, entryOffer, fixedPriceSection: prices } = data;
+  const { openingCase, flagship, entryOffer, fixedPriceSection: prices } = data;
   const sections = [
     `# ${data.label} — ${data.title}`,
     data.intro,
+    ...(openingCase ? [
+      `${profile.headline[data.language]}.`,
+      "",
+      openingCase.text,
+      `[${openingCase.label}](${canonicalOrigin}${openingCase.href})`,
+      "",
+    ] : []),
     `Canonical: ${canonicalOrigin}/${data.slug}/`,
     `Language: ${data.language}`,
     "",

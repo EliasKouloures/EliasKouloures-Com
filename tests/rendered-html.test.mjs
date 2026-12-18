@@ -219,7 +219,7 @@ test("renders paired English and German service pages", async () => {
     englishResponse.text(),
     germanResponse.text(),
   ]);
-  assert.match(english, /When the stakes are high and the way forward is unclear\./);
+  assert.match(english, /Which enquiries slip through after you forward them to sales\?/);
   assert.match(english, /href="\/loesen\/"/);
   assert.match(english, />DEUTSCH</);
   assert.match(english, /AI ENABLEMENT &amp; ADOPTION CONSULTANT/);
@@ -250,7 +250,7 @@ test("renders paired English and German service pages", async () => {
   assert.doesNotMatch(english, /Federal budget/);
   assert.match(
     german,
-    /Wenn viel auf dem Spiel steht und der Lösungsweg unklar ist\./,
+    /Welche Kundenanfragen bleiben liegen\?/,
   );
   assert.match(german, /href="\/solve\/"/);
   assert.match(german, />ENGLISH</);
@@ -268,7 +268,7 @@ test("renders paired English and German service pages", async () => {
     /Bringen Sie mir Probleme, die andere weder begreifen, strukturieren noch lösen können\./,
   );
   assertIncludesAll(german, [
-    "Wenn viel auf dem Spiel steht und der Lösungsweg unklar ist.",
+    "Welche Kundenanfragen bleiben liegen?",
     "Wenn Ihr Projekt brennt. Und Panik auflodert.",
     "Ausgewählte Ergebnisse, die unter Hochdruck entstanden.",
     "Vertrauen entsteht durch Arbeit, die andere loben.",
@@ -1055,6 +1055,12 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       await Promise.all([solve, work, train, solve + ".md", work + ".md", train + ".md"].map(read));
 
     assertIncludesAll(diagnosis, ['href="#flagship"', 'id="decision-brief"']);
+    const opening = lang === "en"
+      ? ["Which enquiries slip through", "I connect the inbox", "I find your bottleneck, build the fix and train your team.", "review or a call", "verified deposit", "From enquiry to booking at ÆVE"]
+      : ["Welche Kundenanfragen bleiben liegen?", "Ich verbinde Postfach", "Ich finde Ihren Engpass, baue die Lösung und schule Ihr Team.", "Prüfung oder zum Rückruf", "belegter Anzahlung", "Von der Anfrage zur Buchung bei ÆVE"];
+    for (const surface of [diagnosis.split('class="service-hero ')[1].split("</section>")[0], solveMd.split("## ")[0]]) {
+      assertIncludesAll(surface, [...opening, `/${work}/#galapagos`]);
+    }
     assert.ok(portfolio.includes(`href="/?lang=${lang}#brief"`));
     for (const id of ["galapagos", "360x", "samsung", "berlin-hospitality", "cobi"]) {
       assert.ok(diagnosis.includes(`href="/${work}/#${id}"`));

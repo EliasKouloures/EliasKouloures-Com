@@ -49,6 +49,7 @@ export type ServicePageData = {
   eyebrow: string;
   title: string;
   intro: string;
+  openingCase?: { text: string; label: string; href: string };
   flagship?: FlagshipOffer;
   entryOffer?: { eyebrow: string; title: string; text: string; cta: string };
   heroImage: string;
@@ -127,9 +128,14 @@ export const services: Record<string, ServicePageData> = {
     language: "en",
     label: "SOLVE",
     eyebrow: "SOLVE · SENIOR ADVISORY",
-    title: "When the stakes are high and the way forward is unclear.",
+    title: "Which enquiries slip through after you forward them to sales?",
     intro:
-      "Customer enquiries are going unanswered. Your AI pilot is stuck. The launch date won’t move. I find the bottleneck, establish what the evidence supports and implement the first change that matters.",
+      "I connect the inbox, sales and payments so your team knows who follows up and you can see which bookings are confirmed.",
+    openingCase: {
+      text: "At ÆVE, some enquiries get an automatic reply. Others go to the team for review or a call. The weekly report counts a booking as confirmed only with a verified deposit.",
+      label: "From enquiry to booking at ÆVE",
+      href: "/work/#galapagos",
+    },
     flagship: {
       eyebrow: "FLAGSHIP MANDATE · CRISIS INTERVENTION",
       title: "When your house is on fire. And panic flares up.",
@@ -303,9 +309,14 @@ export const services: Record<string, ServicePageData> = {
     language: "de",
     label: "LÖSEN",
     eyebrow: "LÖSEN · SENIOR ADVISORY",
-    title: "Wenn viel auf dem Spiel steht und der Lösungsweg unklar ist.",
+    title: "Welche Kundenanfragen bleiben liegen?",
     intro:
-      "Kundenanfragen bleiben liegen. Ihr KI-Pilot steckt fest. Der Launch-Termin steht. Ich finde den Engpass, prüfe die Fakten und setze die erste entscheidende Verbesserung um.",
+      "Ich verbinde Postfach, Vertrieb und Buchhaltung. Ihr Team sieht, wer nachfasst. Sie sehen, welche Angebote zu bestätigten Buchungen wurden.",
+    openingCase: {
+      text: "Bei ÆVE wird ein Teil der Anfragen automatisch beantwortet. Die übrigen gehen zur Prüfung oder zum Rückruf ans Team. Im Wochenbericht zählen nur Buchungen mit belegter Anzahlung als bestätigt.",
+      label: "Von der Anfrage zur Buchung bei ÆVE",
+      href: "/projekte/#galapagos",
+    },
     flagship: {
       eyebrow: "KERNMANDAT · KRISENINTERVENTION",
       title: "Wenn Ihr Projekt brennt. Und Panik auflodert.",

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link } from "./StaticLink";
 import { testimonialIdsByService } from "../authority-data";
-import { contact, type ServicePageData } from "../site-data";
+import { contact, profile, type ServicePageData } from "../site-data";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TestimonialGrid } from "./TestimonialGrid";
@@ -133,7 +133,18 @@ export function ServicePage({ data }: ServicePageProps) {
         <div className={`shell service-hero-content${data.fixedPriceSection ? ` ${offers.trainingHero}` : ""}`}>
           <p className="eyebrow">{data.eyebrow}</p>
           <h1>{data.title}</h1>
-          <p className="hero-intro">{data.intro}</p>
+          <p className="hero-intro">
+            {data.intro}
+            {data.openingCase ? <strong>{`${profile.headline[data.language]}.`}</strong> : null}
+          </p>
+          {data.openingCase ? (
+            <div className="hero-case">
+              <p>{data.openingCase.text}</p>
+              <Link className="text-link" href={data.openingCase.href}>
+                {data.openingCase.label} →
+              </Link>
+            </div>
+          ) : null}
           {data.fixedPriceSection ? (
             <div className={offers.prices}>
               {data.fixedPriceSection.offers.map((offer) => (
