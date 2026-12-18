@@ -53,10 +53,10 @@ jobs:
           [[ "$(date -u +%F)" == 2027-01-01 ]] || exit 0
           target=$(git rev-parse refs/remotes/origin/codex/release-solve)
           base=$(git rev-parse "$target^")
-          [[ "$(git rev-list --parents -n1 "$target")" == "$target $base" ]]
-          [[ "$(git rev-parse HEAD)" == "$base" || "$(git rev-parse HEAD)" == "$target" ]]
+          [[ "$(git rev-list --parents -n1 "$target")" == "$target $base" ]] || exit 1
+          [[ "$(git rev-parse HEAD)" == "$base" || "$(git rev-parse HEAD)" == "$target" ]] || exit 1
           digest=$(git diff --binary --full-index "$base" "$target" | sha256sum | cut -d' ' -f1)
-          [[ "$digest" == 0c66f27a561496ff723889825ef2846efd027b837c52e80c4a5de4ceddf3b05b ]]
+          [[ "$digest" == 0c66f27a561496ff723889825ef2846efd027b837c52e80c4a5de4ceddf3b05b ]] || exit 1
           live() {
             for suffix in / .md; do
               curl -fsS --max-time 20 "https://eliaskouloures.com/solve$suffix" -o en || return 1
