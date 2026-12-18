@@ -1,0 +1,79 @@
+name: Website release checks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 9 21,28 12 *'
+    - cron: '37 8,12,17 1 1 *'
+
+permissions:
+  contents: read
+
+concurrency: website-release-checks
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '7 9 21,28 12 *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check both public languages and their Markdown equivalents
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == schedule && ! "$(date -u +%F)" =~ ^2026-12-(21|28)$ ]]; then exit 0; fi
+          check() {
+            for suffix in / .md; do
+              curl -fsS --retry 3 --max-time 25 "https://eliaskouloures.com/$1$suffix" -o page
+              grep -Fq "$2" page
+              echo "Verified $1$suffix"
+            done
+          }
+          check profile 'Safeguard and accelerate human progress.'
+          check profil 'Den menschlichen Fortschritt sichern und beschleunigen.'
+          check work '25 of 58'
+          check projekte '25 von 58'
+          check solve 'When the stakes are high and the way forward is unclear.'
+          check loesen 'Wenn viel auf dem Spiel steht und der Lösungsweg unklar ist.'
+
+  release:
+    if: github.event_name == 'schedule' && github.event.schedule == '37 8,12,17 1 1 *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Promote only the reviewed change and verify the Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(date -u +%F)" == 2027-01-01 ]] || exit 0
+          target=$(git rev-parse refs/remotes/origin/codex/release-solve)
+          base=$(git rev-parse "$target^")
+          [[ "$(git rev-list --parents -n1 "$target")" == "$target $base" ]]
+          [[ "$(git rev-parse HEAD)" == "$base" || "$(git rev-parse HEAD)" == "$target" ]]
+          digest=$(git diff --binary --full-index "$base" "$target" | sha256sum | cut -d' ' -f1)
+          [[ "$digest" == 0c66f27a561496ff723889825ef2846efd027b837c52e80c4a5de4ceddf3b05b ]]
+          live() {
+            for suffix in / .md; do
+              curl -fsS --max-time 20 "https://eliaskouloures.com/solve$suffix" -o en || return 1
+              curl -fsS --max-time 20 "https://eliaskouloures.com/loesen$suffix" -o de || return 1
+              grep -Fq 'Which enquiries slip through after you forward them to sales?' en || return 1
+              grep -Fq 'Welche Kundenanfragen bleiben liegen?' de || return 1
+              grep -Fq '/work/#galapagos' en && grep -Fq '/projekte/#galapagos' de || return 1
+            done
+          }
+          git push origin "$target:refs/heads/main"
+          if ! live; then
+            # A push made by GITHUB_TOKEN does not fire the push workflow.
+            gh workflow run deploy-pages.yml --ref main
+            for attempt in {1..20}; do
+              sleep 20
+              if live; then break; fi
+            done
+          fi
+          live
+          gh workflow disable release-checks.yml
