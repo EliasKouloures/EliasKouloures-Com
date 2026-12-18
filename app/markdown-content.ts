@@ -86,12 +86,9 @@ export function profileMarkdown(language: Language) {
       ? "Viele Kompetenzen. Ein Ziel."
       : "Multidisciplinary expertise. Single-minded focus.",
     whyHowWhat.why.statement[language],
-    whyHowWhat.why.qualifier[language],
     "",
     "## HOW",
-    isGerman
-      ? "Erstprinzipien, Systemdenken und globale Erfahrung verbinden sich mit KI, IT, Business, Strategie, Kommunikation und Kreativität."
-      : "First-principles and systems thinking combine with global experience across AI, IT, business, strategy, communication and creativity.",
+    `${whyHowWhat.how.lead[language]} ${whyHowWhat.how.statement[language]}`,
     "",
     "## WHAT",
     isGerman ? "LÖSEN / FORTBILDEN / ENTWICKELN" : "SOLVE / EDUCATE / CREATE",

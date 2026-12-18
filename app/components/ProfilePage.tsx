@@ -108,9 +108,6 @@ export function ProfilePage({ language }: ProfilePageProps) {
               <p className="whw-why-statement">
                 {whyHowWhat.why.statement[language]}
               </p>
-              <p className="whw-why-qualifier">
-                {whyHowWhat.why.qualifier[language]}
-              </p>
             </div>
 
             <span className="whw-link" aria-hidden="true" />
@@ -154,24 +151,6 @@ export function ProfilePage({ language }: ProfilePageProps) {
               </div>
             </div>
           </div>
-
-          <p className="whw-slide-link">
-            <a
-              href="/images/Elias_WHW-Kardashev_2026-07.jpg"
-              target="_blank"
-              rel="noreferrer"
-              aria-label={
-                isGerman
-                  ? "Archivierte Keynote-Folie vom Juli 2026 – öffnet in neuem Fenster"
-                  : "Archived keynote slide from July 2026 – opens in a new window"
-              }
-            >
-              {isGerman
-                ? "Archivierte Keynote-Folie ansehen (Stand Juli 2026)"
-                : "View the archived keynote slide (July 2026)"}{" "}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </p>
         </div>
       </section>
 

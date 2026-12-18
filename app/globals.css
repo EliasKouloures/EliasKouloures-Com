@@ -2465,13 +2465,6 @@ button:focus-visible {
   }
 }
 
-.whw-why-qualifier {
-  margin: 16px 0 0;
-  color: var(--muted);
-  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
-  letter-spacing: 0.005em;
-}
-
 .whw-how-statement {
   max-width: none;
   margin: 0;
@@ -2590,25 +2583,6 @@ button:focus-visible {
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.6;
-}
-
-.whw-slide-link {
-  margin: clamp(38px, 4vw, 56px) 0 0;
-  font-size: 0.72rem;
-}
-
-.whw-slide-link a {
-  color: var(--quiet);
-  font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.2);
-  text-underline-offset: 6px;
-  transition: color 180ms ease;
-}
-
-.whw-slide-link a:hover {
-  color: var(--teal);
 }
 
 /* Landing social proof — two English, two German. Rules and text only. */

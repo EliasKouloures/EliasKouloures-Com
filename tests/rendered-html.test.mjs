@@ -519,7 +519,7 @@ test("renders bilingual profile pages with positioning, evidence, and role fit",
     "I train people on their own workflows and build the AI systems that keep running after the workshop.",
     "Companies hire me to turn AI access into results.",
     "Also open to an exceptional permanent role.",
-    "multidisciplinary know-how",
+    "multidisciplinary expertise",
     "Bring your challenge. I will find at least one solution.",
     "Technical Deployment Lead",
     "Keynotes &amp; Workshops · DE/EN",
@@ -531,7 +531,7 @@ test("renders bilingual profile pages with positioning, evidence, and role fit",
     "Viele Kompetenzen. Ein Ziel.",
     "Unternehmen holen mich, damit aus KI-Zugang Ergebnisse werden.",
     "Auch offen für eine außergewöhnliche Festanstellung.",
-    "multidisziplinärem Know-how",
+    "multidisziplinäre Expertise",
     "Bringen Sie Ihre Herausforderung mit. Ich liefere mindestens eine Lösung.",
     "MEINE REFERENZEN ANSEHEN",
     "ÖFFENTLICHE EMPFEHLUNGEN",
@@ -586,9 +586,19 @@ test("renders Why-How-What as native text, not baked image content", async () =>
 
   // The three tiers exist as real markup.
   assert.match(english, /class="whw-section"/);
-  assert.match(english, /Elevate humanity to an interplanetary civilisation\./);
-  assert.match(german, /Den Aufstieg der Menschheit zur interplanetaren Zivilisation vorantreiben\./);
-  assert.match(german, /Gleichberechtigt, friedlich und glücklich\./);
+  for (const [html, markdown, why, how] of [
+    [english, profileMd, "Safeguard and accelerate human progress.",
+      "First-principles systems thinking, global experience and multidisciplinary expertise across AI, IT, business, strategy, communication and creativity."],
+    [german, profilMd, "Den menschlichen Fortschritt sichern und beschleunigen.",
+      "Systemdenken aus ersten Prinzipien, globale Erfahrung und multidisziplinäre Expertise in KI, IT, Wirtschaft, Strategie, Kommunikation und Kreativität."],
+  ]) {
+    const visible = html.split('class="whw-section"')[1].split("</section>")[0]
+      .replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    for (const surface of [visible, markdown]) assertIncludesAll(surface, [why, how]);
+    for (const surface of [html, markdown]) {
+      assert.doesNotMatch(surface, /interplanet|egalitarian|gleichberechtigt, friedlich|WHW-Kardashev/i);
+    }
+  }
 
   // Proof points are selectable text in both languages, not pixels.
   assertIncludesAll(english, [
@@ -609,15 +619,11 @@ test("renders Why-How-What as native text, not baked image content", async () =>
   // And they reach machine-readable endpoints for search and AI retrieval.
   assertIncludesAll(profileMd, [
     "Multidisciplinary expertise. Single-minded focus.",
-    "Elevate humanity to an interplanetary civilisation.",
-    "Egalitarian, peaceful and happy.",
     "Rescued Berlin hospitality venue",
     "Comparative Research Network",
   ]);
   assertIncludesAll(profilMd, [
     "Viele Kompetenzen. Ein Ziel.",
-    "Den Aufstieg der Menschheit zur interplanetaren Zivilisation vorantreiben.",
-    "Gleichberechtigt, friedlich und glücklich.",
     "Berliner Gastronomiebetrieb gerettet",
   ]);
 
@@ -633,13 +639,7 @@ test("renders Why-How-What as native text, not baked image content", async () =>
     assert.doesNotMatch(surface, /30-page keynote|30-seitige Keynote|€9M VC|9 Mio\. € VC|UHNWI|€6–7B|6–7 Mrd/);
   }
 
-  // The original illustration predates the revised project figures.
-  assert.match(english, /archived keynote slide \(July 2026\)/);
-  assert.match(german, /Archivierte Keynote-Folie ansehen \(Stand Juli 2026\)/);
-
-  // The old baked-image version must not come back.
-  assert.doesNotMatch(english, /Elias_WHW-Kardashev_07-2026_V1/);
-  assert.doesNotMatch(german, /Elias_WHW-Kardashev_07-2026_V1/);
+  await assert.rejects(stat(new URL("../dist/client/images/Elias_WHW-Kardashev_2026-07.jpg", import.meta.url)), { code: "ENOENT" });
 });
 
 test("renders sixteen bilingual case studies while protecting confidential identities", async () => {
@@ -1082,6 +1082,12 @@ test("keeps English and German entry offers, case links and retrieval text in sy
       "ÆVE · Fractional CMO",
       "<span>SOLVE</span><span>CREATE</span>",
     ]);
+    for (const surface of [galapagos, workMd]) {
+      assertIncludesAll(surface, lang === "en"
+        ? ["Internal records", "25 of 58", "4 timed", "mail server", "30–40 seconds", "human response"]
+        : ["Interne Daten", "25 von 58", "4 gemessenen", "Mailserver", "30–40 Sekunden", "persönlichen Antwort"]);
+      assert.doesNotMatch(surface, /12[.,]5 (days|Tage)|day and night|Tag und Nacht/);
+    }
     assertIncludesAll(workMd, ["ÆVE · Fractional CMO", "SOLVE / CREATE"]);
     const collection = [...portfolio.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
       .map((match) => JSON.parse(match[1]))

@@ -228,8 +228,8 @@ export const caseStudies: CaseStudy[] = [
       de: "Mein erster Auftrag war die Automatisierung eingehender Anfragen mit Claude, n8n und Pipedrive. Daraus entstand die Verantwortung für die Neupositionierung von ÆVE, den Markenauftritt, die Website und Akquisekampagnen. Firmenanfragen betreute ich zeitweise selbst, bevor ich den Vertrieb wieder ans Team übergab.",
     },
     result: {
-      en: "AI now prepares personalised replies and identifies the next step for the sales team. The automatic first reply to B2B enquiries now goes out in 30–40 seconds, day and night. Before, a first response took 3–5 days at best (median: 12.5 days). Lexware updates payment status in Pipedrive. Weekly management reports distinguish open offers from confirmed bookings with verified deposits.",
-      de: "Die KI bereitet persönliche Antworten vor und zeigt dem Vertrieb den nächsten Schritt. Die automatische Erstantwort auf B2B-Anfragen ist jetzt nach 30–40 Sekunden raus, Tag und Nacht. Vorher dauerte die erste Antwort im besten Fall 3–5 Tage (Median: 12,5 Tage). Lexware aktualisiert den Zahlungsstand in Pipedrive. Der Wochenbericht für die Geschäftsführung unterscheidet offene Angebote von bestätigten Buchungen mit belegter Anzahlung.",
+      en: "AI drafts personalised replies and flags the next step for sales. Internal records show that the system sent automatic first replies to 25 of 58 new enquiries from 20 November to 16 December 2026. The rest went to the team for a call or review. In 4 timed cases from 9 to 16 December, the mail server accepted the automatic reply roughly 30–40 seconds after the enquiry was sent. These timings exclude human response time. Lexware updates payment status in Pipedrive. Weekly management reports distinguish open offers from confirmed bookings with verified deposits.",
+      de: "Die KI entwirft persönliche Antworten und zeigt dem Vertrieb den nächsten Schritt. Interne Daten zeigen, dass das System vom 20. November bis 16. Dezember 2026 auf 25 von 58 neuen Anfragen automatisch antwortete. Die übrigen gingen zur Prüfung oder zum Rückruf ans Team. In 4 gemessenen Fällen vom 9. bis 16. Dezember nahm der Mailserver die automatische Antwort rund 30–40 Sekunden nach Versand der Anfrage an. Die Zeit bis zur persönlichen Antwort des Teams wurde dabei nicht gemessen. Lexware aktualisiert den Zahlungsstand in Pipedrive. Der Wochenbericht für die Geschäftsführung unterscheidet offene Angebote von bestätigten Buchungen mit belegter Anzahlung.",
     },
     metrics: {
       en: ["Brand & acquisition", "AI-powered sales operations", "Payment tracking & reporting"],
@@ -652,23 +652,19 @@ export const whyHowWhat = {
   why: {
     label: { en: "WHY", de: "WHY" },
     statement: {
-      en: "Elevate humanity to an interplanetary civilisation.",
-      de: "Den Aufstieg der Menschheit zur interplanetaren Zivilisation vorantreiben.",
-    },
-    qualifier: {
-      en: "Egalitarian, peaceful and happy.",
-      de: "Gleichberechtigt, friedlich und glücklich.",
+      en: "Safeguard and accelerate human progress.",
+      de: "Den menschlichen Fortschritt sichern und beschleunigen.",
     },
   },
   how: {
     label: { en: "HOW", de: "HOW" },
     lead: {
-      en: "Safeguard and accelerate progress",
-      de: "Fortschritt sichern und beschleunigen",
+      en: "First-principles systems thinking,",
+      de: "Systemdenken aus ersten Prinzipien,",
     },
     statement: {
-      en: "with first-principles systems thinking, global work experience and multidisciplinary know-how across AI, IT, business, strategy, communication and creativity.",
-      de: "mit Erstprinzipien-Systemdenken, globaler Berufserfahrung und multidisziplinärem Know-how in KI, IT, Business, Strategie, Kommunikation und Kreation.",
+      en: "global experience and multidisciplinary expertise across AI, IT, business, strategy, communication and creativity.",
+      de: "globale Erfahrung und multidisziplinäre Expertise in KI, IT, Wirtschaft, Strategie, Kommunikation und Kreativität.",
     },
   },
   whatLabel: { en: "WHAT", de: "WHAT" },
